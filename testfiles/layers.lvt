@@ -4,7 +4,7 @@
 \usepackage{tikzpingus}
 \begin{document}
 \START
-% all penguins use the same six layers, which are gone after the picture
+% all penguins use the same layers (the glow above all of them), which are gone after the picture
 \makeatletter
 \setbox0\hbox{\begin{tikzpicture}
   \pingu \typeout{one: \pgf@layerlist}
