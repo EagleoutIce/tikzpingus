@@ -300,6 +300,10 @@
 \begin{tikzpicture}
 	\pingu[magnifier left, magnifier left glass=pingu@red]
 \end{tikzpicture}}
+\ex{key-magnifier-left-handle}{%
+\begin{tikzpicture}
+	\pingu[magnifier left, magnifier left handle=green]
+\end{tikzpicture}}
 \ex{key-magnifier-left-handle-length}{%
 \begin{tikzpicture}
 	\pingu[magnifier left, magnifier left handle length=4mm]
@@ -335,6 +339,10 @@
 \ex{key-magnifier-right-glass}{%
 \begin{tikzpicture}
 	\pingu[magnifier right, magnifier right glass=pingu@red]
+\end{tikzpicture}}
+\ex{key-magnifier-right-handle}{%
+\begin{tikzpicture}
+	\pingu[magnifier right, magnifier right handle=green]
 \end{tikzpicture}}
 \ex{key-magnifier-right-handle-length}{%
 \begin{tikzpicture}

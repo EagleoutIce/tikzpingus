@@ -88,6 +88,7 @@ ok key-lollipop-right-handle
 ok key-lollipop-right-second
 ok key-lollipop-right
 ok key-magnifier-left-glass
+ok key-magnifier-left-handle
 ok key-magnifier-left-handle-length
 ok key-magnifier-left-handle-shift
 ok key-magnifier-left-opacity
@@ -97,6 +98,7 @@ ok key-magnifier-left-xshift
 ok key-magnifier-left-yshift
 ok key-magnifier-left
 ok key-magnifier-right-glass
+ok key-magnifier-right-handle
 ok key-magnifier-right-handle-length
 ok key-magnifier-right-handle-shift
 ok key-magnifier-right-opacity

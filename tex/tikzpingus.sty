@@ -2922,12 +2922,12 @@ scale=\pingu@x@jackolantern@scale]
     magnifier \@lr\space xshift/.code  = \expandafter\def\csname pingu@magnifier@\@lr @xshift\endcsname{##1},
     magnifier \@lr\space yshift/.code  = \expandafter\def\csname pingu@magnifier@\@lr @yshift\endcsname{##1},
     magnifier \@lr\space handle/.code = \pingu@color{magnifier@\@lr @handle}{##1}%
-}{magnifier \@lr\space handle length=3.5mm, magnifier \@lr\space handle shift=-4mm, magnifier \@lr\space xshift=0mm,magnifier \@lr\space yshift=1mm,magnifier \@lr\space size=2.5mm,magnifier \@lr\space thick=.5mm,magnifier \@lr\space glass=pingu@blue!90!pingu@yellow,magnifier \@lr\space opacity=0.24}
+}{magnifier \@lr\space handle length=3.5mm, magnifier \@lr\space handle shift=-4mm, magnifier \@lr\space xshift=0mm,magnifier \@lr\space yshift=1mm,magnifier \@lr\space size=2.5mm,magnifier \@lr\space thick=.5mm,magnifier \@lr\space glass=pingu@blue!90!pingu@yellow,magnifier \@lr\space opacity=0.24,magnifier \@lr\space handle=\csname pingu@color@magnifier\@lr\endcsname}
 \def\pingu@draw@wi@magnifier#1{%
     \pingu@setup@wing{magnifier}{#1}%
   \scope[rotate around={\@angle:(\pingu@name-wing-#1)}]
 % \csname pingu@color@magnifier#1\endcsname
-  \path ([yshift=\csname pingu@magnifier@#1@yshift\endcsname+\csname pingu@magnifier@#1@size\endcsname,xshift=\csname pingu@magnifier@\@lr @xshift\endcsname]\pingu@name-wing-#1) coordinate (@);
+  \path ([yshift=\csname pingu@magnifier@#1@yshift\endcsname+\csname pingu@magnifier@#1@size\endcsname,xshift=\csname pingu@magnifier@#1@xshift\endcsname]\pingu@name-wing-#1) coordinate (@);
 
   % \spy[draw=green] on (@) in node at (@);
 % \pgfonlayer{\pingu@L@foreground}
@@ -2935,7 +2935,7 @@ scale=\pingu@x@jackolantern@scale]
 
     \pingu@block[opacity=\csname pingu@magnifier@#1@opacity\endcsname]{\csname pingu@color@magnifier@#1@glass\endcsname} (@) circle[radius=\csname pingu@magnifier@#1@size\endcsname-\csname pingu@magnifier@#1@thick\endcsname];
 
-    \pingu@block{\@col}
+    \pingu@block{\csname pingu@color@magnifier@#1@handle\endcsname}
     (@) ([shift={(-70:2.5mm)}]@) to[out=230,in=90] ++(-.5mm,-\csname pingu@magnifier@#1@length\endcsname) arc(360:180:.33mm) to[out=90,in=-50] ++(-.5mm,\csname pingu@magnifier@#1@length\endcsname);%
 % \endpgfonlayer
 \endscope
