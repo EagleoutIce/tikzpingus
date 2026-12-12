@@ -1,0 +1,356 @@
+% Backgrounds of the web page: the environment scenery, its pics and scenes, taken from the sibling folder
+% tikzpingus-extras (scenery.tex, scenes/). tex.ts puts only what a scene uses into the document.
+% The frame is the node (scene) with a ratio of 4:3. The origin is the spot to stand on, so anchor=south suffices.
+\tikzset{
+  scenery/.cd,
+  width/.store in=\scenerywidth, width=8cm,
+  seed/.store in=\sceneryseed, seed=42, % for everything that is scattered
+  ground/.store in=\sceneryground, ground=.16, % height of the origin, relative to the frame
+  offset/.store in=\sceneryoffset, offset=0cm,  % from the origin to the center of the frame
+  layer/.store in=\scenerylayer, layer=very-background, % layer=main for things in front of the penguins
+}
+\newenvironment{scenery}[1][]{%
+  \tikzset{scenery/.cd,#1}%
+  \pgfmathsetseed{\sceneryseed}\pgfonlayer{\scenerylayer}
+  \node[minimum width=\scenerywidth,minimum height=.75*\scenerywidth,inner sep=0pt,outer sep=0pt,anchor=south]
+    (scene) at (\sceneryoffset,-.75*\scenerywidth*\sceneryground) {};
+  \clip[rounded corners=8pt] (scene.south west) rectangle (scene.north east);
+  \tikzset{every pic/.append style={transform shape}}%
+}{\endpgfonlayer}
+
+% (scene cs:<x>,<y>): a point of the frame, from (0,0) in the south west to (1,1) in the north east
+\tikzdeclarecoordinatesystem{scene}{\scenerypoint#1\relax}
+\def\scenerypoint#1,#2\relax{%
+  \pgfpointadd{\pgfpointanchor{scene}{south west}}%
+    {\pgfpointscale{#1}{\pgfpointdiff{\pgfpointanchor{scene}{south west}}{\pgfpointanchor{scene}{south east}}}}%
+  \pgfgetlastxy\sceneryx\sceneryy
+  \pgfpointadd{\pgfqpoint{\sceneryx}{\sceneryy}}%
+    {\pgfpointscale{#2}{\pgfpointdiff{\pgfpointanchor{scene}{south west}}{\pgfpointanchor{scene}{north west}}}}}
+
+% \draw[bunting] <path>: pennants which follow the string
+\tikzset{bunting/.style={gray!80!black,thick,postaction={decorate},decoration={markings,
+  mark=between positions .04 and .97 step 5.5mm with {
+    \pgfmathparse{{"pingu@red","pingu@blue","pingu@green","pingu@yellow","pingu@purple"}[mod(\pgfkeysvalueof{/pgf/decoration/mark info/sequence number},5)]}
+    \fill[\pgfmathresult] (-.17,0) -- (.17,0) -- (0,-.4) -- cycle;}}}}
+
+%% pics
+  % sky=<top color> to <bottom color>
+  pics/sky/.style args={#1 to #2}{code={
+    \shade[top color=#1,bottom color=#2] (scene.south west) rectangle (scene.north east);}},
+  % hill=<height on the left>:<height on the right>, with the points -left, -center, and -right on its crest
+  pics/hill/.style args={#1:#2}{code={
+    \path[pic actions] (scene cs:0,#1) to[out=12,in=172]
+      coordinate[pos=.15] (-left) coordinate[pos=.5] (-center) coordinate[pos=.85] (-right)
+      (scene cs:1,#2) |- (scene.south west) -- cycle;}},
+  % hills=<height>: two of them, next to each other
+  pics/hills/.style={code={
+    \path[pic actions] (scene cs:0,#1) to[out=30,in=165] coordinate[pos=.3] (-left) (scene cs:.62,#1+.03) coordinate (-center)
+      to[out=22,in=160] coordinate[pos=.6] (-right) (scene cs:1,#1+.04) |- (scene.south west) -- cycle;}},
+  % terrace=<height>
+  pics/terrace/.style={code={
+    \path[pic actions] (scene cs:0,#1) to[out=15,in=170] (scene cs:.5,#1+.01) to[out=-10,in=195] (scene cs:1,#1) |- (scene.south west) -- cycle;}},
+  % floor=<height>, also with the points -left, -center, and -right
+  pics/floor/.style={code={
+    \path[pic actions] (scene.south west) rectangle (scene cs:1,#1);
+    \path (scene cs:0,#1) -- coordinate[pos=.15] (-left) coordinate[pos=.5] (-center) coordinate[pos=.85] (-right) (scene cs:1,#1);}},
+  % planks=<height>: a wooden floor
+  pics/planks/.style={code={
+    \pic[fill=brown!70!black] {floor=#1};
+    \foreach \y in {1,.8,.55,.25} {\draw[brown!45!black,thick] (scene cs:0,\y*#1) -- (scene cs:1,\y*#1);}}},
+  % waves=<height>: to be put on a floor
+  pics/waves/.style={code={
+    \foreach \y in {.05,.1,.15} {
+      \draw[white,opacity=.6,thick,decorate,decoration={snake,amplitude=.5mm,segment length=8mm}] (scene cs:0,#1-\y) -- (scene cs:1,#1-\y);}}},
+  % shore=<height on the left>:<height on the right>: sand and a wet edge
+  pics/shore/.style args={#1:#2}{code={
+    \path[fill=white,opacity=.7] (scene cs:0,#1+.015) to[out=8,in=187] (scene cs:1,#2+.015) |- (scene.south west) -- cycle;
+    \path[pic actions] (scene cs:0,#1) to[out=8,in=187] (scene cs:1,#2) |- (scene.south west) -- cycle;}},
+  % neon grid=<height>
+  pics/neon grid/.style={code={
+    \shade[top color=pingu@purple!60!black,bottom color=black!90!blue] (scene.south west) rectangle (scene cs:1,#1);
+    \foreach \x in {-1.5,-1.3,...,2.6} {\draw[magenta!70!white] (scene cs:.5+.2*\x-.1,#1) -- (scene cs:\x,0);}
+    \foreach \y in {1,.93,.83,.68,.48,.2} {\draw[magenta!70!white] (scene cs:0,\y*#1) -- (scene cs:1,\y*#1);}}},
+  % chessboard=<height>: eight squares in a row
+  pics/chessboard/.style={code={
+    \pic[fill=brown!22!white] {floor=#1};
+    \foreach \top/\bottom [count=\row] in {1/.84,.84/.62,.62/.33,.33/0} {
+      \foreach \i in {-4,-2,...,4} {
+        \pgfmathsetmacro\a{\i+mod(\row,2)}
+        \fill[brown!75!black] (scene cs:.5+\a*.2-\a*.08*\top,\top*#1) -- (scene cs:.5+\a*.2-\a*.08*\top+.2-.08*\top,\top*#1)
+          -- (scene cs:.5+\a*.2-\a*.08*\bottom+.2-.08*\bottom,\bottom*#1) -- (scene cs:.5+\a*.2-\a*.08*\bottom,\bottom*#1) -- cycle;}}
+    \draw[brown!45!black,line width=3pt] (scene cs:0,#1) -- (scene cs:1,#1);}},
+  % snow=<from>:<to> and confetti=<from>:<to>: spread evenly between the two heights
+  pics/scatter/.style n args={3}{code={
+    \pgfmathtruncatemacro\rows{max(1,round(18*(#2-#1)))}
+    \foreach \row in {1,...,\rows} {\foreach \column in {0,...,13} {
+      \path (scene cs:{(\column+.25+.5*mod(\row,2)+.2*rand)/14},{#1+(#2-#1)*(\row-.5+.3*rand)/\rows}) pic {#3};}}}},
+  pics/snow/.style args={#1:#2}{/tikz/pics/scatter={#1}{#2}{flake}},
+  pics/confetti/.style args={#1:#2}{/tikz/pics/scatter={#1}{#2}{snippet}},
+  pics/flake/.style={code={\fill[white,opacity=.9] circle[radius=.6pt+.8pt*rnd];}},
+  pics/snippet/.style={code={
+    \pgfmathparse{{"pingu@red","pingu@blue","pingu@green","pingu@purple"}[random(0,3)]}
+    \fill[\pgfmathresult,rotate=360*rnd] (-.055,-.028) rectangle (.055,.028);}},
+  % sun=<color>: with a glow around it
+  pics/sun/.default=yellow!80!orange,
+  pics/sun/.style={code={\fill[#1!45!white,opacity=.35] circle[radius=.9]; \fill[#1!45!white] circle[radius=.7]; \fill[#1] circle[radius=.5];}},
+  pics/moon/.style={code={\fill[yellow!30!white,opacity=.15] circle[radius=.68]; \fill[yellow!30!white] circle[radius=.5];}},
+  pics/cloud/.style={code={
+    \begin{scope}[transparency group,opacity=.85,white]
+      \foreach \x/\y/\radius in {-.8/0/.3,-.35/.2/.42,.2/.25/.48,.7/.02/.32} {\fill (\x,\y) circle[radius=\radius];}
+      \fill (-.8,-.3) rectangle (.7,.1);
+    \end{scope}}},
+  pics/tree/.style={code={
+    \fill[brown!70!black] (-.115,-.1) rectangle (.115,1.2);
+    \foreach \x/\y/\radius in {-.36/1.35/.5,.36/1.35/.5,0/1.85/.55} {\fill[pingu@green!75!black] (\x,\y) circle[radius=\radius];}}},
+  pics/fir/.default=pingu@green!45!black,
+  pics/fir/.style={code={
+    \fill[brown!60!black] (-.12,-.1) rectangle (.12,.4);
+    \foreach \y/\w in {.3/.9,.9/.72,1.45/.52} {\fill[#1,rounded corners=1.5pt] (-\w,\y) -- (\w,\y) -- (0,\y+1.1) -- cycle;}}},
+  pics/mountain/.style={code={
+    \path[pic actions] (-2,0) -- (-.25,1.75) to[bend right=15] (.25,1.75) -- (2,0) -- cycle;
+    \fill[white] (-.75,1.25) -- (-.25,1.75) to[bend right=15] (.25,1.75) -- (.75,1.25) -- (.4,1.4) -- (.1,1.18) -- (-.2,1.4) -- (-.45,1.22) -- cycle;}},
+  % flower=<color of the petals>
+  pics/blossom/.style={code={
+    \foreach \a in {90,162,...,378} {\fill[#1] (\a:.07) circle[radius=.06];} \fill[orange] circle[radius=.04];}},
+  pics/flower/.style={code={\pic {stem=.3}; \pic at (0,.3) {blossom=#1};}},
+  pics/daisy/.style={code={
+    \pic {stem=.42};
+    \foreach \a in {0,40,...,320} {\fill[#1,shift={(0,.42)},rotate=\a] (.095,0) ellipse[x radius=.075,y radius=.032];}
+    \fill[pingu@yellow] (0,.42) circle[radius=.045];}},
+  pics/tulip/.style={code={
+    \pic {stem=.34};
+    \fill[#1] (-.1,.5) to[out=-100,in=180] (0,.3) to[out=0,in=-80] (.1,.5) -- (.05,.43) -- (0,.52) -- (-.05,.43) -- cycle;}},
+  pics/bluebell/.style={code={
+    \pic {stem=.4};
+    \foreach \x/\y in {0/.46,-.07/.36,.07/.32,-.07/.24} {\fill[#1] (\x,\y) circle[radius=.05];}}},
+  % stem=<height>: with a leaf on each side
+  pics/stem/.style={code={
+    \draw[pingu@green!60!black,thick] (0,0) -- (0,#1);
+    \foreach \s in {-1,1} {\fill[pingu@green!60!black,xscale=\s] (0,.02) to[out=80,in=200] (.13,.15) to[out=250,in=20] cycle;}}},
+  % a cherry blossom, or one that is carried away by the wind
+  pics/petal/.style={code={\pic[scale=1.5] {blossom=white!94!pingu@purple};}},
+  % a cherry branch which grows to the left
+  pics/cherry branch/.style={code={
+    \draw[brown!50!black,line width=2.5pt,line cap=round] (0,0) to[out=195,in=20] coordinate[pos=.35] (fork) (-1.6,-.2);
+    \draw[brown!50!black,line width=1.5pt,line cap=round] (-1.6,-.2) to[out=200,in=40] (-2.4,-.1) (fork) to[out=230,in=60] +(-.4,-.5) coordinate (twig);
+    \foreach \p in {(-2.4,-.1),(-1.6,-.2),(fork),(twig)} {\pic at \p {petal};}}},
+  pics/parasol/.style={code={
+    \draw[brown!50!black,line width=2pt,line cap=round] (0,0) -- (0,2.7);
+    \fill[pingu@red] (-1.15,2.2) to[out=70,in=180] (0,2.95) to[out=0,in=110] (1.15,2.2) -- cycle;
+    \foreach \s in {-1,1} {\fill[white,xscale=\s] (.75,2.2) to[out=105,in=-30] (0,2.95) to[out=-60,in=95] (.28,2.2) -- cycle;}}},
+  pics/beach ball/.style={code={
+    \fill[black,opacity=.15] ellipse[x radius=.42,y radius=.08];
+    \clip (0,.38) circle[radius=.38]; \fill[white] (0,.38) circle[radius=.38];
+    \foreach \a/\c in {10/pingu@red,130/pingu@blue,250/pingu@yellow} {\fill[\c] (.05,.46) -- +(\a:.9) -- +(\a+60:.9) -- cycle;}
+    \fill[white] (.05,.46) circle[radius=.07];}},
+  pics/sailing boat/.style={code={
+    \fill[white] (-.05,.1) -- +(0,.9) -- +(.55,.12) -- cycle;
+    \fill[pingu@red] (-.45,.04) -- (.5,.04) -- (.32,-.16) -- (-.27,-.16) -- cycle;}},
+  pics/christmas tree/.style={code={
+    \pic {fir=pingu@green!60!black};
+    \foreach \x/\y/\c in {-.55/.5/red,0/.6/yellow,.55/.5/blue,-.33/1.1/blue,.3/1.15/red,0/1.7/yellow,.08/2.1/purple} {
+      \fill[pingu@\c] (\x,\y) circle[radius=.075]; \fill[white,opacity=.6] (\x-.025,\y+.03) circle[radius=.02];}
+    \node[star,star point ratio=2.3,fill=yellow!85!orange,inner sep=0pt,minimum size=.42cm] at (0,2.58) {};}},
+  % the igloo and the flag of the waddle game
+  pics/igloo/.style={code={
+    \begin{scope}
+      \clip (-1,0) arc[start angle=180,end angle=0,radius=1] -- cycle;
+      \fill[pingu@blue!22!white] (-1,0) rectangle (1,1);
+      \foreach \y in {.25,.5,.75} {\draw[white,thick] (-1,\y) -- (1,\y);}
+      \foreach \y/\o in {0/0,.25/.2,.5/0,.75/.2} {\foreach \x in {-1,-.6,...,1} {\draw[white,thick] (\x+\o,\y) -- +(0,.25);}}
+    \end{scope}
+    \fill[pingu@blue!45!white] (-.42,0) |- (-.42,.3) arc[start angle=180,end angle=0,radius=.42] |- cycle;
+    \fill[pingu@blue!30!pingu@black] (-.3,0) |- (-.3,.3) arc[start angle=180,end angle=0,radius=.3] |- cycle;
+    \draw[pingu@black,thick,line cap=round] (.5,.86) -- +(0,.6); \fill[pingu@red] (.52,1.44) -- +(.4,-.14) -- +(0,-.28) -- cycle;}},
+  pics/balloons/.style n args={3}{code={
+    \foreach \x/\y/\c in {-.5/1.95/#1,0/3.05/#2,.5/1.95/#3} {
+      \draw[gray] (\x,\y-.5) to[out=-90,in=90] (0,.2);
+      \fill[\c] (\x,\y) ellipse[x radius=.4,y radius=.48] (\x,\y-.45) -- +(-.08,-.12) -- +(.08,-.12) -- cycle;
+      \fill[white,opacity=.5] (\x-.14,\y+.17) ellipse[x radius=.07,y radius=.12];}
+    \fill[pingu@blue!60!black] (-.16,0) -- (.16,0) -- (0,.25) -- cycle;}},
+  pics/speaker/.style={code={
+    \fill[black!85,rounded corners=2pt] (-.4,0) rectangle (.4,1.65);
+    \foreach \y/\r in {.5/.3,1.2/.2} {\fill[black!55] (0,\y) circle[radius=\r]; \fill[black!80] (0,\y) circle[radius=.4*\r];}}},
+  % spotlight={<color>}{<x at the top>}{<x of the spot>}: a beam from a lamp above the frame
+  pics/spotlight/.style n args={3}{code={
+    \fill[#1!50!white,opacity=.22] (scene cs:#2-.025,1) -- (scene cs:#3-.12,.2) -- (scene cs:#3+.12,.2) -- (scene cs:#2+.025,1) -- cycle;}},
+  pics/pirate sail/.style={code={
+    \fill[brown!50!black] (-.12,0) rectangle (.12,6); \draw[brown!50!black,line width=3pt,line cap=round] (-1.15,4.3) -- (1.15,4.3);
+    \fill[white!88!brown] (-1.1,4.25) -- (1.1,4.25) to[out=-75,in=75] (1.2,2.3) to[out=165,in=15] (-1.2,2.3) to[out=75,in=-75] cycle;
+    \begin{scope}[shift={(0,3.4)},scale=1.2,pingu@black]
+      \fill circle[radius=.22]; \fill (-.12,-.32) rectangle (.12,-.1); \fill[white!88!brown] (-.08,.02) circle[radius=.06] (.08,.02) circle[radius=.06];
+      \draw[line width=2pt,line cap=round] (-.3,-.55) -- (.3,-.35) (.3,-.55) -- (-.3,-.35);
+    \end{scope}}},
+  % the light of the moon on the water
+  pics/reflection/.style={code={
+    \foreach \y/\w in {0/.7,-.2/.5,-.4/.6,-.6/.3} {\draw[yellow!50!white,line width=1.5pt,line cap=round,opacity=.7] (-\w,\y) -- (\w,\y);}}},
+  % railing=<height>
+  pics/railing/.style={code={
+    \draw[brown!40!black,line width=3pt] (scene cs:0,#1+.12) -- (scene cs:1,#1+.12);
+    \foreach \x in {.05,.15,...,.96} {\draw[brown!40!black,line width=2pt] (scene cs:\x,#1) -- (scene cs:\x,#1+.12);}}},
+  pics/throne/.style={code={
+    \fill[pingu@yellow!80!brown,rounded corners=4pt] (-1.5,0) -- (-1.5,3) to[out=60,in=180] (0,3.75) to[out=0,in=120] (1.5,3) -- (1.5,0) -- cycle;
+    \fill[pingu@purple!75!black,rounded corners=4pt] (-1.27,.2) -- (-1.27,2.87) to[out=60,in=180] (0,3.52) to[out=0,in=120] (1.27,2.87) -- (1.27,.2) -- cycle;}},
+  % carpet: from the pic to the lower border of the frame
+  pics/carpet/.style={code={
+    \filldraw[fill=pingu@red!90!black,draw=pingu@yellow,line width=1.8pt] (-.9,0) -- (.9,0) -- (2.1,-2) -- (-2.1,-2) -- cycle;}},
+  pics/pillar/.style={code={
+    \fill[white!88!brown] (-.45,0) rectangle (.45,.3) (-.3,.3) rectangle (.3,3.9) (-.45,3.9) rectangle (.45,5);
+    \foreach \x in {-.15,0,.15} {\draw[white!65!brown,thick] (\x,.4) -- (\x,3.8);}}},
+  % wallpaper=<color>
+  pics/wallpaper/.style={code={
+    \foreach \x in {.05,.15,...,.96} {\foreach \y in {.4,.55,...,1} {\fill[#1,opacity=.2] (scene cs:\x,\y) -- +(.1,.15) -- +(0,.3) -- +(-.1,.15) -- cycle;}}}},
+  % digits=<from>:<to>: they fade out towards <from>
+  pics/digits/.style args={#1:#2}{code={
+    \foreach \row in {1,...,11} {\foreach \column in {1,...,27} {
+      \pgfmathsetmacro\strength{(.1+.45*rnd)*(.5+.5*\row/11)} \pgfmathsetmacro\digit{random(0,1)}
+      \node[cyan,opacity=\strength,font=\ttfamily\tiny,inner sep=0pt] at (scene cs:\column/28,{#1+(#2-#1)*\row/11}) {\digit};}}}},
+  % the landscape of the hlf example: the old bridge and the river
+  pics/heidelberg/.style={code={
+    \pic {sky=pingu@blue!66!white to pingu@blue!16!white};
+    \fill[pingu@green!66!white] (-8,1.75) rectangle (8,-5);
+    \foreach \x/\y/\width/\height/\puffs in {-7.75/6.1/3.3/2.3/12,-3.4/4.9/3/1.4/9,2.2/6.6/5.8/3.6/14} {
+      \node[cloud,cloud puffs=\puffs,fill=white,minimum width=\width cm,minimum height=\height cm] at (\x,\y) {};}
+    \fill[pingu@blue!66!white] (-5.6,1.77) -- (1.25,1.77) to[out=-70,in=100] (2.7,-5) -- (-9.5,-5) to[out=72,in=-85] (-5.6,1.77) -- cycle;
+    \foreach \y/\mix in {.83/91,0/89,-.33/82} {\pic[fill=pingu@green!\mix!pingu@black!80!pingu@white] at (2.4,\y) {slope};}
+    \fill[brown!82!white,bridge shape={(.12,0)}]; \pic {bridge};
+    \pic[fill=pingu@green!91!pingu@black!80!pingu@white] at (2.4,-2.5) {slope};}},
+  pics/slope/.style={code={\path[pic actions] (0,0) to[out=55,in=245] (5.4,11.7) |- (.5,-1.3) -- cycle;}},
+  bridge shape/.style={insert path={
+    [shift={#1}] (-12,.05) -- (8,.05) |- (4.8,-1.75) foreach \i in {1,...,5} {arc[start angle=0,end angle=180,radius=1.33] -- ++(-.33,0)} -| cycle}},
+  pics/bridge/.style={code={
+    \clip[bridge shape={(0,0)}]; \fill[brown!75!white] (-12,-2) rectangle (8,.1);
+    \foreach \row in {0,...,3} {\foreach \x in {-12,-11.1,...,6} {
+      \filldraw[draw=brown!20!white,fill=white,fill opacity=.1+.1*rand] (\x+.45*\row,.05-.5*\row) rectangle +(.9,-.5);}}}},
+
+%% meadow
+\coordinate (spot) at (0,0);
+\begin{scenery}
+  \pic {sky=pingu@blue!50!white to pingu@blue!12!white};
+  \pic[below right=1.1cm of scene.north west] {sun};
+  \pic[below left=1cm and 1.6cm of scene.north east] {cloud};
+  \pic[scale=.6,below left=.7cm and 4.8cm of scene.north east] {cloud};
+  \pic[fill=pingu@green!45!white] {hills=.33};
+  \pic[fill=pingu@green!75!pingu@yellow!85!white] (meadow) {hill=.25:.29};
+  \pic at (meadow-right) {tree};
+  \foreach \x/\y/\size/\kind/\petals in {-3.5/1/1.1/tulip/pingu@red,-3/-5/1.5/daisy/white,-2.5/2/.9/bluebell/pingu@blue,
+      -2/-3/1.3/flower/pingu@yellow,-1.5/-7/1/tulip/pingu@purple,1.7/-7/1.2/daisy/white,2.2/-1/1/flower/pingu@purple,
+      2.7/-6/1.6/tulip/orange,3.2/0/1.1/daisy/pingu@yellow,3.6/-6/1.2/bluebell/pingu@purple}
+    \pic[scale=\size] at ([xshift=\x cm,yshift=\y mm]spot) {\kind=\petals};
+\end{scenery}
+
+%% beach
+\coordinate (spot) at (0,0);
+\begin{scenery}[width=9cm]
+  \pic {sky=pingu@blue!55!white to pingu@yellow!18!white};
+  \pic[below left=1.1cm of scene.north east] {sun};
+  \pic[scale=.7,below left=.7cm and 3.4cm of scene.north east] {cloud};
+  \pic[fill=pingu@blue!80!pingu@green!85!white] (sea) {floor=.44};
+  \pic {waves=.44};
+  \pic at (sea-right) {sailing boat};
+  \pic[fill=pingu@yellow!75!brown!50!white] {shore=.24:.3};
+  \pic[rotate=-6,left=3.3cm of spot] {parasol};
+  \pic[right=2.9cm of spot,yshift=-2mm] {beach ball};
+\end{scenery}
+
+%% snow
+\begin{scenery}
+  \pic {sky=pingu@blue!45!white to pingu@red!12!white};
+  \pic {snow=.5:1};
+  \foreach \x/\size in {.22/1,.6/1.2,.88/.8}
+    \pic[scale=\size,fill=pingu@blue!30!white] at (scene cs:\x,.5) {mountain};
+  \pic[fill=white!90!pingu@blue] {hill=.5:.53};
+  \pic[scale=.6] at (scene cs:.24,.52) {igloo};
+  \foreach \x/\size in {.06/.9,.82/.6,.94/.9}
+    \pic[scale=\size] at (scene cs:\x,.5) {fir=pingu@green!50!pingu@blue!65!black};
+  \pic[fill=white] {hill=.25:.28};
+\end{scenery}
+
+%% christmas
+\coordinate (spot) at (0,0);
+\begin{scenery}[width=9.5cm]
+  \pic {sky=pingu@blue!35!black to pingu@purple!40!pingu@blue!60!white};
+  \pic {snow=.3:1};
+  \pic[below right=1.1cm of scene.north west] {moon};
+  \pic[fill=white!88!pingu@blue] (hills) {hills=.32};
+  \pic[scale=.7] at (hills-left) {fir};
+  \pic[fill=white] {hill=.22:.26};
+  \pic[scale=1.1,right=3.3cm of spot,yshift=5mm] {christmas tree};
+\end{scenery}
+
+%% tea hills
+\begin{scenery}
+  \pic {sky=pingu@red!42!white to pingu@yellow!38!white};
+  \pic[scale=1.15,below right=1.5cm and 1.4cm of scene.north west] {sun=pingu@red!80!orange!85!white};
+  \pic[fill=pingu@purple!38!white,scale=.8] at (scene cs:.12,.4) {mountain};
+  \pic[fill=pingu@purple!38!white,scale=1.6] at (scene cs:.68,.36) {mountain};
+  \foreach \height/\mix in {.42/25,.34/45,.26/65,.17/85}
+    \pic[fill=pingu@green!\mix!pingu@yellow!88!white,draw=white] {terrace=\height};
+  \pic[below=.4cm of scene.north east] {cherry branch};
+  \pic foreach \position in {(scene cs:.1,.28),(scene cs:.2,.1),(scene cs:.82,.14),(scene cs:.92,.3)} at \position {petal};
+\end{scenery}
+
+%% party
+\coordinate (spot) at (0,0);
+\begin{scenery}
+  \pic {sky=pingu@yellow!35!white to pingu@red!22!white};
+  \pic[fill=brown!40!white] {floor=.25};
+  \foreach \from/\to in {0/.5,.5/1}
+    \draw[bunting] (scene cs:\from,.95) to[bend right=20] (scene cs:\to,.95);
+  \pic {confetti=.76:.8};
+  \pic {confetti=.01:.1};
+  \pic[scale=.9,left=3cm of spot,yshift=1mm] {balloons={pingu@red}{pingu@blue}{pingu@yellow}};
+  \pic[scale=.9,right=3cm of spot,yshift=1mm] {balloons={pingu@purple}{pingu@green}{orange}};
+\end{scenery}
+
+%% stage
+\coordinate (left) at (-3.475,0); \coordinate (right) at (3.475,0);
+\begin{scenery}[width=13cm]
+  \pic {sky=pingu@purple!35!black to pingu@purple!75!pingu@blue!75!black};
+  \foreach \light/\lamp/\spot in {yellow/.12/.27,blue/.37/.72,red/.62/.28,green/.88/.74}
+    \pic {spotlight={pingu@\light}{\lamp}{\spot}};
+  \pic {planks=.3};
+  \pic[scale=1.5,left=2.1cm of left] {speaker};
+  \pic[scale=1.5,right=2.1cm of right] {speaker};
+\end{scenery}
+
+%% ship
+\coordinate (spot) at (0,0);
+\begin{scenery}[width=9.5cm]
+  \pic {sky=pingu@blue!60!black to orange!55!white};
+  \pic[fill=pingu@blue!60!black] (sea) {floor=.4};
+  \pic[scale=1.5,above=8.5mm of sea-right] {moon};
+  \pic[yshift=-1.5mm] at (sea-right) {reflection};
+  \pic {railing=.25};
+  \pic {planks=.25};
+  \pic[left=3.2cm of spot,yshift=2mm] {pirate sail};
+\end{scenery}
+
+%% throne
+\begin{scenery}
+  \pic {sky=pingu@red!45!black to pingu@red!65!black};
+  \pic {wallpaper=pingu@yellow};
+  \pic[fill=white!80!brown] (hall) {floor=.27};
+  \pic[yshift=-3mm] at (hall-left) {pillar};
+  \pic[yshift=-3mm] at (hall-right) {pillar};
+  \pic at (hall-center) {carpet};
+  \pic[yshift=-3mm] at (hall-center) {throne};
+\end{scenery}
+
+%% tech
+\begin{scenery}
+  \pic {sky=black!90!blue to pingu@purple!55!black};
+  \pic {digits=.36:.95};
+  \pic {neon grid=.35};
+\end{scenery}
+
+%% chess
+\begin{scenery}[width=9cm]
+  \pic {sky=pingu@green!30!black to pingu@green!45!white};
+  \pic {chessboard=.4};
+\end{scenery}
+
+%% heidelberg
+\begin{scenery}[width=12cm,ground=.27,offset=-1.7cm]
+  \pic {heidelberg};
+\end{scenery}
