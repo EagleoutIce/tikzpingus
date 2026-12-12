@@ -88,7 +88,7 @@ git submodule update --init   # once, or clone with --recurse-submodules
 doc/build-doc.sh              # build/tikzpingus-doc.pdf
 ```
 
-Every example of the documentation is compiled in a job of its own, so the script compiles them in parallel (`JOBS=8 doc/build-doc.sh` to limit the jobs). A cold build takes a few minutes, a build with the examples in place about two. `NOLINKS=1 doc/build-doc.sh` builds without the links from the code to the documentation, which is somewhat faster.
+Every example of the documentation is compiled in a job of its own, in parallel (`JOBS=8 doc/build-doc.sh` to limit the jobs) and with a format that has the preamble loaded already. Examples are kept in `doc/build` and only compiled again if their source, the preamble, or the package changed. The rest of the time is spent on the document itself, which is repeated until its references and the index are stable. `NOLINKS=1 doc/build-doc.sh` builds without the links from the code to the documentation, which is somewhat faster.
 
 
 ## Tests

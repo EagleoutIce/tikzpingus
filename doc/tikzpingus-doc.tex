@@ -32,6 +32,7 @@
 % \definecolor{doc-main}{RGB}{204,0,25}
 \colorlet{doc-main}{pingu@blue!65!pingu@black}
 \colorlet{@opcolor}{doc-main!70!pingu@black}
+\colorlet{@primcolor}{pingu@purple!70!black}
 \usepackage[linkcolor=@opcolor,urlcolor=@opcolor,colorlinks,breaklinks,pdfusetitle]{hyperref}
 \usetikzlibrary{shapes.misc,arrows.meta}
 \urlstyle{same}
@@ -330,7 +331,7 @@
 \tcbset{%
 	colframe=gray,enhanced,unbreakable, arc=2mm,
 	fonttitle=\bfseries, sidebyside,
-	boxrule=.35mm,listing options={style=lstpingu,language=pingulang,texcsstyle=*\@declaredcolor{doc-main}\bfseries},
+	boxrule=.35mm,listing options={style=lstpingu},% the language is set already
 	center lower,segmentation at break=false,
 	righthand width=4.75cm, bottom=0pt, top=0pt,boxsep=2.25pt,
 	before lower app={}, colback=white
@@ -415,7 +416,8 @@
     \regex_replace_all:nnN { \\(@?pingu@[A-Za-z@]+) } { <\1> } \l__pingu_dvalb_str
     \prg_replicate:nn { 4 } { \regex_replace_all:nnN { (<[A-Za-z@]*)\s+ } { \1 } \l__pingu_dvalb_str }
     \regex_replace_once:nnN { \A \{ ([^\{\}]*) \} \Z } { \1 } \l__pingu_dvalb_str
-    \bool_lazy_and:nnF { \str_if_eq_p:nn {#1} { true } } { \prop_if_in_p:NV \g__pingu_default_prop \l__pingu_dkeyb_str }
+    % "none" as the initial value says less than the value which the key has when it is given without one
+    \bool_lazy_and:nnF { \str_if_eq_p:nn {#1} { true } || \str_if_eq_p:Vn \l__pingu_dvalb_str { <@pingu@none> } } { \prop_if_in_p:NV \g__pingu_default_prop \l__pingu_dkeyb_str }
       { \prop_gput:NVV \g__pingu_default_prop \l__pingu_dkeyb_str \l__pingu_dvalb_str }
   }
 % splits a string at the commas which are not nested
@@ -581,14 +583,20 @@
 \cs_if_exist:NF \TCBEXTERNALINPUT { \AtBeginDocument { \pingu_scan_source: } }
 % a default as text: <name> is the key which sets the color name
 % #1 the key, #2 its default; <@col> is the color of the item, the longest key which starts the key
+\regex_const:Nn \c__pingu_defitem_regex { <@col> }
+\regex_const:Nn \c__pingu_defkey_regex { < (@?pingu@[A-Za-z@]+) > }
+\regex_const:Nn \c__pingu_defbreak_regex { ([\}\,!]) }
 \cs_new_protected:Npn \pingu@showdefault #1#2
   {
     \tl_set:Nn \l_tmpa_tl {#2}
     \tl_set:Nn \l_tmpb_tl {#1}
     \pingu_itemkey:N \l_tmpb_tl
-    \regex_replace_all:nnN { <@col> } { \c{pingu@defitem} \cB\{ \u{l_tmpb_tl} \cE\} } \l_tmpa_tl
-    \regex_replace_all:nnN { < (@?pingu@[A-Za-z@]+) > } { \c{pingu@defkey} \cB\{ \1 \cE\} } \l_tmpa_tl
-    \regex_replace_all:nnN { ([\}\,!]) } { \1 \c{allowbreak} } \l_tmpa_tl
+    \tl_if_in:NnT \l_tmpa_tl { < }
+      {
+        \regex_replace_all:NnN \c__pingu_defitem_regex { \c{pingu@defitem} \cB\{ \u{l_tmpb_tl} \cE\} } \l_tmpa_tl
+        \regex_replace_all:NnN \c__pingu_defkey_regex { \c{pingu@defkey} \cB\{ \1 \cE\} } \l_tmpa_tl
+      }
+    \regex_replace_all:NnN \c__pingu_defbreak_regex { \1 \c{allowbreak} } \l_tmpa_tl
     \texttt { \l_tmpa_tl }
   }
 \cs_new_protected:Npn \pingu_itemkey:N #1
@@ -657,23 +665,77 @@
           }
       }
   }
+% Scanning takes half a minute, so the result is kept in <jobname>.scan, together with the checksum of the source
+% and the version of the scanner (increase it when the scanner changes).
+\tl_const:Nx \c__pingu_scan_id_tl { 1- \file_mdfive_hash:n { ../tex/tikzpingus.sty } }
+\str_new:N \l__pingu_read_str
+\str_new:N \l__pingu_readb_str
 \cs_new_protected:Npn \pingu_scan_source:
   {
     \bool_if:NF \g__pingu_scanned_bool
       {
         \bool_gset_true:N \g__pingu_scanned_bool
-        \int_zero:N \l__pingu_line_int
-        \ior_open:NV \g_tmpb_ior \l__pingu_source_tl
-        \ior_str_map_inline:Nn \g_tmpb_ior
+        \str_clear:N \l__pingu_read_str
+        \file_if_exist:nT { \c_sys_jobname_str .scan }
           {
-            \int_incr:N \l__pingu_line_int
-            \str_if_eq:eeTF { \str_head:n {##1} } { \c_percent_str }
-              { \pingu_scan_line:n {##1} }
-              { \pingu_scan_code:n {##1} }
+            \ior_open:Nx \g_tmpb_ior { \c_sys_jobname_str .scan }
+            \ior_str_get:NNF \g_tmpb_ior \l__pingu_read_str { \str_clear:N \l__pingu_read_str }
           }
-        \ior_close:N \g_tmpb_ior
+        \str_if_eq:VVTF \l__pingu_read_str \c__pingu_scan_id_tl
+          { \pingu_scan_load: }
+          { \ior_close:N \g_tmpb_ior \pingu_scan_run: \pingu_scan_save: }
       }
   }
+\cs_new_protected:Npn \pingu_scan_run:
+  {
+    \int_zero:N \l__pingu_line_int
+    \ior_open:NV \g_tmpb_ior \l__pingu_source_tl
+    \ior_str_map_inline:Nn \g_tmpb_ior
+      {
+        \int_incr:N \l__pingu_line_int
+        \str_if_eq:eeTF { \str_head:n {##1} } { \c_percent_str }
+          { \pingu_scan_line:n {##1} }
+          { \pingu_scan_code:n {##1} }
+      }
+    \ior_close:N \g_tmpb_ior
+  }
+% one value in a line: the checksum, then each table with its size in front
+\clist_const:Nn \c__pingu_entry_clist { name , start , end , depth , kind }
+\clist_const:Nn \c__pingu_tables_clist { region , default , colorkey }
+\cs_new_protected:Npn \pingu_scan_save:
+  {
+    \iow_open:Nx \g_tmpa_iow { \c_sys_jobname_str .scan }
+    \iow_now:Nx \g_tmpa_iow { \c__pingu_scan_id_tl }
+    \iow_now:Nx \g_tmpa_iow { \int_use:N \g__pingu_regions_int }
+    \int_step_inline:nn { \g__pingu_regions_int }
+      { \clist_map_inline:Nn \c__pingu_entry_clist { \iow_now:Nx \g_tmpa_iow { \tl_use:c { g__pingu_region_ ##1 _ ####1 } } } }
+    \clist_map_inline:Nn \c__pingu_tables_clist
+      {
+        \iow_now:Nx \g_tmpa_iow { \prop_count:c { g__pingu_ ##1 _prop } }
+        \prop_map_inline:cn { g__pingu_ ##1 _prop } { \iow_now:Nn \g_tmpa_iow {####1} \iow_now:Nn \g_tmpa_iow {####2} }
+      }
+    \iow_close:N \g_tmpa_iow
+  }
+\cs_new_protected:Npn \pingu_scan_load:
+  {
+    \ior_str_get:NN \g_tmpb_ior \l__pingu_read_str
+    \int_gset:Nn \g__pingu_regions_int { \l__pingu_read_str }
+    \int_step_inline:nn { \g__pingu_regions_int }
+      { \clist_map_inline:Nn \c__pingu_entry_clist { \ior_str_get:NN \g_tmpb_ior \l__pingu_read_str \tl_gset_eq:cN { g__pingu_region_ ##1 _ ####1 } \l__pingu_read_str } }
+    \clist_map_inline:Nn \c__pingu_tables_clist
+      {
+        \ior_str_get:NN \g_tmpb_ior \l__pingu_read_str
+        \int_step_inline:nn { \l__pingu_read_str }
+          {
+            \ior_str_get:NN \g_tmpb_ior \l__pingu_read_str
+            \ior_str_get:NN \g_tmpb_ior \l__pingu_readb_str
+            \prop_gput:cVV { g__pingu_ ##1 _prop } \l__pingu_read_str \l__pingu_readb_str
+          }
+      }
+    \ior_close:N \g_tmpb_ior
+  }
+\cs_generate_variant:Nn \prop_gput:Nnn { cVV }
+\cs_generate_variant:Nn \ior_open:Nn { Nx }
 % sets the lines of a chunk or region, without the marking comments
 \tl_new:N \l__pingu_name_tl
 \cs_new_protected:Npn \pingu_range:n #1
@@ -977,6 +1039,8 @@
 \newcommand*\pinguwrapline[1]{\texttt{\tiny\textcolor{@softgray}{\textbackslash #1\{tikzpicture\}}}}
 \ExplSyntaxOn
 \seq_new:N \l__pingu_view_seq
+\regex_const:Nn \c__pingu_begin_regex { \A \s* \\begin\{tikzpicture\} \s* \Z }
+\regex_const:Nn \c__pingu_end_regex { \A \s* \\end\{tikzpicture\} \s* \Z }
 \cs_new_protected:Npn \pingu@makeview #1
   {
     \seq_clear:N \l__pingu_view_seq
@@ -984,11 +1048,11 @@
     \ior_str_map_inline:Nn \g_tmpb_ior { \seq_put_right:Nn \l__pingu_view_seq {##1} }
     \ior_close:N \g_tmpb_ior
     \seq_get_left:NN \l__pingu_view_seq \l_tmpb_tl
-    \regex_match:nVT { \A \s* \\begin\{tikzpicture\} \s* \Z } \l_tmpb_tl
+    \regex_match:NVT \c__pingu_begin_regex \l_tmpb_tl
       {
         \seq_pop_left:NN \l__pingu_view_seq \l_tmpa_tl
         \seq_get_right:NN \l__pingu_view_seq \l_tmpa_tl
-        \regex_match:nVT { \A \s* \\end\{tikzpicture\} \s* \Z } \l_tmpa_tl
+        \regex_match:NVT \c__pingu_end_regex \l_tmpa_tl
           {
             \seq_pop_right:NN \l__pingu_view_seq \l_tmpa_tl
             \seq_put_left:Nn \l__pingu_view_seq { (*@\pinguwrapline{begin}@*) }
@@ -1018,6 +1082,7 @@
     {\begingroup\edef\x{\endgroup\noexpand\adjustbox{max width=\noexpand\linewidth}{\noexpand\includegraphics[trim=\tcbexternal@safety\space\tcbexternal@safety\space\tcbexternal@safety\space\tcbexternal@safety,scale=.75]{\expandonce{\tcbexternal@job@pdf}}}}\x}%
     {\tcbexternal@pdfmissing}%
 }
+% build-doc.sh keeps everything up to this line in a format for the examples
 \tcbEXTERNALIZE % we do not need the other configurations in the externalized images :D
 
 \hfuzz=.5pt\emergencystretch=4em
@@ -1033,7 +1098,6 @@
 \CodeLinkStyle{pingu-plain}{\@declaredcolor{black}}
 \CodeLinkGroup{pingu-value}{prefix=pv:,style=none,boundary=false}
 \CodeLinkSetup{underline-color=black!9,underline-thickness=.2pt,underline-text-color=black!4}
-\colorlet{@primcolor}{pingu@purple!70!black}
 
 % This manual registers about 1000 keys, most of them with several words. Such a
 % key is a listings rule, and compiling that many rules costs more than typesetting
@@ -1052,25 +1116,43 @@
 \seq_new:N \l__pingu_words_seq
 \cs_generate_variant:Nn \seq_set_split:Nnn { NnV }
 \cs_generate_variant:Nn \ior_open:Nn { NV }
+\regex_const:Nn \c__pingu_color_regex { \A [A-Za-z]+@[A-Za-z]+ \Z }
+\regex_const:Nn \c__pingu_word_regex { \A [A-Za-z]+ \Z }
 % text and chunks are compared lowercase, where everything but letters and digits is a dash
+% (with \lowercase, as a regular expression is far slower and this runs for every listing)
+\tl_new:N \l__pingu_lccodes_tl
+\int_step_inline:nnn { 0 } { 255 }
+  {
+    \bool_lazy_any:nF { { \int_compare_p:n { 48 <= #1 <= 57 } } { \int_compare_p:n { 65 <= #1 <= 90 } } { \int_compare_p:n { 97 <= #1 <= 122 } } }
+      { \tl_put_right:Nn \l__pingu_lccodes_tl { \tex_lccode:D #1 = 45 \scan_stop: } }
+  }
 \cs_new_protected:Npn \pingu_fold:N #1
   {
-    \tl_set:Nx #1 { \str_foldcase:V #1 }
-    \regex_replace_all:nnN { [^a-z0-9] } { - } #1
+    \group_begin:
+    \l__pingu_lccodes_tl
+    \tl_set:Nx #1 { \tl_to_str:N #1 }
+    \tex_lowercase:D \exp_after:wN { \exp_after:wN \group_end: \exp_after:wN \tl_set:Nn \exp_after:wN #1 \exp_after:wN { #1 } }
+    \tl_set:Nx #1 { \tl_to_str:N #1 }
   }
 % the scope of a text with several words: pk-<first three words>
+\seq_new:N \l__pingu_scope_seq
 \cs_new_protected:Npn \pingu_scope:N #1
   {
     \pingu_fold:N #1
-    \regex_replace_once:nnN { \A -* ([a-z0-9]*) -* ([a-z0-9]*) -* ([a-z0-9]*) .* } { \1 - \2 - \3 } #1
-    \regex_replace_all:nnN { -+ } { - } #1
-    \regex_replace_once:nnN { - \Z } { } #1
+    \seq_set_split:NnV \l__pingu_scope_seq { - } #1
+    \seq_remove_all:Nn \l__pingu_scope_seq { }
+    \tl_set:Nx #1
+      {
+        \seq_item:Nn \l__pingu_scope_seq { 1 }
+        \int_compare:nT { \seq_count:N \l__pingu_scope_seq > 1 } { - \seq_item:Nn \l__pingu_scope_seq { 2 } }
+        \int_compare:nT { \seq_count:N \l__pingu_scope_seq > 2 } { - \seq_item:Nn \l__pingu_scope_seq { 3 } }
+      }
   }
 % #1 label, #2 style, #3 text
 \cs_new_protected:Npn \pingu@register@value #1#2#3
   {
     % a color is a word of the language (@ is a letter), which code-link does not know
-    \regex_match:nnTF { \A [A-Za-z]+@[A-Za-z]+ \Z } {#3}
+    \regex_match:NnTF \c__pingu_color_regex {#3}
       {
         \tl_gset:cn { g__codelink_h_x_ \tl_to_str:n {#3} } { {#1} {#2} }
         \bool_gset_true:N \g__codelink_words_bool
@@ -1080,7 +1162,7 @@
 \cs_new_protected:Npn \pingu_register_value:nnn #1#2#3
   {
     \tl_set:Nx \l__pingu_opts_tl { group=pingu-value,label=#1,style=#2 }
-    \regex_match:nnF { \A [A-Za-z]+ \Z } {#3}
+    \regex_match:NnF \c__pingu_word_regex {#3}
       {
         \tl_set:Nn \l__pingu_chunk_tl {#3}
         \pingu_scope:N \l__pingu_chunk_tl
@@ -1114,7 +1196,7 @@
     % the command \pingu itself is a link in every listing
     \str_if_eq:VnTF \l__pingu_key_str { _pingu } { }
     {
-    \regex_match:nVF { \A [A-Za-z]+ \Z } \l__pingu_text_str
+    \regex_match:NVF \c__pingu_word_regex \l__pingu_text_str
       {
         \tl_set:Nx \l__pingu_chunk_tl
           { \bool_if:NT \l__pingu_command_bool { \c_backslash_str } \l__pingu_text_str }
@@ -1211,7 +1293,6 @@
           {
             \bool_if:NTF \l__pingu_known_bool
               {
-                \regex_replace_all:nnN { -+ } { - } \l__pingu_text_str
                 \seq_set_split:NnV \l__pingu_words_seq { - } \l__pingu_text_str
                 \tl_clear:N \l__pingu_prev_tl
                 \tl_clear:N \l__pingu_prevb_tl
