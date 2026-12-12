@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tikzpingus: penguins drawn by LaTeX</title>
+<meta name="description" content="Dress a penguin of the LaTeX package tikzpingus and download it as PDF, SVG, PNG or TeX code.">
+<link rel="icon" href="thumbs/body-type-legacy.svg">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>tikz<em>pingus</em></h1>
+  <p>Penguins drawn by LaTeX. Click a part to change it, drag a penguin to move it.</p>
+</header>
+<main>
+  <section aria-label="Picture">
+    <svg id="stage" role="group" aria-label="The picture"><g id="scene"></g><g id="penguins"></g><rect id="frame" rx="4"/></svg>
+    <div class="row">
+      <button type="button" id="add">Add penguin</button>
+      <button type="button" id="remove">Remove</button>
+      <button type="button" id="flip" aria-pressed="false">Flip</button>
+      <label>Size <input type="range" id="scale" min="0.3" max="2" step="0.05"></label>
+    </div>
+    <fieldset id="scenes" class="tiles"><legend>Background</legend></fieldset>
+  </section>
+  <section aria-label="Selected penguin">
+    <div id="parts" class="row" role="group" aria-label="Part"></div>
+    <div id="panel"></div>
+  </section>
+  <section aria-label="Result">
+    <div class="row">
+      <button type="button" data-type="pdf">PDF</button>
+      <button type="button" data-type="svg">SVG</button>
+      <button type="button" data-type="png">PNG</button>
+      <button type="button" data-type="tex">TeX</button>
+      <button type="button" id="copy">Copy TeX</button>
+      <span id="status" role="status"></span>
+    </div>
+    <pre id="source" tabindex="0" aria-label="TeX code"></pre>
+  </section>
+</main>
+<footer>
+  <a href="https://ctan.org/pkg/tikzpingus">CTAN</a>
+  <a href="https://github.com/EagleoutIce/tikzpingus">GitHub</a>
+  <small>TeX runs in this page, nothing is sent: pdfTeX of <a href="https://github.com/busytex/busytex">BusyTeX</a> in the <a href="https://github.com/TeXlyre/texlyre-busytex-build">TeXlyre build</a> (AGPL 3.0), with files of <a href="https://tug.org/texlive/">TeX Live</a>.</small>
+</footer>
+</body>
+</html>
