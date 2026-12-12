@@ -24,6 +24,11 @@ ok key-horse-right-thatch
 ok key-horse-right-xshift
 ok key-horse-right-yshift
 ok key-horse-right
+ok key-horse-right-antlers
+ok key-horse-right-fur
+ok key-horse-right-reindeer-nose
+ok key-ice-cream-right-cone
+ok key-ice-cream-right-waffle
 Missing character: There is no ; in font nullfont!
 ok key-jack-o-lantern-back-stripe-a
 Missing character: There is no ; in font nullfont!
@@ -167,6 +172,10 @@ ok key-on-horse-mane-draw
 ok key-on-horse-mane
 ok key-on-horse-mouth
 ok key-on-horse-nose
+ok key-on-horse-reindeer
+ok key-on-horse-antlers
+ok key-on-horse-fur
+ok key-on-horse-reindeer-nose
 ok key-on-horse-scale
 ok key-on-horse-tail-draw
 ok key-on-horse-tail

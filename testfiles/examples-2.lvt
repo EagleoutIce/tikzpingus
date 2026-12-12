@@ -795,6 +795,26 @@
 \begin{tikzpicture}
 	\pingu[horse left=green]
 \end{tikzpicture}}
+\ex{key-horse-left-antlers}{%
+\begin{tikzpicture}
+	\pingu[horse left,horse left reindeer,horse left antlers=green]
+\end{tikzpicture}}
+\ex{key-horse-left-fur}{%
+\begin{tikzpicture}
+	\pingu[horse left,horse left reindeer,horse left fur=green]
+\end{tikzpicture}}
+\ex{key-horse-left-reindeer-nose}{%
+\begin{tikzpicture}
+	\pingu[horse left,horse left reindeer,horse left reindeer nose=green]
+\end{tikzpicture}}
+\ex{key-ice-cream-left-cone}{%
+\begin{tikzpicture}
+	\pingu[ice cream left,ice cream left cone=green]
+\end{tikzpicture}}
+\ex{key-ice-cream-left-waffle}{%
+\begin{tikzpicture}
+	\pingu[ice cream left,ice cream left waffle=green]
+\end{tikzpicture}}
 \ex{key-horse-right-back-hoofs}{%
 \begin{tikzpicture}
 	\pingu[horse right,horse right back hoofs=green]

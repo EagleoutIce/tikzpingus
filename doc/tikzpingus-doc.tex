@@ -4308,6 +4308,22 @@ Currently, this is a very cumbersome command to change various bee parameters at
 
 \subkeyline[on horse has bounding box]{on horse}{on horse donkey=true}{true/false}{}
 
+\subkeyexplain{on horse}{on horse reindeer}{true/false}{}
+Turn the horse into a reindeer, with antlers, light fur, and a red nose:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[on horse, on horse reindeer,
+		on horse has bounding box]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline[{on horse has bounding box,on horse reindeer}]{on horse}{on horse antlers=green}{color}{}
+
+\subkeyline[{on horse has bounding box,on horse reindeer}]{on horse}{on horse fur=green}{color}{}
+
+\subkeyline[{on horse has bounding box,on horse reindeer}]{on horse}{on horse reindeer nose=green}{color}{}
+
 \subkeyline[on horse has bounding box]{on horse}{on horse has base}{true/false}{}
 
 \subkeyline{on horse}{on horse has bounding box}{true/false}{}
@@ -4912,6 +4928,70 @@ Change the bending of the banner:
 \end{tikzpicture}
 \end{tcblisting}
 \endsubkeyexplain
+
+\subsubsection{The ice cream}
+
+\showkeyexplain{ice cream left}{color}{}
+	Give it an ice cream cone. The color is the one of the scoop:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[ice cream left=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{ice cream left}{ice cream left second}{color}{}
+	Add a second scoop on top:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[ice cream left, ice cream left second]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{ice cream left}{ice cream left cherry}{color}{}
+	Put a cherry on top:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[ice cream left, ice cream left cherry]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{ice cream left}{ice cream left cone=green}{color}{}
+
+\subkeyline{ice cream left}{ice cream left waffle=green}{color}{}
+
+\showkeyexplain{ice cream right}{color}{}
+	Give it an ice cream cone. The color is the one of the scoop:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[ice cream right=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{ice cream right}{ice cream right second}{color}{}
+	Add a second scoop on top:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[ice cream right, ice cream right second]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{ice cream right}{ice cream right cherry}{color}{}
+	Put a cherry on top:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[ice cream right, ice cream right cherry]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{ice cream right}{ice cream right cone=green}{color}{}
+
+\subkeyline{ice cream right}{ice cream right waffle=green}{color}{}
 
 \subsubsection{The fish}
 
@@ -6474,6 +6554,21 @@ Draw the horse with modifications to look more like a donkey:
 \end{tcblisting}
 \endsubkeyexplain
 
+\subkeyexplain{horse left}{horse left reindeer}{true/false}{}
+Turn the horse into a reindeer, with antlers, light fur, and a red nose:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[horse left,horse left reindeer]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline[horse left reindeer]{horse left}{horse left antlers=green}{color}{}
+
+\subkeyline[horse left reindeer]{horse left}{horse left fur=green}{color}{}
+
+\subkeyline[horse left reindeer]{horse left}{horse left reindeer nose=green}{color}{}
+
 \subkeyline{horse left}{horse left has base}{true/false}{}
 
 \subkeyline{horse left}{horse left draw=green}{color}{}
@@ -6569,6 +6664,21 @@ Draw the horse with modifications to look more like a donkey:
 \end{tcblisting}
 \endsubkeyexplain
 
+
+\subkeyexplain{horse right}{horse right reindeer}{true/false}{}
+Turn the horse into a reindeer, with antlers, light fur, and a red nose:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[horse right,horse right reindeer]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline[horse right reindeer]{horse right}{horse right antlers=green}{color}{}
+
+\subkeyline[horse right reindeer]{horse right}{horse right fur=green}{color}{}
+
+\subkeyline[horse right reindeer]{horse right}{horse right reindeer nose=green}{color}{}
 
 \subkeyline{horse right}{horse right has base}{true/false}{}
 

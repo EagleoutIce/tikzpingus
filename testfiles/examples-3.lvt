@@ -104,6 +104,26 @@
 \begin{tikzpicture}
 	\pingu[horse right=green]
 \end{tikzpicture}}
+\ex{key-horse-right-antlers}{%
+\begin{tikzpicture}
+	\pingu[horse right,horse right reindeer,horse right antlers=green]
+\end{tikzpicture}}
+\ex{key-horse-right-fur}{%
+\begin{tikzpicture}
+	\pingu[horse right,horse right reindeer,horse right fur=green]
+\end{tikzpicture}}
+\ex{key-horse-right-reindeer-nose}{%
+\begin{tikzpicture}
+	\pingu[horse right,horse right reindeer,horse right reindeer nose=green]
+\end{tikzpicture}}
+\ex{key-ice-cream-right-cone}{%
+\begin{tikzpicture}
+	\pingu[ice cream right,ice cream right cone=green]
+\end{tikzpicture}}
+\ex{key-ice-cream-right-waffle}{%
+\begin{tikzpicture}
+	\pingu[ice cream right,ice cream right waffle=green]
+\end{tikzpicture}}
 \ex{key-jack-o-lantern-back-stripe-a}{%
 \begin{tikzpicture}
 	\pingu[jack o lantern,jack o lantern back stripe a=green]
@@ -650,6 +670,22 @@
 \begin{tikzpicture}
 	\pingu[on horse, on horse has bounding box,
 		on horse nose=green]
+\end{tikzpicture}}
+\ex{key-on-horse-reindeer}{%
+\begin{tikzpicture}
+	\pingu[on horse,on horse has bounding box,on horse reindeer]
+\end{tikzpicture}}
+\ex{key-on-horse-antlers}{%
+\begin{tikzpicture}
+	\pingu[on horse,on horse has bounding box,on horse reindeer,on horse antlers=green]
+\end{tikzpicture}}
+\ex{key-on-horse-fur}{%
+\begin{tikzpicture}
+	\pingu[on horse,on horse has bounding box,on horse reindeer,on horse fur=green]
+\end{tikzpicture}}
+\ex{key-on-horse-reindeer-nose}{%
+\begin{tikzpicture}
+	\pingu[on horse,on horse has bounding box,on horse reindeer,on horse reindeer nose=green]
 \end{tikzpicture}}
 \ex{key-on-horse-scale}{%
 \begin{tikzpicture}

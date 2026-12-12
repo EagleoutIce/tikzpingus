@@ -32,6 +32,8 @@
 \gadget{normal}{cane right}
 \gadget{normal}{flower right}
 \gadget{normal}{fish right}
+\gadget{normal}{ice cream right,ice cream right second,ice cream right cherry}
+\gadget{normal}{horse right,horse right reindeer}
 \gadget{normal}{lollipop right}
 \gadget{normal}{banner}
 \gadget{normal}{mask}
@@ -96,6 +98,8 @@
 \gadget{normal}{blush=pingu@red,blush opacity=.4}
 \gadget{normal}{lollipop left}
 \gadget{normal}{fish left}
+\gadget{normal}{ice cream left,ice cream left second,ice cream left cherry}
+\gadget{normal}{horse left,horse left reindeer}
 \gadget{normal}{flower left}
 \gadget{normal}{cane left}
 \gadget{normal}{sign post left=Example}
@@ -148,6 +152,8 @@
 \gadget{chubby}{cane right}
 \gadget{chubby}{flower right}
 \gadget{chubby}{fish right}
+\gadget{chubby}{ice cream right,ice cream right second,ice cream right cherry}
+\gadget{chubby}{horse right,horse right reindeer}
 \gadget{chubby}{lollipop right}
 \gadget{chubby}{banner}
 \gadget{chubby}{mask}
@@ -212,6 +218,8 @@
 \gadget{chubby}{blush=pingu@red,blush opacity=.4}
 \gadget{chubby}{lollipop left}
 \gadget{chubby}{fish left}
+\gadget{chubby}{ice cream left,ice cream left second,ice cream left cherry}
+\gadget{chubby}{horse left,horse left reindeer}
 \gadget{chubby}{flower left}
 \gadget{chubby}{cane left}
 \gadget{chubby}{sign post left=Example}
@@ -264,6 +272,8 @@
 \gadget{legacy}{cane right}
 \gadget{legacy}{flower right}
 \gadget{legacy}{fish right}
+\gadget{legacy}{ice cream right,ice cream right second,ice cream right cherry}
+\gadget{legacy}{horse right,horse right reindeer}
 \gadget{legacy}{lollipop right}
 \gadget{legacy}{banner}
 \gadget{legacy}{mask}
@@ -328,6 +338,8 @@
 \gadget{legacy}{blush=pingu@red,blush opacity=.4}
 \gadget{legacy}{lollipop left}
 \gadget{legacy}{fish left}
+\gadget{legacy}{ice cream left,ice cream left second,ice cream left cherry}
+\gadget{legacy}{horse left,horse left reindeer}
 \gadget{legacy}{flower left}
 \gadget{legacy}{cane left}
 \gadget{legacy}{sign post left=Example}
@@ -380,6 +392,8 @@
 \gadget{tilt-right}{cane right}
 \gadget{tilt-right}{flower right}
 \gadget{tilt-right}{fish right}
+\gadget{tilt-right}{ice cream right,ice cream right second,ice cream right cherry}
+\gadget{tilt-right}{horse right,horse right reindeer}
 \gadget{tilt-right}{lollipop right}
 \gadget{tilt-right}{banner}
 \gadget{tilt-right}{mask}
@@ -444,6 +458,8 @@
 \gadget{tilt-right}{blush=pingu@red,blush opacity=.4}
 \gadget{tilt-right}{lollipop left}
 \gadget{tilt-right}{fish left}
+\gadget{tilt-right}{ice cream left,ice cream left second,ice cream left cherry}
+\gadget{tilt-right}{horse left,horse left reindeer}
 \gadget{tilt-right}{flower left}
 \gadget{tilt-right}{cane left}
 \gadget{tilt-right}{sign post left=Example}
@@ -496,6 +512,8 @@
 \gadget{tilt-left}{cane right}
 \gadget{tilt-left}{flower right}
 \gadget{tilt-left}{fish right}
+\gadget{tilt-left}{ice cream right,ice cream right second,ice cream right cherry}
+\gadget{tilt-left}{horse right,horse right reindeer}
 \gadget{tilt-left}{lollipop right}
 \gadget{tilt-left}{banner}
 \gadget{tilt-left}{mask}
@@ -560,6 +578,8 @@
 \gadget{tilt-left}{blush=pingu@red,blush opacity=.4}
 \gadget{tilt-left}{lollipop left}
 \gadget{tilt-left}{fish left}
+\gadget{tilt-left}{ice cream left,ice cream left second,ice cream left cherry}
+\gadget{tilt-left}{horse left,horse left reindeer}
 \gadget{tilt-left}{flower left}
 \gadget{tilt-left}{cane left}
 \gadget{tilt-left}{sign post left=Example}

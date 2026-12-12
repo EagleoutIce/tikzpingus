@@ -93,7 +93,7 @@ Every example of the documentation is compiled in a job of its own, so the scrip
 
 ## Tests
 
-`l3build check` draws the 750 examples of the documentation, every gadget on every body type (580 penguins) and compares the anchors of the body types and the layers of the penguins with their saved values. A TeX error or a moved anchor fails the check (about 3 minutes). After a wanted change, `l3build save <name>` updates the expected log.
+`l3build check` draws the 780 examples of the documentation, every gadget on every body type (600 penguins) and compares the anchors of the body types and the layers of the penguins with their saved values. A TeX error or a moved anchor fails the check (about 3 minutes). After a wanted change, `l3build save <name>` updates the expected log.
 
 ## Contributors
 

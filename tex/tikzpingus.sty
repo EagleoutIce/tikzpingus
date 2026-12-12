@@ -2619,6 +2619,52 @@ scale=\pingu@x@pumpkinhat@scale]
 }
 
 
+\pingu@create@wing@extra{icecream}{%
+  ice cream \@lr/.code                 = {\pingu@set@extra{icecream\@lr}{true}\pingu@color{icecream\@lr}{##1}},
+  ice cream \@lr/.default              = pingu@red!45!white,
+  ice cream \@lr\space second/.code    = \pingu@color{icecream\@lr @second}{##1},
+  ice cream \@lr\space second/.default = pingu@yellow!35!white,
+  ice cream \@lr\space cone/.code      = \pingu@color{icecream\@lr @cone}{##1},
+  ice cream \@lr\space waffle/.code    = \pingu@color{icecream\@lr @waffle}{##1},
+  ice cream \@lr\space cherry/.code    = \pingu@color{icecream\@lr @cherry}{##1},
+  ice cream \@lr\space cherry/.default = pingu@red,
+}{ice cream \@lr\space second=\@pingu@none,ice cream \@lr\space cone=pingu@bronze!75!pingu@yellow,ice cream \@lr\space waffle={\csname pingu@color@icecream\@lr @cone\endcsname!75!pingu@black},ice cream \@lr\space cherry=\@pingu@none}
+
+\def\pingu@icecream@cone{(-2.1mm,1.6mm) -- (-.2mm,-5.6mm) to[bend right=60] (.2mm,-5.6mm) -- (2.1mm,1.6mm) -- cycle}
+% #1 color, #2 height of the scoop: a ball with a ruffled edge
+\def\pingu@icecream@scoop#1#2{%
+    \edef\pingu@tmp{#1}\ifx\pingu@tmp\@pingu@none\else
+    \pingu@block{#1} (0,#2+1.5mm) circle[radius=2.3mm];
+    \foreach \pingu@i in {-2,...,2} {\pingu@block{#1!90!pingu@black} (\pingu@i*1.05mm,#2) circle[radius=.68mm];}
+    \pingu@block{#1!90!pingu@black} (-2.1mm,#2) rectangle (2.1mm,#2+.4mm);
+    \pingu@block[fill opacity=.6]{white} (-1.05mm,#2+2.3mm) ellipse[x radius=.36mm,y radius=.62mm,rotate=-40];
+    \fi
+}
+% #1 wing
+\def\pingu@draw@wi@icecream#1{%
+    \pingu@setup@wing{icecream}{#1}%
+    \scope[shift=(\pingu@name-wing-#1),rotate=\@angle,scale=1.15]
+        \pingu@block{\csname pingu@color@icecream#1@cone\endcsname} \pingu@icecream@cone;
+        \edef\pingu@tmp{\csname pingu@color@icecream#1@cone\endcsname}\ifx\pingu@tmp\@pingu@none\else\scope
+            \clip\pingu@icecream@cone;
+            \foreach \pingu@i in {-6,-4.4,...,7} {
+                \pingu@draw[line width=.3pt]{\csname pingu@color@icecream#1@waffle\endcsname} (\pingu@i mm,-6mm) -- ++(4mm,8mm) (\pingu@i mm,-6mm) -- ++(-4mm,8mm);
+            }
+        \endscope\fi
+        \pingu@icecream@scoop{\@col}{1.5mm}%
+        \def\pingu@icecream@top{5.3mm}%
+        \edef\pingu@tmp{\csname pingu@color@icecream#1@second\endcsname}\ifx\pingu@tmp\@pingu@none\else
+            \pingu@icecream@scoop{\csname pingu@color@icecream#1@second\endcsname}{4.6mm}%
+            \def\pingu@icecream@top{8.4mm}%
+        \fi
+        \edef\pingu@tmp{\csname pingu@color@icecream#1@cherry\endcsname}\ifx\pingu@tmp\@pingu@none\else
+            \pingu@draw[line width=.45pt,line cap=round]{pingu@green!60!pingu@black} (0,\pingu@icecream@top+.9mm) to[bend left=25] ++(.7mm,1.1mm);
+            \pingu@block{\csname pingu@color@icecream#1@cherry\endcsname} (0,\pingu@icecream@top+.4mm) circle[radius=.85mm];
+            \pingu@block[fill opacity=.6]{white} (-.3mm,\pingu@icecream@top+.7mm) circle[radius=.2mm];
+        \fi
+    \endscope
+}
+
 \pingu@create@wing@extra{fish}{%
   fish \@lr/.code         = {\pingu@set@extra{fish\@lr}{true}\pingu@color{fish\@lr}{##1}},
   fish \@lr/.default      = pingu@blue!50!pingu@green!50!black!90!gray,
@@ -3300,7 +3346,13 @@ to[out=215,in=80] ++(-1.25,-2) to[bend left=24] ++(-.65,-1) to[out=258,in=86] ++
 coordinate (@hoofback) to[bend right=\if@pingu@@horse@@donkey@9\else8\fi] ++(.15,-.26) to[bend left=10] ++(\if@pingu@@horse@@donkey@-.66\else-.55\fi,\if@pingu@@horse@@donkey@-.15\else-.05\fi) -- cycle}
 
 % #1 is the wing for the color and key assignments
+\newif\if@pingu@@horse@@reindeer@
 \def\pingu@@drawer@horse#1{
+\csname if@pingu@x@horse@#1@reindeer@\endcsname\@pingu@@horse@@reindeer@true
+    \edef\pingu@tmpa{\csname pingu@color@horse#1@antlers\endcsname}\ifx\pingu@tmpa\@pingu@none\else
+    \@for\pingu@tmp:=fl,fr,bl,br\do{\edef\pingu@tmpb{\csname pingu@color@horse#1@\pingu@tmp @hoof\endcsname}\ifx\pingu@tmpb\@pingu@none
+        \pingu@color{horse#1@\pingu@tmp @hoof}{\csname pingu@color@horse#1@antlers\endcsname!60!pingu@black}\fi}\fi
+\else\@pingu@@horse@@reindeer@false\fi
 % this ensures all coordinates are set in place
 % i know this i inefficient, but atm this is of no greater
 % concern -- i can not use layers as they would clash with that
@@ -3314,6 +3366,11 @@ coordinate (@hoofback) to[bend right=\if@pingu@@horse@@donkey@9\else8\fi] ++(.15
 \csname if@pingu@x@horse@#1@base@\endcsname
 \pingu@block[draw=\csname pingu@color@horse#1@base@shade@draw\endcsname,line width=\@pingu@@horse@lw*\pingu@@horse@scale]{\csname pingu@color@horse#1@base@shade\endcsname} (4.35-\basew/2,.433) -- ++(0,-.5) arc(180:360:\basew/2 and 1) -- ++(0,.5) arc(360:180:\basew/2 and 1);
 \pingu@block[draw=\csname pingu@color@horse#1@base@draw\endcsname,line width=\@pingu@@horse@lw*\pingu@@horse@scale]{\csname pingu@color@horse#1@base\endcsname} (4.35,.433) ellipse[x radius=\basew/2,y radius=1];
+\fi
+% the far antler of a reindeer is behind the head
+\if@pingu@@horse@@reindeer@
+\edef\pingu@tmpa{\csname pingu@color@horse#1@antlers\endcsname}\ifx\pingu@tmpa\@pingu@none\else
+\pingu@@horse@antler{\csname pingu@color@horse#1@antlers\endcsname!80!pingu@black}{.45}\fi
 \fi
 % background front leg
 \pingu@block[draw=\csname pingu@color@horse#1@draw\endcsname,line width=\@pingu@@horse@lw*\pingu@@horse@scale]{\csname pingu@color@horse#1\endcsname} [rounded corners=1*\pingu@@horse@scale](@frontleg) to[out=266,in=85] ++(.09,-.5) to[bend left=10] ++(-.15,-.8)
@@ -3332,9 +3389,11 @@ to[bend right=7] ++(-.05,-.2) to[bend left=13] ++(-.2,-1.15) to[bend right=13] +
 \pingu@block[rounded corners=.44pt,draw=\csname pingu@color@horse#1@tail@draw\endcsname]{\csname pingu@color@horse#1@tail\endcsname} (@)++(-1mm,-2mm) to[out=115,in=240] coordinate[pos=.17] (@r) coordinate[pos=.19] (@r2)  ++(-.75mm,10.5mm) to[out=300,in=65] ([xshift=.95mm,yshift=-2mm]@) to[bend right=4] ([xshift=-.75mm,yshift=-2mm]@) -- cycle;
 \pingu@block[rounded corners=.44pt,draw=\csname pingu@color@horse#1@tail@draw\endcsname]{\csname pingu@color@horse#1@tail\endcsname}(@)++(-.5mm,-1.5mm) to[out=115,in=240] ++(.5mm,12mm) to[out=300,in=65] ([xshift=.5mm,yshift=-1.5mm]@) -- cycle;
 \endscope
+\else\if@pingu@@horse@@reindeer@
+\pingu@block[draw=\csname pingu@color@horse#1@tail@draw\endcsname,line width=\@pingu@@horse@lw*\pingu@@horse@scale]{\csname pingu@color@horse#1@tail\endcsname} ([xshift=1mm]@back) to[out=165,in=60] ++(-.85,-.35) to[out=-60,in=-150] ([xshift=1mm,yshift=-9mm]@back) -- cycle;
 \else
 \pingu@block[draw=\csname pingu@color@horse#1@tail@draw\endcsname,line width=\@pingu@@horse@lw*\pingu@@horse@scale]{\csname pingu@color@horse#1@tail\endcsname} [rounded corners=1*\pingu@@horse@scale](@back) to[out=215,in=90] ++(-.4,-2.5) to[out=270,in=92] ++(0,-2.8) [sharp corners] to[bend right=20] ++(.6,0) to[bend right=10] cycle;
-\fi
+\fi\fi
 
 % back ear
 \if@pingu@@horse@@donkey@
@@ -3355,6 +3414,7 @@ to[bend right=7] ++(-.05,-.2) to[bend left=13] ++(-.2,-1.15) to[bend right=13] +
 \pingu@draw[line width=\@pingu@@horse@lw*\pingu@@horse@scale]{\csname pingu@color@horse#1@draw\endcsname} ([yshift=-.35mm]@frontleg) to[bend left=12] ++(.01,.325);
 \pingu@draw[line width=\@pingu@@horse@lw*\pingu@@horse@scale]{\csname pingu@color@horse#1@draw\endcsname} ([yshift=-.2mm]@backleg) to[bend right=13] ++(.25,.425);
 
+\if@pingu@@horse@@reindeer@\else
 \if@pingu@@horse@@donkey@
 \pingu@block[draw=\csname pingu@color@horse#1@mane@draw\endcsname,line width=\@pingu@@horse@lw*\pingu@@horse@scale]{\csname pingu@color@horse#1@mane\endcsname} [rounded corners=1*\pingu@@horse@scale](@hair) to[out=34,in=185] ++(3,1.3) to[bend left=10] ++(.415,-.1) -- ++(-.1,-.25) to[out=186,in=35] ([yshift=-4mm,xshift=1.5mm]@hair) -- cycle;
 
@@ -3363,6 +3423,13 @@ to[bend right=7] ++(-.05,-.2) to[bend left=13] ++(-.2,-1.15) to[bend right=13] +
 \pingu@block[draw=\csname pingu@color@horse#1@mane@draw\endcsname,line width=\@pingu@@horse@lw*\pingu@@horse@scale]{\csname pingu@color@horse#1@mane\endcsname} [rounded corners=1*\pingu@@horse@scale](@hair) to[out=34,in=185] ++(3,1.3) to[bend left=10] ++(.415,-.1) -- ++(-.1,-.4) to[out=194,in=30] ([yshift=-11.5mm,xshift=1.5mm]@hair) -- cycle;
 
 \pingu@block[draw=\csname pingu@color@horse#1@thatch@draw\endcsname,line width=\@pingu@@horse@lw*\pingu@@horse@scale]{\csname pingu@color@horse#1@thatch\endcsname} [rounded corners=1*\pingu@@horse@scale]([xshift=2mm,yshift=-1mm]@ear) -- ++(-.1,-.3275) to[bend left=4] ++(.455,-.175) to[bend right=9] cycle;
+\fi
+\fi
+
+% the near antler of a reindeer is in front of the head, with a foot that gets wider
+\if@pingu@@horse@@reindeer@
+\pingu@@horse@antler{\csname pingu@color@horse#1@antlers\endcsname}{0}
+\pingu@block{\csname pingu@color@horse#1@antlers\endcsname} ([shift={(-.66,.28)}]@ear) to[out=-58,in=100] ([shift={(-.45,-.32)}]@ear) to[out=-80,in=195] ([shift={(-.22,-.42)}]@ear) to[out=15,in=-75] ([shift={(-.03,-.24)}]@ear) to[out=105,in=-58] ([shift={(-.42,.42)}]@ear) -- cycle;
 \fi
 
 % ear
@@ -3379,6 +3446,40 @@ to[bend right=7] ++(-.05,-.2) to[bend left=13] ++(-.2,-1.15) to[bend right=13] +
 
 \pingu@block[draw=\csname pingu@color@horse#1@fl@hoof\endcsname!80!pingu@black,line width=2pt*\pingu@@horse@scale]{\csname pingu@color@horse#1@fl@hoof\endcsname} (@hooffront) to[bend left=2] ++(.355*.49,-.545*.49) to[bend left=11] ++(-.45-.295,-.05+0.033)to[bend right=2] ++(.046,.29) to[bend right=10] cycle;
 \pingu@block[draw=\csname pingu@color@horse#1@bl@hoof\endcsname!80!pingu@black,line width=2pt*\pingu@@horse@scale]{\csname pingu@color@horse#1@bl@hoof\endcsname} (@hoofback) to[bend right=\if@pingu@@horse@@donkey@9\else8\fi] ++(.15,-.26) to[bend left=10] ++(\if@pingu@@horse@@donkey@-.66\else-.55\fi,\if@pingu@@horse@@donkey@-.15\else-.05\fi) -- ++(-1.73mm,2.42mm) to[bend right=6] cycle; %to[bend left=2] ++(.355*.65,-.565*.65) to[bend left=15] ++(-.395,-.075) to[bend left=10] ++(-.293,.105) to[bend left=9] ++(.06,.3) to[bend left=5] cycle;
+% the fur and the nose of a reindeer
+\if@pingu@@horse@@reindeer@
+\path (@backleg) -- (@frontleg) coordinate[pos=.5] (@belly);
+% each patch is the body itself in another color, so its edge fits exactly
+\pingu@@horse@patch{#1}{fur}{([xshift=1.5mm,yshift=1mm]@mouth) ellipse[x radius=.9,y radius=.55,rotate=12]}
+\pingu@@horse@patch{#1}{fur}{([xshift=-2mm,yshift=-12mm]@back) ellipse[x radius=.8,y radius=1.3,rotate=-8]}
+\pingu@@horse@patch{#1}{fur}{([yshift=-4mm]@belly) ellipse[x radius=1.8,y radius=.7,rotate=-8]}
+% the chest, from the throat along the neck
+\pingu@block[rounded corners=.8*\pingu@@horse@scale]{\csname pingu@color@horse#1@fur\endcsname} ([shift={(-.12,-.1)}]@mouth-low)
+    to[out=-65,in=75] ++(.02,-1.45) to[bend left=12] ++(-.32,.2)
+    to[out=-70,in=75] ++(-.1,-1.4) to[bend left=12] ++(-.36,.2)
+    to[out=-75,in=70] ++(-.22,-1.4) to[bend left=12] ++(-.36,.2)
+    to[out=-85,in=60] ++(-.52,-1.4) [sharp corners] to[out=125,in=-105] ++(-.45,1.75) to[out=75,in=215] cycle;
+% the nose is the tip of the snout
+\pingu@@horse@patch{#1}{reindeer@nose}{([shift={(.5,.45)}]@mouth) ellipse[x radius=.3,y radius=.27,rotate=15]}
+\edef\pingu@tmpa{\csname pingu@color@horse#1@reindeer@nose\endcsname}\ifx\pingu@tmpa\@pingu@none\else
+\pingu@block[fill opacity=.5]{white} ([shift={(.37,.53)}]@mouth) ellipse[x radius=.055,y radius=.03,rotate=20];\fi
+\fi
+}
+
+% #1 wing, #2 fur or reindeer@nose, #3 area: the body in another color
+\def\pingu@@horse@patch#1#2#3{%
+\scope[every path/.style={}]
+\clip #3;
+\pingu@block[draw=\csname pingu@color@horse#1@#2\endcsname,line width=1.5*\@pingu@@horse@lw*\pingu@@horse@scale]{\csname pingu@color@horse#1@#2\endcsname} [rounded corners=1*\pingu@@horse@scale] \pingu@@horse@@main;
+\endscope}
+
+% the width of an antler is relative to the horse, which may be scaled
+% #1 color, #2 shift to the front
+\def\pingu@@horse@antler#1#2{%
+\pgfgettransformentries\pingu@tmpa\pingu@tmpb\pingu@tmpc\pingu@tmpc\pingu@tmpc\pingu@tmpc
+\pgfmathsetmacro\pingu@tmpa{veclen(\pingu@tmpa,\pingu@tmpb)*8}%
+\pingu@draw[line width=\pingu@tmpa pt]{#1} ([xshift=#2cm-2.2mm,yshift=-2mm]@ear) to[out=118,in=265] coordinate[pos=.42] (@antler-a) ++(-.93,2.1) coordinate (@antler-b) to[out=85,in=215] coordinate[pos=.5] (@antler-c) ++(.75,1.75);
+\pingu@draw[line width=.75*\pingu@tmpa pt]{#1} (@antler-a) to[out=70,in=205] ++(1.15,.8) (@antler-b) to[out=60,in=205] ++(1.15,.7) (@antler-c) to[out=110,in=290] ++(-.5,.95);
 }
 
 % universal switch for all three positions
@@ -3390,11 +3491,17 @@ to[bend right=7] ++(-.05,-.2) to[bend left=13] ++(-.2,-1.15) to[bend right=13] +
 \newif\if@pingu@x@horse@right@base@
 \newif\if@pingu@x@horse@left@donkey@
 \newif\if@pingu@x@horse@right@donkey@
+\newif\if@pingu@x@horse@left@reindeer@
+\newif\if@pingu@x@horse@right@reindeer@
 \pingu@create@wing@extra{horse}{%
     horse \@lr/.code                       = {\pingu@set@extra{horse\@lr}{true}\pingu@color{horse\@lr}{##1}},
     horse \@lr/.default                    = pingu@bronze!80!pingu@black,
     horse \@lr\space flip/.is if           = @pingu@x@horse@\@lr @flip@,
     horse \@lr\space donkey/.is if         = @pingu@x@horse@\@lr @donkey@,
+    horse \@lr\space reindeer/.is if       = @pingu@x@horse@\@lr @reindeer@,
+    horse \@lr\space antlers/.code         = \pingu@color{horse\@lr @antlers}{##1},%
+    horse \@lr\space fur/.code             = \pingu@color{horse\@lr @fur}{##1},%
+    horse \@lr\space reindeer nose/.code   = \pingu@color{horse\@lr @reindeer@nose}{##1},%
     horse \@lr\space has base/.is if       = @pingu@x@horse@\@lr @base@,
     horse \@lr\space draw/.code            = \pingu@color{horse\@lr @draw}{##1},%
     horse \@lr\space line width/.code      = \@namedef{pingu@horse\@lr @x@line@width}{##1},%
@@ -3424,7 +3531,7 @@ to[bend right=7] ++(-.05,-.2) to[bend left=13] ++(-.2,-1.15) to[bend right=13] +
     horse \@lr\space xshift/.code          = \@namedef{pingu@x@horse\@lr @xshift}{##1},
     horse \@lr\space yshift/.code          = \@namedef{pingu@x@horse\@lr @yshift}{##1},
     horse \@lr\space on base/.style        ={/pingu/horse \@lr\space yshift=4cm},
-}{horse \@lr\space draw=\csname pingu@color@horse\@lr\endcsname!80!pingu@black,horse \@lr\space mane=\csname pingu@color@horse\@lr\endcsname!86!pingu@white,horse \@lr\space mane draw=\csname pingu@color@horse\@lr @mane\endcsname!80!pingu@black,horse \@lr\space eyes=\csname pingu@color@horse\@lr @draw\endcsname,horse \@lr\space mouth=\csname pingu@color@horse\@lr @draw\endcsname,horse \@lr\space nose=\csname pingu@color@horse\@lr @draw\endcsname,horse \@lr\space ears=\csname pingu@color@horse\@lr\endcsname,horse \@lr\space thatch=\csname pingu@color@horse\@lr @mane\endcsname,horse \@lr\space thatch draw=\csname pingu@color@horse\@lr @thatch\endcsname!80!pingu@black,horse \@lr\space tail=\csname pingu@color@horse\@lr @mane\endcsname,horse \@lr\space tail draw=\csname pingu@color@horse\@lr @tail\endcsname!80!pingu@black,horse \@lr\space has base=false,horse \@lr\space base=lightgray!90!black,horse \@lr\space base draw=\csname pingu@color@horse\@lr @base\endcsname!91!pingu@black,horse \@lr\space base shade=lightgray!80!black,horse \@lr\space base shade draw=\csname pingu@color@horse\@lr @base@shade\endcsname!91!pingu@black,horse \@lr\space xshift=0pt,horse \@lr\space yshift=0pt,horse \@lr\space flip=\ifx\@lr\pingu@str@wing@left true\else false\fi,horse \@lr\space donkey=false,horse \@lr\space line width=1.75pt,horse \@lr\space hoofs=\@pingu@none}
+}{horse \@lr\space draw=\csname pingu@color@horse\@lr\endcsname!80!pingu@black,horse \@lr\space mane=\csname pingu@color@horse\@lr\endcsname!86!pingu@white,horse \@lr\space mane draw=\csname pingu@color@horse\@lr @mane\endcsname!80!pingu@black,horse \@lr\space eyes=\csname pingu@color@horse\@lr @draw\endcsname,horse \@lr\space mouth=\csname pingu@color@horse\@lr @draw\endcsname,horse \@lr\space nose=\csname pingu@color@horse\@lr @draw\endcsname,horse \@lr\space ears=\csname pingu@color@horse\@lr\endcsname,horse \@lr\space thatch=\csname pingu@color@horse\@lr @mane\endcsname,horse \@lr\space thatch draw=\csname pingu@color@horse\@lr @thatch\endcsname!80!pingu@black,horse \@lr\space tail=\csname pingu@color@horse\@lr @mane\endcsname,horse \@lr\space tail draw=\csname pingu@color@horse\@lr @tail\endcsname!80!pingu@black,horse \@lr\space has base=false,horse \@lr\space base=lightgray!90!black,horse \@lr\space base draw=\csname pingu@color@horse\@lr @base\endcsname!91!pingu@black,horse \@lr\space base shade=lightgray!80!black,horse \@lr\space base shade draw=\csname pingu@color@horse\@lr @base@shade\endcsname!91!pingu@black,horse \@lr\space xshift=0pt,horse \@lr\space yshift=0pt,horse \@lr\space flip=\ifx\@lr\pingu@str@wing@left true\else false\fi,horse \@lr\space donkey=false,horse \@lr\space reindeer=false,horse \@lr\space antlers=pingu@bronze!45!pingu@black,horse \@lr\space fur=pingu@bronze!22!pingu@white,horse \@lr\space reindeer nose=pingu@red,horse \@lr\space line width=1.75pt,horse \@lr\space hoofs=\@pingu@none}
 
 \def\pingu@draw@wi@horse#1{%
     \pingu@setup@wing{horse}{#1}%
@@ -3448,6 +3555,7 @@ to[bend right=7] ++(-.05,-.2) to[bend left=13] ++(-.2,-1.15) to[bend right=13] +
 \newif\if@pingu@x@horse@on@base@
 \newif\if@pingu@x@horse@on@boundingbox@
 \newif\if@pingu@x@horse@on@donkey@
+\newif\if@pingu@x@horse@on@reindeer@
 \pingu@create@extra{horseon}{%
     on horse/.code                  = {\pingu@set@extra{horseon}{true}\pingu@color{horseon}{#1}},
     on horse/.default               = pingu@bronze!80!pingu@black,
@@ -3455,6 +3563,10 @@ to[bend right=7] ++(-.05,-.2) to[bend left=13] ++(-.2,-1.15) to[bend right=13] +
     horse behind/.default           = pingu@bronze!80!pingu@black,
     on horse flip/.is if            = @pingu@x@horse@on@flip@,
     on horse donkey/.is if          = @pingu@x@horse@on@donkey@,
+    on horse reindeer/.is if        = @pingu@x@horse@on@reindeer@,
+    on horse antlers/.code          = \pingu@color{horseon@antlers}{#1},%
+    on horse fur/.code              = \pingu@color{horseon@fur}{#1},%
+    on horse reindeer nose/.code    = \pingu@color{horseon@reindeer@nose}{#1},%
     on horse has base/.is if        = @pingu@x@horse@on@base@,
     on horse has bounding box/.is if = @pingu@x@horse@on@boundingbox@,
     on horse draw/.code             = \pingu@color{horseon@draw}{#1},%
@@ -3485,7 +3597,7 @@ to[bend right=7] ++(-.05,-.2) to[bend left=13] ++(-.2,-1.15) to[bend right=13] +
     on horse xshift/.code           = \@namedef{pingu@x@horseon@xshift}{#1},
     on horse yshift/.code           = \@namedef{pingu@x@horseon@yshift}{#1},
     on horse scale/.code            = \@namedef{pingu@x@horseon@scale}{#1}
-}{on horse draw=\pingu@color@horseon!80!pingu@black,on horse mane=\pingu@color@horseon!86!pingu@white,on horse mane draw=\pingu@color@horseon@mane!80!pingu@black,on horse eyes=\pingu@color@horseon@draw,on horse mouth=\pingu@color@horseon@draw,on horse nose=\pingu@color@horseon@draw,on horse ears=\pingu@color@horseon,on horse thatch=\pingu@color@horseon@mane,on horse thatch draw=\pingu@color@horseon@thatch!80!pingu@black,on horse tail=\pingu@color@horseon@mane,on horse tail draw=\pingu@color@horseon@tail!80!pingu@black,on horse has base=false,on horse base=lightgray!90!black,on horse base draw=\pingu@color@horseon@base!91!pingu@black,on horse base shade=lightgray!80!black,on horse base shade draw=\pingu@color@horseon@base@shade!91!pingu@black,on horse xshift=0pt,on horse yshift=0pt,on horse flip=false,on horse scale=0.75,on horse has bounding box=false,on horse donkey=false,on horse line width=1.75pt,on horse hoofs=\@pingu@none}
+}{on horse draw=\pingu@color@horseon!80!pingu@black,on horse mane=\pingu@color@horseon!86!pingu@white,on horse mane draw=\pingu@color@horseon@mane!80!pingu@black,on horse eyes=\pingu@color@horseon@draw,on horse mouth=\pingu@color@horseon@draw,on horse nose=\pingu@color@horseon@draw,on horse ears=\pingu@color@horseon,on horse thatch=\pingu@color@horseon@mane,on horse thatch draw=\pingu@color@horseon@thatch!80!pingu@black,on horse tail=\pingu@color@horseon@mane,on horse tail draw=\pingu@color@horseon@tail!80!pingu@black,on horse has base=false,on horse base=lightgray!90!black,on horse base draw=\pingu@color@horseon@base!91!pingu@black,on horse base shade=lightgray!80!black,on horse base shade draw=\pingu@color@horseon@base@shade!91!pingu@black,on horse xshift=0pt,on horse yshift=0pt,on horse flip=false,on horse scale=0.75,on horse has bounding box=false,on horse donkey=false,on horse reindeer=false,on horse antlers=pingu@bronze!45!pingu@black,on horse fur=pingu@bronze!22!pingu@white,on horse reindeer nose=pingu@red,on horse line width=1.75pt,on horse hoofs=\@pingu@none}
 
 
 \def\pingu@draw@eb@horseon{%
