@@ -137,6 +137,17 @@ target_list.doc.func = function()
     return (ok == true or ok == 0) and 0 or 1
 end
 
+-- the web page, see web/; it is in none of the file lists above, so nothing of it goes to CTAN ==
+for name, desc in pairs({site = "Builds the web page into web/build/site", serve = "Builds and shows the web page locally"}) do
+    target_list[name] = {
+        desc = desc,
+        func = function()
+            local ok = os.execute("bash web/build.sh" .. (name == "serve" and " serve" or ""))
+            return (ok == true or ok == 0) and 0 or 1
+        end
+    }
+end
+
 -- tests: 'l3build check' draws all the examples of the documentation and the body types ==
 checkengines = {"pdftex"}
 stdengine = "pdftex"
