@@ -608,7 +608,7 @@
 \gadget{tilt-left}{scarf}
 \gadget{normal}{fire right}
 \gadget{normal}{water right}
-\gadget{normal}{earth right,earth right moss}
+\gadget{normal}{earth right,earth right moss=!hide}
 \gadget{normal}{air right}
 \gadget{normal}{lightning right}
 \gadget{normal}{ring staff right,ring staff right gem}
@@ -618,14 +618,14 @@
 \gadget{normal}{topknot,topknot pin,topknot ribbon ends}
 \gadget{normal}{topknot,topknot emblem,topknot emblem shape=earth}
 \gadget{normal}{robe,robe fur}
-\gadget{normal}{mantle,mantle clasp}
+\gadget{normal}{mantle front,mantle front clasp=!hide}
 \gadget{normal}{water clan}
 \gadget{normal}{fire clan}
 \gadget{normal}{earth clan}
 \gadget{normal}{air clan}
 \gadget{chubby}{fire right}
 \gadget{chubby}{water right}
-\gadget{chubby}{earth right,earth right moss}
+\gadget{chubby}{earth right,earth right moss=!hide}
 \gadget{chubby}{air right}
 \gadget{chubby}{lightning right}
 \gadget{chubby}{ring staff right,ring staff right gem}
@@ -635,14 +635,14 @@
 \gadget{chubby}{topknot,topknot pin,topknot ribbon ends}
 \gadget{chubby}{topknot,topknot emblem,topknot emblem shape=earth}
 \gadget{chubby}{robe,robe fur}
-\gadget{chubby}{mantle,mantle clasp}
+\gadget{chubby}{mantle front,mantle front clasp=!hide}
 \gadget{chubby}{water clan}
 \gadget{chubby}{fire clan}
 \gadget{chubby}{earth clan}
 \gadget{chubby}{air clan}
 \gadget{legacy}{fire right}
 \gadget{legacy}{water right}
-\gadget{legacy}{earth right,earth right moss}
+\gadget{legacy}{earth right,earth right moss=!hide}
 \gadget{legacy}{air right}
 \gadget{legacy}{lightning right}
 \gadget{legacy}{ring staff right,ring staff right gem}
@@ -652,14 +652,14 @@
 \gadget{legacy}{topknot,topknot pin,topknot ribbon ends}
 \gadget{legacy}{topknot,topknot emblem,topknot emblem shape=earth}
 \gadget{legacy}{robe,robe fur}
-\gadget{legacy}{mantle,mantle clasp}
+\gadget{legacy}{mantle front,mantle front clasp=!hide}
 \gadget{legacy}{water clan}
 \gadget{legacy}{fire clan}
 \gadget{legacy}{earth clan}
 \gadget{legacy}{air clan}
 \gadget{tilt-right}{fire right}
 \gadget{tilt-right}{water right}
-\gadget{tilt-right}{earth right,earth right moss}
+\gadget{tilt-right}{earth right,earth right moss=!hide}
 \gadget{tilt-right}{air right}
 \gadget{tilt-right}{lightning right}
 \gadget{tilt-right}{ring staff right,ring staff right gem}
@@ -669,14 +669,14 @@
 \gadget{tilt-right}{topknot,topknot pin,topknot ribbon ends}
 \gadget{tilt-right}{topknot,topknot emblem,topknot emblem shape=earth}
 \gadget{tilt-right}{robe,robe fur}
-\gadget{tilt-right}{mantle,mantle clasp}
+\gadget{tilt-right}{mantle front,mantle front clasp=!hide}
 \gadget{tilt-right}{water clan}
 \gadget{tilt-right}{fire clan}
 \gadget{tilt-right}{earth clan}
 \gadget{tilt-right}{air clan}
 \gadget{tilt-left}{fire right}
 \gadget{tilt-left}{water right}
-\gadget{tilt-left}{earth right,earth right moss}
+\gadget{tilt-left}{earth right,earth right moss=!hide}
 \gadget{tilt-left}{air right}
 \gadget{tilt-left}{lightning right}
 \gadget{tilt-left}{ring staff right,ring staff right gem}
@@ -686,25 +686,25 @@
 \gadget{tilt-left}{topknot,topknot pin,topknot ribbon ends}
 \gadget{tilt-left}{topknot,topknot emblem,topknot emblem shape=earth}
 \gadget{tilt-left}{robe,robe fur}
-\gadget{tilt-left}{mantle,mantle clasp}
+\gadget{tilt-left}{mantle front,mantle front clasp=!hide}
 \gadget{tilt-left}{water clan}
 \gadget{tilt-left}{fire clan}
 \gadget{tilt-left}{earth clan}
 \gadget{tilt-left}{air clan}
 \gadget{normal}{wings wave,fire left,earth right}
-\gadget{normal}{wings wave,robe,robe fur,marks,mantle}
+\gadget{normal}{wings wave,robe,robe fur,marks,mantle front}
 \gadget{normal}{wings raise,fire left,earth right}
-\gadget{normal}{wings raise,robe,robe fur,marks,mantle}
+\gadget{normal}{wings raise,robe,robe fur,marks,mantle front}
 \gadget{normal}{wings grab,fire left,earth right}
-\gadget{normal}{wings grab,robe,robe fur,marks,mantle}
+\gadget{normal}{wings grab,robe,robe fur,marks,mantle front}
 \gadget{normal}{wings shock,fire left,earth right}
-\gadget{normal}{wings shock,robe,robe fur,marks,mantle}
+\gadget{normal}{wings shock,robe,robe fur,marks,mantle front}
 \gadget{normal}{wings hug,fire left,earth right}
-\gadget{normal}{wings hug,robe,robe fur,marks,mantle}
+\gadget{normal}{wings hug,robe,robe fur,marks,mantle front}
 \gadget{normal}{wings none,fire left,earth right}
-\gadget{normal}{wings none,robe,robe fur,marks,mantle}
+\gadget{normal}{wings none,robe,robe fur,marks,mantle front}
 \gadget{normal}{wings stretch,cloak}
-\gadget{normal}{wings stretch,robe,robe fur,marks,marks lines,mantle}
+\gadget{normal}{wings stretch,robe,robe fur,marks,marks lines,mantle front}
 \gadget{normal}{wings stretch,glow}
 \gadget{normal}{wings stretch,fire left,fire left amount=7,earth right,earth right size=2}
 \gadget{normal}{wings stretch,trail left,trail right}
@@ -717,7 +717,7 @@
 \gadget{normal}{wings stretch,fan left,ring staff right}
 \gadget{normal}{wings stretch,:back,robe}
 \gadget{legacy}{wings stretch,cloak}
-\gadget{legacy}{wings stretch,robe,robe fur,marks,marks lines,mantle}
+\gadget{legacy}{wings stretch,robe,robe fur,marks,marks lines,mantle front}
 \gadget{legacy}{wings stretch,glow}
 \gadget{legacy}{wings stretch,fire left,fire left amount=7,earth right,earth right size=2}
 \gadget{legacy}{wings stretch,trail left,trail right}
@@ -730,7 +730,7 @@
 \gadget{legacy}{wings stretch,fan left,ring staff right}
 \gadget{legacy}{wings stretch,:back,robe}
 \gadget{normal}{wings push,cloak}
-\gadget{normal}{wings push,robe,robe fur,marks,marks lines,mantle}
+\gadget{normal}{wings push,robe,robe fur,marks,marks lines,mantle front}
 \gadget{normal}{wings push,glow}
 \gadget{normal}{wings push,fire left,fire left amount=7,earth right,earth right size=2}
 \gadget{normal}{wings push,trail left,trail right}
@@ -743,7 +743,7 @@
 \gadget{normal}{wings push,fan left,ring staff right}
 \gadget{normal}{wings push,:back,robe}
 \gadget{legacy}{wings push,cloak}
-\gadget{legacy}{wings push,robe,robe fur,marks,marks lines,mantle}
+\gadget{legacy}{wings push,robe,robe fur,marks,marks lines,mantle front}
 \gadget{legacy}{wings push,glow}
 \gadget{legacy}{wings push,fire left,fire left amount=7,earth right,earth right size=2}
 \gadget{legacy}{wings push,trail left,trail right}
@@ -756,7 +756,7 @@
 \gadget{legacy}{wings push,fan left,ring staff right}
 \gadget{legacy}{wings push,:back,robe}
 \gadget{normal}{wings arch,cloak}
-\gadget{normal}{wings arch,robe,robe fur,marks,marks lines,mantle}
+\gadget{normal}{wings arch,robe,robe fur,marks,marks lines,mantle front}
 \gadget{normal}{wings arch,glow}
 \gadget{normal}{wings arch,fire left,fire left amount=7,earth right,earth right size=2}
 \gadget{normal}{wings arch,trail left,trail right}
@@ -769,7 +769,7 @@
 \gadget{normal}{wings arch,fan left,ring staff right}
 \gadget{normal}{wings arch,:back,robe}
 \gadget{legacy}{wings arch,cloak}
-\gadget{legacy}{wings arch,robe,robe fur,marks,marks lines,mantle}
+\gadget{legacy}{wings arch,robe,robe fur,marks,marks lines,mantle front}
 \gadget{legacy}{wings arch,glow}
 \gadget{legacy}{wings arch,fire left,fire left amount=7,earth right,earth right size=2}
 \gadget{legacy}{wings arch,trail left,trail right}
@@ -782,7 +782,7 @@
 \gadget{legacy}{wings arch,fan left,ring staff right}
 \gadget{legacy}{wings arch,:back,robe}
 \gadget{normal}{wings guard,cloak}
-\gadget{normal}{wings guard,robe,robe fur,marks,marks lines,mantle}
+\gadget{normal}{wings guard,robe,robe fur,marks,marks lines,mantle front}
 \gadget{normal}{wings guard,glow}
 \gadget{normal}{wings guard,fire left,fire left amount=7,earth right,earth right size=2}
 \gadget{normal}{wings guard,trail left,trail right}
@@ -795,7 +795,7 @@
 \gadget{normal}{wings guard,fan left,ring staff right}
 \gadget{normal}{wings guard,:back,robe}
 \gadget{legacy}{wings guard,cloak}
-\gadget{legacy}{wings guard,robe,robe fur,marks,marks lines,mantle}
+\gadget{legacy}{wings guard,robe,robe fur,marks,marks lines,mantle front}
 \gadget{legacy}{wings guard,glow}
 \gadget{legacy}{wings guard,fire left,fire left amount=7,earth right,earth right size=2}
 \gadget{legacy}{wings guard,trail left,trail right}
@@ -832,7 +832,7 @@
 \gadget{normal}{topknot=!hide}
 \gadget{normal}{topknot,topknot emblem=!hide}
 \gadget{normal}{marks=!hide}
-\gadget{normal}{mantle=!hide}
+\gadget{normal}{mantle front=!hide}
 \gadget{normal}{robe=!hide}
 \gadget{normal}{xshift=18cm,left wing hug,fan left,:ghost glow}
 \gadget{normal}{bill smile}
@@ -887,7 +887,7 @@
 \gadget{normal}{wind swirl=!hide}
 \gadget{normal}{trail left=!hide,trail left motion=up}
 \gadget{normal}{wings bend,cloak}
-\gadget{normal}{wings bend,robe,robe fur,marks,marks lines,mantle}
+\gadget{normal}{wings bend,robe,robe fur,marks,marks lines,mantle front}
 \gadget{normal}{wings bend,glow}
 \gadget{normal}{wings bend,fire left,fire left amount=7,earth right,earth right size=2}
 \gadget{normal}{wings bend,trail left,trail right}
@@ -900,7 +900,7 @@
 \gadget{normal}{wings bend,fan left,ring staff right}
 \gadget{normal}{wings bend,:back,robe}
 \gadget{legacy}{wings bend,cloak}
-\gadget{legacy}{wings bend,robe,robe fur,marks,marks lines,mantle}
+\gadget{legacy}{wings bend,robe,robe fur,marks,marks lines,mantle front}
 \gadget{legacy}{wings bend,glow}
 \gadget{legacy}{wings bend,fire left,fire left amount=7,earth right,earth right size=2}
 \gadget{legacy}{wings bend,trail left,trail right}
@@ -970,11 +970,11 @@
 \gadget{legacy}{earth floor,wings wave}
 \gadget{tilt-right}{earth floor,wings wave}
 \gadget{tilt-left}{earth floor,wings wave}
-\gadget{normal}{earth moss,earth floor,earth aura}
-\gadget{chubby}{earth moss,earth floor,earth aura}
-\gadget{legacy}{earth moss,earth floor,earth aura}
-\gadget{tilt-right}{earth moss,earth floor,earth aura}
-\gadget{tilt-left}{earth moss,earth floor,earth aura}
+\gadget{normal}{earth moss=!hide,earth floor,earth aura}
+\gadget{chubby}{earth moss=!hide,earth floor,earth aura}
+\gadget{legacy}{earth moss=!hide,earth floor,earth aura}
+\gadget{tilt-right}{earth moss=!hide,earth floor,earth aura}
+\gadget{tilt-left}{earth moss=!hide,earth floor,earth aura}
 \gadget{normal}{earth floor=!hide}
 \gadget{normal}{earth aura,wings wave}
 \gadget{chubby}{earth aura,wings wave}

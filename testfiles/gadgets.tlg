@@ -641,7 +641,7 @@ ok tilt-left shirt
 ok tilt-left scarf
 ok normal fire right
 ok normal water right
-ok normal earth right,earth right moss
+ok normal earth right,earth right moss=!hide
 ok normal air right
 ok normal lightning right
 ok normal ring staff right,ring staff right gem
@@ -651,14 +651,14 @@ ok normal beads,beads pendant
 ok normal topknot,topknot pin,topknot ribbon ends
 ok normal topknot,topknot emblem,topknot emblem shape=earth
 ok normal robe,robe fur
-ok normal mantle,mantle clasp
+ok normal mantle front,mantle front clasp=!hide
 ok normal water clan
 ok normal fire clan
 ok normal earth clan
 ok normal air clan
 ok chubby fire right
 ok chubby water right
-ok chubby earth right,earth right moss
+ok chubby earth right,earth right moss=!hide
 ok chubby air right
 ok chubby lightning right
 ok chubby ring staff right,ring staff right gem
@@ -668,14 +668,14 @@ ok chubby beads,beads pendant
 ok chubby topknot,topknot pin,topknot ribbon ends
 ok chubby topknot,topknot emblem,topknot emblem shape=earth
 ok chubby robe,robe fur
-ok chubby mantle,mantle clasp
+ok chubby mantle front,mantle front clasp=!hide
 ok chubby water clan
 ok chubby fire clan
 ok chubby earth clan
 ok chubby air clan
 ok legacy fire right
 ok legacy water right
-ok legacy earth right,earth right moss
+ok legacy earth right,earth right moss=!hide
 ok legacy air right
 ok legacy lightning right
 ok legacy ring staff right,ring staff right gem
@@ -685,14 +685,14 @@ ok legacy beads,beads pendant
 ok legacy topknot,topknot pin,topknot ribbon ends
 ok legacy topknot,topknot emblem,topknot emblem shape=earth
 ok legacy robe,robe fur
-ok legacy mantle,mantle clasp
+ok legacy mantle front,mantle front clasp=!hide
 ok legacy water clan
 ok legacy fire clan
 ok legacy earth clan
 ok legacy air clan
 ok tilt-right fire right
 ok tilt-right water right
-ok tilt-right earth right,earth right moss
+ok tilt-right earth right,earth right moss=!hide
 ok tilt-right air right
 ok tilt-right lightning right
 ok tilt-right ring staff right,ring staff right gem
@@ -702,14 +702,14 @@ ok tilt-right beads,beads pendant
 ok tilt-right topknot,topknot pin,topknot ribbon ends
 ok tilt-right topknot,topknot emblem,topknot emblem shape=earth
 ok tilt-right robe,robe fur
-ok tilt-right mantle,mantle clasp
+ok tilt-right mantle front,mantle front clasp=!hide
 ok tilt-right water clan
 ok tilt-right fire clan
 ok tilt-right earth clan
 ok tilt-right air clan
 ok tilt-left fire right
 ok tilt-left water right
-ok tilt-left earth right,earth right moss
+ok tilt-left earth right,earth right moss=!hide
 ok tilt-left air right
 ok tilt-left lightning right
 ok tilt-left ring staff right,ring staff right gem
@@ -719,25 +719,25 @@ ok tilt-left beads,beads pendant
 ok tilt-left topknot,topknot pin,topknot ribbon ends
 ok tilt-left topknot,topknot emblem,topknot emblem shape=earth
 ok tilt-left robe,robe fur
-ok tilt-left mantle,mantle clasp
+ok tilt-left mantle front,mantle front clasp=!hide
 ok tilt-left water clan
 ok tilt-left fire clan
 ok tilt-left earth clan
 ok tilt-left air clan
 ok normal wings wave,fire left,earth right
-ok normal wings wave,robe,robe fur,marks,mantle
+ok normal wings wave,robe,robe fur,marks,mantle front
 ok normal wings raise,fire left,earth right
-ok normal wings raise,robe,robe fur,marks,mantle
+ok normal wings raise,robe,robe fur,marks,mantle front
 ok normal wings grab,fire left,earth right
-ok normal wings grab,robe,robe fur,marks,mantle
+ok normal wings grab,robe,robe fur,marks,mantle front
 ok normal wings shock,fire left,earth right
-ok normal wings shock,robe,robe fur,marks,mantle
+ok normal wings shock,robe,robe fur,marks,mantle front
 ok normal wings hug,fire left,earth right
-ok normal wings hug,robe,robe fur,marks,mantle
+ok normal wings hug,robe,robe fur,marks,mantle front
 ok normal wings none,fire left,earth right
-ok normal wings none,robe,robe fur,marks,mantle
+ok normal wings none,robe,robe fur,marks,mantle front
 ok normal wings stretch,cloak
-ok normal wings stretch,robe,robe fur,marks,marks lines,mantle
+ok normal wings stretch,robe,robe fur,marks,marks lines,mantle front
 ok normal wings stretch,glow
 ok normal wings stretch,fire left,fire left amount=7,earth right,earth right size=2
 ok normal wings stretch,trail left,trail right
@@ -750,7 +750,7 @@ ok normal wings stretch,meta-dots
 ok normal wings stretch,fan left,ring staff right
 ok normal wings stretch,:back,robe
 ok legacy wings stretch,cloak
-ok legacy wings stretch,robe,robe fur,marks,marks lines,mantle
+ok legacy wings stretch,robe,robe fur,marks,marks lines,mantle front
 Missing character: There is no ; in font nullfont!
 Missing character: There is no ; in font nullfont!
 Missing character: There is no ; in font nullfont!
@@ -769,7 +769,7 @@ ok legacy wings stretch,meta-dots
 ok legacy wings stretch,fan left,ring staff right
 ok legacy wings stretch,:back,robe
 ok normal wings push,cloak
-ok normal wings push,robe,robe fur,marks,marks lines,mantle
+ok normal wings push,robe,robe fur,marks,marks lines,mantle front
 ok normal wings push,glow
 ok normal wings push,fire left,fire left amount=7,earth right,earth right size=2
 ok normal wings push,trail left,trail right
@@ -782,7 +782,7 @@ ok normal wings push,meta-dots
 ok normal wings push,fan left,ring staff right
 ok normal wings push,:back,robe
 ok legacy wings push,cloak
-ok legacy wings push,robe,robe fur,marks,marks lines,mantle
+ok legacy wings push,robe,robe fur,marks,marks lines,mantle front
 Missing character: There is no ; in font nullfont!
 Missing character: There is no ; in font nullfont!
 Missing character: There is no ; in font nullfont!
@@ -801,7 +801,7 @@ ok legacy wings push,meta-dots
 ok legacy wings push,fan left,ring staff right
 ok legacy wings push,:back,robe
 ok normal wings arch,cloak
-ok normal wings arch,robe,robe fur,marks,marks lines,mantle
+ok normal wings arch,robe,robe fur,marks,marks lines,mantle front
 ok normal wings arch,glow
 ok normal wings arch,fire left,fire left amount=7,earth right,earth right size=2
 ok normal wings arch,trail left,trail right
@@ -814,7 +814,7 @@ ok normal wings arch,meta-dots
 ok normal wings arch,fan left,ring staff right
 ok normal wings arch,:back,robe
 ok legacy wings arch,cloak
-ok legacy wings arch,robe,robe fur,marks,marks lines,mantle
+ok legacy wings arch,robe,robe fur,marks,marks lines,mantle front
 Missing character: There is no ; in font nullfont!
 Missing character: There is no ; in font nullfont!
 Missing character: There is no ; in font nullfont!
@@ -833,7 +833,7 @@ ok legacy wings arch,meta-dots
 ok legacy wings arch,fan left,ring staff right
 ok legacy wings arch,:back,robe
 ok normal wings guard,cloak
-ok normal wings guard,robe,robe fur,marks,marks lines,mantle
+ok normal wings guard,robe,robe fur,marks,marks lines,mantle front
 ok normal wings guard,glow
 ok normal wings guard,fire left,fire left amount=7,earth right,earth right size=2
 ok normal wings guard,trail left,trail right
@@ -846,7 +846,7 @@ ok normal wings guard,meta-dots
 ok normal wings guard,fan left,ring staff right
 ok normal wings guard,:back,robe
 ok legacy wings guard,cloak
-ok legacy wings guard,robe,robe fur,marks,marks lines,mantle
+ok legacy wings guard,robe,robe fur,marks,marks lines,mantle front
 Missing character: There is no ; in font nullfont!
 Missing character: There is no ; in font nullfont!
 Missing character: There is no ; in font nullfont!
@@ -889,7 +889,7 @@ ok normal beads=!hide
 ok normal topknot=!hide
 ok normal topknot,topknot emblem=!hide
 ok normal marks=!hide
-ok normal mantle=!hide
+ok normal mantle front=!hide
 ok normal robe=!hide
 ok normal xshift=18cm,left wing hug,fan left,:ghost glow
 ok normal bill smile
@@ -944,7 +944,7 @@ ok tilt-left wings guard,fire left,trail left,trail left motion=up,trail right,t
 ok normal wind swirl=!hide
 ok normal trail left=!hide,trail left motion=up
 ok normal wings bend,cloak
-ok normal wings bend,robe,robe fur,marks,marks lines,mantle
+ok normal wings bend,robe,robe fur,marks,marks lines,mantle front
 ok normal wings bend,glow
 ok normal wings bend,fire left,fire left amount=7,earth right,earth right size=2
 ok normal wings bend,trail left,trail right
@@ -957,7 +957,7 @@ ok normal wings bend,meta-dots
 ok normal wings bend,fan left,ring staff right
 ok normal wings bend,:back,robe
 ok legacy wings bend,cloak
-ok legacy wings bend,robe,robe fur,marks,marks lines,mantle
+ok legacy wings bend,robe,robe fur,marks,marks lines,mantle front
 Missing character: There is no ; in font nullfont!
 Missing character: There is no ; in font nullfont!
 Missing character: There is no ; in font nullfont!
@@ -1033,11 +1033,11 @@ ok chubby earth floor,wings wave
 ok legacy earth floor,wings wave
 ok tilt-right earth floor,wings wave
 ok tilt-left earth floor,wings wave
-ok normal earth moss,earth floor,earth aura
-ok chubby earth moss,earth floor,earth aura
-ok legacy earth moss,earth floor,earth aura
-ok tilt-right earth moss,earth floor,earth aura
-ok tilt-left earth moss,earth floor,earth aura
+ok normal earth moss=!hide,earth floor,earth aura
+ok chubby earth moss=!hide,earth floor,earth aura
+ok legacy earth moss=!hide,earth floor,earth aura
+ok tilt-right earth moss=!hide,earth floor,earth aura
+ok tilt-left earth moss=!hide,earth floor,earth aura
 ok normal earth floor=!hide
 ok normal earth aura,wings wave
 ok chubby earth aura,wings wave

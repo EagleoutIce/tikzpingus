@@ -313,11 +313,11 @@ ok key-robe-sash-raise
 ok key-robe-sleeves-color
 ok key-robe-cuffs
 ok key-robe-sleeves-length
-ok key-mantle
-ok key-mantle-clasp
-ok key-mantle-trim
-ok key-mantle-collar
-ok key-mantle-length
+ok key-mantle-front
+ok key-mantle-front-clasp
+ok key-mantle-front-trim
+ok key-mantle-front-collar
+ok key-mantle-front-length
 ok key-water-clan
 ok key-fire-clan
 ok key-earth-clan

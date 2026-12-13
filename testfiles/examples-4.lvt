@@ -905,7 +905,7 @@
 \end{tikzpicture}}
 \ex{key-earth-left-moss}{%
 \begin{tikzpicture}
-	\pingu[earth left, earth left moss]
+	\pingu[earth left, earth left moss=pingu@yellow]
 \end{tikzpicture}}
 \ex{key-earth-left-position}{%
 \begin{tikzpicture}
@@ -933,7 +933,7 @@
 \end{tikzpicture}}
 \ex{key-earth-right-moss}{%
 \begin{tikzpicture}
-	\pingu[earth right, earth right moss]
+	\pingu[earth right, earth right moss=pingu@yellow]
 \end{tikzpicture}}
 \ex{key-earth-right-position}{%
 \begin{tikzpicture}
@@ -1243,25 +1243,25 @@
 \begin{tikzpicture}
 	\pingu[robe,robe sleeves length=4mm]
 \end{tikzpicture}}
-\ex{key-mantle}{%
+\ex{key-mantle-front}{%
 \begin{tikzpicture}
-	\pingu[mantle=teal]
+	\pingu[mantle front=teal]
 \end{tikzpicture}}
-\ex{key-mantle-clasp}{%
+\ex{key-mantle-front-clasp}{%
 \begin{tikzpicture}
-	\pingu[mantle, mantle clasp]
+	\pingu[mantle front, mantle front clasp=teal]
 \end{tikzpicture}}
-\ex{key-mantle-trim}{%
+\ex{key-mantle-front-trim}{%
 \begin{tikzpicture}
-	\pingu[mantle,mantle trim=green]
+	\pingu[mantle front,mantle front trim=green]
 \end{tikzpicture}}
-\ex{key-mantle-collar}{%
+\ex{key-mantle-front-collar}{%
 \begin{tikzpicture}
-	\pingu[mantle,mantle collar=green]
+	\pingu[mantle front,mantle front collar=green]
 \end{tikzpicture}}
-\ex{key-mantle-length}{%
+\ex{key-mantle-front-length}{%
 \begin{tikzpicture}
-	\pingu[mantle,mantle length=2mm]
+	\pingu[mantle front,mantle front length=2mm]
 \end{tikzpicture}}
 \ex{key-water-clan}{%
 \begin{tikzpicture}
@@ -1354,7 +1354,7 @@
 \ex{clan-colors}{%
 \begin{tikzpicture}
 	\pingu[water clan=teal]
-	\pingu[air clan=pingu@purple, mantle=!hide, xshift=3cm]
+	\pingu[air clan=pingu@purple, mantle front=!hide, xshift=3cm]
 	\pingu[fire clan, topknot, topknot emblem, xshift=6cm]
 \end{tikzpicture}}
 \ex{key-air-clan}{%
@@ -1647,15 +1647,15 @@
 \end{tikzpicture}}
 \ex{key-earth-moss}{%
 \begin{tikzpicture}
-	\pingu[earth moss, earth floor, earth left, left wing wave]
+	\pingu[earth moss=!hide, earth floor, earth left, left wing wave]
 \end{tikzpicture}}
 \ex{key-earth-aura-moss}{%
 \begin{tikzpicture}
-	\pingu[earth aura, earth aura moss, wings arch]
+	\pingu[earth aura, earth aura moss=pingu@yellow, wings arch]
 \end{tikzpicture}}
 \ex{key-earth-floor-moss}{%
 \begin{tikzpicture}
-	\pingu[earth floor, earth floor moss, wings wave]
+	\pingu[earth floor, earth floor moss=pingu@yellow, wings wave]
 \end{tikzpicture}}
 \ex{key-fire-aura}{%
 \begin{tikzpicture}
@@ -2039,7 +2039,7 @@
   \pingu[name=cinda, xshift=7.4cm, body type=legacy, fire clan, topknot, topknot ribbon ends, topknot pin, topknot emblem, right wing guard, left wing bend, eyes angry,
     fire floor, fire left, fire left amount=5, fire left size=1.2, trail left=pingu@yellow!45!pingu@red, trail left motion=up, trail left length=85]
   \pingu[name=boulder, yshift=-6cm, body type=legacy, earth clan, conical hat=pingu@bronze!52!pingu@white, beads, left wing push, right wing wave,
-    earth floor, earth left, earth left amount=3, earth moss, earth right, earth right size=1.4, trail left, trail left motion=up, trail left length=70, trail right, trail right motion=up, trail right length=70]
+    earth floor, earth left, earth left amount=3, earth right, earth right size=1.4, trail left, trail left motion=up, trail left length=70, trail right, trail right motion=up, trail right length=70]
   \pingu[name=whisp, xshift=7.4cm, yshift=-6cm, body type=legacy, air clan, beads=pingu@yellow!80!pingu@bronze, beads pendant=pingu@green!60!pingu@blue, left eye wink, right wing hug, left wing wave,
     wind swirl, wind swirl leaves, fan left=pingu@blue!75!pingu@white, ring staff right, ring staff right gem=pingu@green!60!pingu@blue, 
     marks=pingu@yellow!75!pingu@white, marks cheeks, marks lines, marks glow]
