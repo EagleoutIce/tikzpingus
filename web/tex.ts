@@ -21,7 +21,7 @@ const PARTS: [name: string, styles: string, settings: string, items: string][] =
   ['neck', '', '', 'scarf, tie, bow tie, medal, gold medal, silver medal, bronze medal, rectmedal, beads'],
   ['left wing', 'left wing', 'left wing color, left wing item flip, left wing item angle', wing('left')],
   ['right wing', 'right wing', 'right wing color, right wing item flip, right wing item angle', wing('right')],
-  ['body', 'body type, size', 'body, body front, belly text', 'heart, shirt, second shirt, pants, belt, cloak, cape, robe, mantle, water arch, water curl, wind swirl, fire aura, water aura, fire floor, water floor, air floor, earth floor, earth aura, lightning aura, sheriff star, devil wings, ' +
+  ['body', 'body type, size', 'body, body front, belly text', 'heart, shirt, second shirt, pants, belt, cloak, cape, robe, mantle front, water arch, water curl, wind swirl, fire aura, water aura, fire floor, water floor, air floor, earth floor, earth aura, lightning aura, sheriff star, devil wings, ' +
     'glow, cup, drums, banner, bee, rook, on horse, horse behind'],
   ['feet', 'feet', 'feet color, feet front', 'shoes, sneaker, flip-flops'],
 ];
@@ -263,7 +263,7 @@ export const OUTFITS: Record<string, Record<string, string>> = {
   devil: { ...L, eyes: 'devil', ':devil': '', 'devil wings': '', 'devil fork left': '' },
   'water clan': { eyes: 'shiny', 'water clan': '', topknot: '', 'left wing': 'bend', 'right wing': 'bend', 'water curl': '' },
   'fire clan': { eyes: 'angry', 'fire clan': '', topknot: '', 'topknot emblem': '', 'left wing': 'bend', 'right wing': 'guard', 'fire left': '', 'fire floor': '' },
-  'earth clan': { 'earth clan': '', 'conical hat': '', 'left wing': 'wave', 'earth left': '', 'earth left moss': '' },
+  'earth clan': { 'earth clan': '', 'conical hat': '', 'left wing': 'wave', 'earth left': '' },
   'air clan': { eyes: 'wink', 'air clan': '', beads: '', marks: '', 'left wing': 'raise', 'air left': '' },
   ghost: { ...L, eyes: 'shiny', ':ghost': '', halo: '', 'left wing': 'raise', 'right wing': 'raise' },
 };
