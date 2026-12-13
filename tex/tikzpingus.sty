@@ -668,6 +668,9 @@
 \pingu@anchor@shift\pingu@anchor@dx\pingu@anchor@x
 \pingu@anchor@shift\pingu@anchor@dy\pingu@anchor@y
 \scope[/pingu/@pingu@place,shift={(\pingu@anchor@dx,\pingu@anchor@dy)}]
+% line widths and rounded corners do not scale, \pingu@factor does it where they shape a gadget
+\pgfgettransformentries\pingu@ta\pingu@tb\pingu@tc\pingu@td\pingu@t\pingu@t
+\pgfmathsetmacro\pingu@factor{sqrt(abs(\pingu@ta*\pingu@td-\pingu@tb*\pingu@tc))}%
 \pingu@place@anchors
 \ifpengu@setup@manual@layers@\else\pingu@layers@open\fi
 % <@pingu setup>
@@ -949,9 +952,9 @@ to[out=270,in=270]
 \pingu@bend@legacy{-.95\pingu@side@h@half-\pingu@outer@off+.65\pingu@one} coordinate[pos=.77] (\pingu@name-waist-right) coordinate (@b) % for bottom clip
 % feety stuff
 to[out=270,in=270]
-    coordinate[pos=.3,yshift=-.25mm] (\pingu@name-foot-right)
-    coordinate[pos=.5,yshift=.875\pingu@one] (\pingu@name-bottom-center)
-    coordinate[pos=.7,yshift=-.25mm] (\pingu@name-foot-left)
+    coordinate[transform shape,pos=.3,yshift=-.25mm] (\pingu@name-foot-right)
+    coordinate[transform shape,pos=.5,yshift=.875\pingu@one] (\pingu@name-bottom-center)
+    coordinate[transform shape,pos=.7,yshift=-.25mm] (\pingu@name-foot-left)
 ++(2*\pingu@w@half,0)
 % right side
 \pingu@bend@legacy{.95\pingu@side@h@half+\pingu@outer@off-.65\pingu@one} coordinate[pos=.225] (\pingu@name-waist-left)
@@ -1503,7 +1506,7 @@ coordinate[pos=\pinguanglehl] (\pingu@name-head-left);
 
 \def\pingu@draw@eb@cup{%
     \pingu@block[rounded corners=.25mm]{\pingu@color@cup} (\pingu@name-belly-center)++(-.325cm,.275cm) to[bend right=2] ++(.5mm,-.675cm) to[bend right=8] ++(.55cm,\z@) to[bend right=2] ++(.5mm,.675cm);
-    \path (\pingu@name-belly-center)++(0,.275cm) -- (\pingu@name-bill) coordinate[pos=.5,xshift=-2mm] (\pingu@name-cup-straw-outer-angle);
+    \path (\pingu@name-belly-center)++(0,.275cm) -- (\pingu@name-bill) coordinate[transform shape,pos=.5,xshift=-2mm] (\pingu@name-cup-straw-outer-angle);
     \path (\pingu@name-belly-center)++(-.115cm,.275cm) coordinate (\pingu@name-straw-outer-start);
     \pingu@block[rounded corners=.15mm]{\pingu@color@cup@straw} (\pingu@name-straw-outer-start) -- (\pingu@name-cup-straw-outer-angle) -- (\pingu@name-bill) -- ++(.5mm,0) -- ([xshift=.5mm]\pingu@name-cup-straw-outer-angle) -- ([xshift=.5mm]\pingu@name-straw-outer-start) -- cycle;
     \pingu@block{\pingu@color@cup} (\pingu@name-belly-center)++(0,.275cm) ellipse [x radius=.325cm,y radius=.5mm];
@@ -1622,17 +1625,20 @@ coordinate[pos=\pinguanglehl] (\pingu@name-head-left);
     halo/.code    	 = \pingu@set@extra{halo}{true}\pingu@color{halo}{#1},
     halo/.default    = pingu@lightblue,
     halo raise/.code = \def\pingu@x@halo@raise{#1},
+    halo position/.code args = {#1:(#2,#3)#4}{\def\pingu@x@halo@angle{#1}\def\pingu@x@halo@xshift{#2}\def\pingu@x@halo@yshift{#3}\def\pingu@x@halo@scale{#4}},
     halo above/.is if = @pingu@x@halo@above,
     halo glow/.is if = @pingu@x@halo@glow% only active if glows loaded
-}{halo glow=\ifpengu@setup@glows@ true\else false\fi,halo raise=0mm,halo above=false}
+}{halo glow=\ifpengu@setup@glows@ true\else false\fi,halo raise=0mm,halo position={0:(0mm,0mm)1},halo above=false}
 
 \def\pingu@draw@ea@halo{%
 \if@pingu@x@halo@above\pingu@layer{foreground}[]\fi
-\pingu@block[even odd rule]{\pingu@color@halo} ([yshift=\pingu@x@halo@raise]\pingu@name-head-top) ellipse [x radius=\pingu@w@half-\pingu@one,y radius=2.5mm] ellipse [x radius=\pingu@w@half-1.95mm,y radius=1.55mm];
+\scope[shift={([yshift=\pingu@x@halo@raise]\pingu@name-head-top)},shift={(\pingu@x@halo@xshift,\pingu@x@halo@yshift)},rotate=\pingu@x@halo@angle,scale=\pingu@x@halo@scale]
+\pingu@block[even odd rule]{\pingu@color@halo} (0,0) ellipse [x radius=\pingu@w@half-\pingu@one,y radius=2.5mm] ellipse [x radius=\pingu@w@half-1.95mm,y radius=1.55mm];
 \if@pingu@x@halo@glow
-\pingu@block[even odd rule,/pingu/@glow]{\pingu@color@halo} ([yshift=\pingu@x@halo@raise]\pingu@name-head-top) ellipse [x radius=(\pingu@w@half-1.95mm)*1.7,y radius=1.55mm*2.35] ellipse [x radius=\pingu@w@half-1.95mm,y radius=1.55mm];
+\pingu@block[even odd rule,/pingu/@glow]{\pingu@color@halo} (0,0) ellipse [x radius=(\pingu@w@half-1.95mm)*1.7,y radius=1.55mm*2.35] ellipse [x radius=\pingu@w@half-1.95mm,y radius=1.55mm];
 \fi
-\if@pingu@x@halo@above\endpingu@layer{foreground}\fi
+\endscope
+\if@pingu@x@halo@above\endpingu@layer\fi
 }
 % #endregion
 
@@ -1661,12 +1667,12 @@ coordinate[pos=\pinguanglehl] (\pingu@name-head-left);
 
 \def\pingu@draw@ea@sheriffstar{%
 \pingu@layer{middle}[]
-\path (\pingu@name-belly-center) -- (\pingu@name-head-back-con-left) node[pos=.6, star, star points=7, fill=\pingu@color@sheriffstar,minimum size=1.75mm,scale=.9,rotate=-5] (@) {};
+\path (\pingu@name-belly-center) -- (\pingu@name-head-back-con-left) node[pos=.6, star, star points=7, fill=\pingu@color@sheriffstar,minimum size=1.75mm,transform shape,scale=.9,rotate=-5] (@) {};
 \foreach \i in {1,...,7} {
     \pingu@block{\pingu@color@sheriffstar!98!pingu@black} (@.outer point \i) circle [radius=.2mm];
 }
 
-\node[outer sep=0pt,inner xsep=0pt,inner ysep=.25mm] (@s) at (@) {\ifx\pingu@color@sheriffstar@lines\@pingu@none\else\color{\pingu@color@sheriffstar@lines}\fi\pingu@x@sheriff@star@content};
+\node[transform shape,outer sep=0pt,inner xsep=0pt,inner ysep=.25mm] (@s) at (@) {\ifx\pingu@color@sheriffstar@lines\@pingu@none\else\color{\pingu@color@sheriffstar@lines}\fi\pingu@x@sheriff@star@content};
 \pingu@draw[line width=.002mm]{\pingu@color@sheriffstar@lines} (@s.north east) -- (@s.north west);
 \pingu@draw[line width=.002mm]{\pingu@color@sheriffstar@lines} (@s.south east) -- (@s.south west);
 \endpingu@layer}
@@ -1910,7 +1916,7 @@ to[out=135,in=47,looseness=1.025] coordinate[pos=.915] (\pingu@name-santa-ur) co
 }{santa beard string=\pingu@color@body@main!85!pingu@black}
 \def\pingu@draw@eb@santabeard{%
 % \coordinate (\pingu@name-santa-beard-center) at ([yshift=1.25mm]\pingu@name-belly-center);
-\pingu@block{\pingu@color@santabeard@string} ([xshift=-.35mm,yshift=.575mm]\pingu@name-head-back-con-right) to[bend right=28,edge node={foreach[count=\i] \l in {0.03,0.085,...,0.992} {coordinate[pos=\l-rand*.015,yshift=-.85pt] (\pingu@name-santa-beard-\i)}}]
+\pingu@block{\pingu@color@santabeard@string} ([xshift=-.35mm,yshift=.575mm]\pingu@name-head-back-con-right) to[bend right=28,edge node={foreach[count=\i] \l in {0.03,0.085,...,0.992} {coordinate[transform shape,pos=\l-rand*.015,yshift=-.85pt] (\pingu@name-santa-beard-\i)}}]
 ([yshift=.575mm,xshift=.35mm]\pingu@name-head-back-con-left) arc(20:110:.05mm and .15mm) to[bend left=26] ([yshift=.575mm+.15mm,xshift=-.35mm]\pingu@name-head-back-con-right) to[bend right] cycle;
 \ifx\pingu@color@santabeard\@pingu@none\else% to allow for random
 \xdef\@pmaxY{18}\xdef\@pmaxYI{17}%
@@ -1919,7 +1925,7 @@ to[out=135,in=47,looseness=1.025] coordinate[pos=.915] (\pingu@name-santa-ur) co
     \pgfmathsetmacro\@ptmp{94+rand*2.6}
     \pingu@block{\pingu@color@santabeard!\@ptmp!pingu@black} (\pingu@name-santa-beard-\i) circle [radius=1.85pt-\widthred pt+rand*.35pt];
     \ifnum\li>0 % make middle of last
-        \path (\pingu@name-santa-beard-\li) -- (\pingu@name-santa-beard-\i) coordinate[pos=.5,yshift=-1.1pt,xshift=.133pt] (\pingu@name-santa-beard-\li); % smoll shift
+        \path (\pingu@name-santa-beard-\li) -- (\pingu@name-santa-beard-\i) coordinate[transform shape,pos=.5,yshift=-1.1pt,xshift=.133pt] (\pingu@name-santa-beard-\li); % smoll shift
     \fi
 }}\fi
 }
@@ -1937,7 +1943,7 @@ to[out=135,in=47,looseness=1.025] coordinate[pos=.915] (\pingu@name-santa-ur) co
 \pingu@block{\pingu@color@woolhat@second} (\pingu@name-wool-right) to[out=37,in=170] (\pingu@name-wool-left) to[out=50,in=-55] ++(0,1.52mm) coordinate (\pingu@name-wool-left-up)
 to[out=167,in=38] coordinate[pos=.915] (\pingu@name-wool-ur) coordinate[pos=.055] (\pingu@name-wool-ul) ([yshift=1.5mm]\pingu@name-wool-right) coordinate (\pingu@name-wool-right-up) to[out=240,in=140] cycle;
 \endpingu@layer
-\path (\pingu@name-wool-left-up) -- (\pingu@name-wool-right-up) coordinate[pos=.455,yshift=9.75mm] (@mid);
+\path (\pingu@name-wool-left-up) -- (\pingu@name-wool-right-up) coordinate[transform shape,pos=.455,yshift=9.75mm] (@mid);
 \pingu@block{\pingu@color@woolhat} (\pingu@name-wool-right-up) to[out=71,in=203] [rounded corners=2pt] (@mid) to[out=-34,in=100]  [sharp corners]  (\pingu@name-wool-left-up) to[in=37,out=172] cycle;
 \pingu@layer{background}[]
 \pingu@block{\pingu@color@woolhat@bobble} (@mid) circle [radius=1.25mm];
@@ -1959,17 +1965,17 @@ to[out=167,in=38] coordinate[pos=.915] (\pingu@name-wool-ur) coordinate[pos=.055
 \def\pingu@deerhat@headoff@l{22}
 \def\pingu@deerhat@headoff@r{19}
 \def\pingu@draw@ea@deerhat{%
-\path ([yshift=-\pingu@deerhat@yshift]\pingu@name-head-left) arc (\pingu@deerhat@baseang@l:\pingu@deerhat@baseang@l-\pingu@deerhat@baseoff:\pingu@w@half{} and \pingu@head@h@half) coordinate[yshift=.05mm] (@target);
+\path ([yshift=-\pingu@deerhat@yshift]\pingu@name-head-left) arc (\pingu@deerhat@baseang@l:\pingu@deerhat@baseang@l-\pingu@deerhat@baseoff:\pingu@w@half{} and \pingu@head@h@half) coordinate[transform shape,yshift=.05mm] (@target);
 \pingu@draw[line width=.7mm]{\pingu@color@deerhat@band} ([xshift=-.8mm]@target) arc (\pingu@deerhat@baseang@l-\pingu@deerhat@baseoff:360+\pingu@deerhat@baseang@r+\pingu@deerhat@baseoff:\pingu@w@half{}-.8mm and \pingu@head@h@half);
 
 \path ([yshift=-\pingu@deerhat@yshift]\pingu@name-head-top) arc (90:90-\pingu@deerhat@headoff@l:\pingu@w@half{} and \pingu@head@h@half) coordinate (@left);
 \path ([yshift=-\pingu@deerhat@yshift]\pingu@name-head-top) arc (90:90+\pingu@deerhat@headoff@r:\pingu@w@half{} and \pingu@head@h@half) coordinate (@right);
 
 \pgfonlayer{\pingu@L@background}
-\pingu@draw[line width=\pingu@deerhat@linewidth,rounded corners=2pt,line cap=round]{\pingu@color@deerhat} (@left) to[bend right=4] ++(.85mm,1.5mm) coordinate (@a) -- ++(3.15mm,.5mm) coordinate (@b) -- ++(4.65mm,4.35mm) coordinate[pos=.5] (@c) to[bend right=10] ++(-.75mm,2.55mm);
-\pingu@draw[line width=\pingu@deerhat@linewidth,rounded corners=2pt,line cap=round]{\pingu@color@deerhat} ([xshift=-.135mm,yshift=-.425mm]@a) to[bend left=3] ++(1mm,3.9mm) ([xshift=-.4mm,yshift=-.05mm]@b) to[bend right=2] ++(3.75mm,.1mm) (@c) to[bend left=12] ++(-1mm,3.5mm);
-\pingu@draw[line width=\pingu@deerhat@linewidth,rounded corners=2pt,line cap=round]{\pingu@color@deerhat@b} (@right) to[bend left=4] ++(-.85mm,1.5mm) coordinate (@a) -- ++(-3.15mm,.5mm) coordinate (@b) -- ++(-4.65mm,4.35mm) coordinate[pos=.5] (@c) to[bend left=10] ++(.75mm,2.55mm);
-\pingu@draw[line width=\pingu@deerhat@linewidth,rounded corners=2pt,line cap=round]{\pingu@color@deerhat@b} ([yshift=-.425mm,xshift=.135mm]@a) to[bend right=3] ++(-1mm,3.9mm) ([xshift=.4mm,yshift=-.05mm]@b) to[bend right=2] ++(-3.75mm,.1mm) (@c) to[bend right=12] ++(1mm,3.5mm);
+\pingu@draw[line width=\pingu@factor*\pingu@deerhat@linewidth,rounded corners=2pt,line cap=round]{\pingu@color@deerhat} (@left) to[bend right=4] ++(.85mm,1.5mm) coordinate (@a) -- ++(3.15mm,.5mm) coordinate (@b) -- ++(4.65mm,4.35mm) coordinate[pos=.5] (@c) to[bend right=10] ++(-.75mm,2.55mm);
+\pingu@draw[line width=\pingu@factor*\pingu@deerhat@linewidth,rounded corners=2pt,line cap=round]{\pingu@color@deerhat} ([xshift=-.135mm,yshift=-.425mm]@a) to[bend left=3] ++(1mm,3.9mm) ([xshift=-.4mm,yshift=-.05mm]@b) to[bend right=2] ++(3.75mm,.1mm) (@c) to[bend left=12] ++(-1mm,3.5mm);
+\pingu@draw[line width=\pingu@factor*\pingu@deerhat@linewidth,rounded corners=2pt,line cap=round]{\pingu@color@deerhat@b} (@right) to[bend left=4] ++(-.85mm,1.5mm) coordinate (@a) -- ++(-3.15mm,.5mm) coordinate (@b) -- ++(-4.65mm,4.35mm) coordinate[pos=.5] (@c) to[bend left=10] ++(.75mm,2.55mm);
+\pingu@draw[line width=\pingu@factor*\pingu@deerhat@linewidth,rounded corners=2pt,line cap=round]{\pingu@color@deerhat@b} ([yshift=-.425mm,xshift=.135mm]@a) to[bend right=3] ++(-1mm,3.9mm) ([xshift=.4mm,yshift=-.05mm]@b) to[bend right=2] ++(-3.75mm,.1mm) (@c) to[bend right=12] ++(1mm,3.5mm);
 \endpgfonlayer
 }
 
@@ -2178,7 +2184,7 @@ to[out=167,in=38] coordinate[pos=.915] (\pingu@name-wool-ur) coordinate[pos=.055
 \def\pingu@bunnyears@yshift{.65mm}
 \def\pingu@draw@ea@bunnyears{%
     % 90 - 360*.06
-    \path ([yshift=-\pingu@bunnyears@yshift]\pingu@name-head-left) arc (\pingu@bunnyears@baseang@l:\pingu@bunnyears@baseang@l-\pingu@bunnyears@baseoff:\pingu@w@half{} and \pingu@head@h@half) coordinate[yshift=.05mm] (@target);
+    \path ([yshift=-\pingu@bunnyears@yshift]\pingu@name-head-left) arc (\pingu@bunnyears@baseang@l:\pingu@bunnyears@baseang@l-\pingu@bunnyears@baseoff:\pingu@w@half{} and \pingu@head@h@half) coordinate[transform shape,yshift=.05mm] (@target);
     \pingu@draw[line width=.7mm]{\pingu@color@bunnyears@band} ([xshift=.733mm,yshift=-.65mm]@target) arc (\pingu@bunnyears@baseang@l-\pingu@bunnyears@baseoff-11:360+\pingu@bunnyears@baseang@r+\pingu@bunnyears@baseoff+10:\pingu@w@half{}-.8mm and \pingu@head@h@half);
     \pingu@block{\pingu@color@bunnyears} ([yshift=-\pingu@bunnyears@yshift]\pingu@name-head-left) arc (\pingu@bunnyears@baseang@l:\pingu@bunnyears@baseang@l-\pingu@bunnyears@baseoff:\pingu@w@half{} and \pingu@head@h@half) coordinate (\pingu@name-bunnyears-left-goal) to[out=62,in=-62,looseness=1.1] ++(2.5mm,9.55mm) to[bend right=17] ([yshift=-\pingu@bunnyears@yshift]\pingu@name-head-left) -- cycle;
     
@@ -2271,12 +2277,12 @@ to[out=167,in=38] coordinate[pos=.915] (\pingu@name-wool-ur) coordinate[pos=.055
 \def\pingu@draw@eb@devilwings{%
 \pgfonlayer{\pingu@L@background}
     \scope[scale=0.225,shift={(\pingu@name-head-back-con-right)}]
-       \pingu@block[thick,rounded corners=.75mm]{\pingu@color@devilwings} \@pingu@devilwings@lower@wing@code;
-       \pingu@block[thick]{\pingu@color@devilwings} (0,1) -- (0,2.2) [rounded corners=5mm] parabola[bend at end] (-6,6) -- (-5,1) -- (0,1);
+       \pingu@block[thick,rounded corners=\pingu@factor*.75mm]{\pingu@color@devilwings} \@pingu@devilwings@lower@wing@code;
+       \pingu@block[thick]{\pingu@color@devilwings} (0,1) -- (0,2.2) [rounded corners=\pingu@factor*5mm] parabola[bend at end] (-6,6) -- (-5,1) -- (0,1);
     \endscope
     \scope[scale=0.225,shift={(\pingu@name-head-back-con-left)},xscale=-1]
-       \pingu@block[thick,rounded corners=0.75mm]{\pingu@color@devilwings@b} \@pingu@devilwings@lower@wing@code;
-       \pingu@block[thick]{\pingu@color@devilwings@b} (0,1) -- (0,2.2) [rounded corners=5mm] parabola[bend at end] (-6,6) -- (-5,1) -- (0,1);
+       \pingu@block[thick,rounded corners=\pingu@factor*.75mm]{\pingu@color@devilwings@b} \@pingu@devilwings@lower@wing@code;
+       \pingu@block[thick]{\pingu@color@devilwings@b} (0,1) -- (0,2.2) [rounded corners=\pingu@factor*5mm] parabola[bend at end] (-6,6) -- (-5,1) -- (0,1);
     \endscope
 \endpgfonlayer
 }
@@ -2355,7 +2361,7 @@ to[out=167,in=38] coordinate[pos=.915] (\pingu@name-wool-ur) coordinate[pos=.055
             \noexpand\node[below,/pingu/@flag={{rgb:red,2;magenta,2;blue,5}}{1.9mm}] (f) at (e.south) {};
         }, /pingu/flag \@lr, /pingu/flag \@lr\space pole={##1}%
     },%
-    @flag/.style 2 args={tape bend height=.5mm,shape=tape,minimum height=##2, minimum width=15mm,outer sep=\z@,inner sep=\z@,fill=##1,draw=##1,rotate=\noexpand\@angle},
+    @flag/.style 2 args={tape bend height=.5mm,shape=tape,minimum height=##2, minimum width=15mm,outer sep=\z@,inner sep=\z@,fill=##1,draw=##1,transform shape},
     pride flag \@lr/.default = pingu@bronze,%
     german flag \@lr/.style  = {%
     /pingu/flag \@lr\space code = {%
@@ -2398,7 +2404,14 @@ to[out=167,in=38] coordinate[pos=.915] (\pingu@name-wool-ur) coordinate[pos=.055
             \pingu@block[postaction={pattern={Dots[angle=-30,distance=1.45pt,radius=.35pt@]},pattern color=#1}]{\pingu@color@tie@knot} \pingupathxtieknot;
         }%
     },
-    tie dots/.default={pingu@white}%
+    tie dots/.default={pingu@white},
+    tie stripes/.style = {%
+        tie pattern={%
+            \pingu@block[postaction={pattern={Lines[angle=35,distance=2.4pt,line width=.9pt]},pattern color=#1}]{\pingu@color@tie} \pingupathxtie;
+            \pingu@block{\pingu@color@tie@knot} \pingupathxtieknot;
+        }%
+    },
+    tie stripes/.default={pingu@white}%
 }{% defaults
     tie length=.625\pingu@side@h@half,  tie offset=.399cm,%
     tie knot=\pingu@color@tie!92!black, tie width=.21cm,%
@@ -3628,7 +3641,7 @@ to[bend right=7] ++(-.05,-.2) to[bend left=13] ++(-.2,-1.15) to[bend right=13] +
 }{hand cast \@lr\space color=pingu@purple}
 \def\pingu@draw@wi@handcast#1{%
     \pingu@setup@wing{handcast}{#1}%
-    \path[rotate around={\@angle:(\pingu@name-wing-#1)}] (\pingu@name-wing-#1)++(0,5mm) node[\csname pingu@color@handcast@#1@color\endcsname] {\@nameuse{pingu@handcast@#1}};
+    \path[rotate around={\@angle:(\pingu@name-wing-#1)}] (\pingu@name-wing-#1)++(0,5mm) node[transform shape,rotate=-(\@angle),\csname pingu@color@handcast@#1@color\endcsname] {\@nameuse{pingu@handcast@#1}};
 }
 % #endregion
 
@@ -3843,10 +3856,10 @@ to[bend right=7] ++(-.05,-.2) to[bend left=13] ++(-.2,-1.15) to[bend right=13] +
 % left side
 \pingu@bend@body{-\pingu@side@h@half-\pingu@outer@off} coordinate[pos=.775] (\pingu@name-waist-right)
 % feety stuff
-arc (180:270:\pingu@foot@outer@w{}-1mm and \pingu@foot@outer@h) coordinate[yshift=-.2mm] (\pingu@name-foot-right)
+arc (180:270:\pingu@foot@outer@w{}-1mm and \pingu@foot@outer@h) coordinate[transform shape,yshift=-.2mm] (\pingu@name-foot-right)
 arc (270:332:\pingu@foot@inner@w{}+1mm and 2.5*\pingu@foot@inner@h)
 coordinate (\pingu@name-bottom-center)
-arc (208:270:\pingu@foot@inner@w{} and 1.25*\pingu@foot@inner@h) coordinate[yshift=-.4mm] (\pingu@name-foot-left)
+arc (208:270:\pingu@foot@inner@w{} and 1.25*\pingu@foot@inner@h) coordinate[transform shape,yshift=-.4mm] (\pingu@name-foot-left)
 arc (270:360:\pingu@foot@outer@w{} and 1.125*\pingu@foot@outer@h)%
 % right side
 \pingu@bend@body{\pingu@side@h@half+\pingu@outer@off} coordinate[pos=.225] (\pingu@name-waist-left)
@@ -3880,10 +3893,10 @@ coordinate[pos=\pinguanglehl] (\pingu@name-head-left);
 % left side
 \pingu@bend@body{-\pingu@side@h@half-\pingu@outer@off} coordinate[pos=.775] (\pingu@name-waist-right)
 % feety stuff
-arc (180:270:\pingu@foot@outer@w{}-1mm and 1.25*\pingu@foot@outer@h) coordinate[yshift=-.2mm] (\pingu@name-foot-right)
+arc (180:270:\pingu@foot@outer@w{}-1mm and 1.25*\pingu@foot@outer@h) coordinate[transform shape,yshift=-.2mm] (\pingu@name-foot-right)
 arc (270:332:\pingu@foot@inner@w{}+1mm and 1.125*\pingu@foot@inner@h)
 coordinate (\pingu@name-bottom-center)
-arc (208:270:\pingu@foot@inner@w{} and 2.5*\pingu@foot@inner@h) coordinate[yshift=-.4mm] (\pingu@name-foot-left)
+arc (208:270:\pingu@foot@inner@w{} and 2.5*\pingu@foot@inner@h) coordinate[transform shape,yshift=-.4mm] (\pingu@name-foot-left)
 arc (270:360:\pingu@foot@outer@w{} and \pingu@foot@outer@h)%
 % right side
 \pingu@bend@body{\pingu@side@h@half+\pingu@outer@off} coordinate[pos=.225] (\pingu@name-waist-left)
@@ -4249,7 +4262,7 @@ coordinate[pos=\pinguanglehl] (\pingu@name-head-left);
     \def\@rot{\if@pingu@wing@item@side@left@-5\else+5\fi}%
 \scope[rotate around={\@angle+\@rot:(\pingu@name-wing-#1)}]
     \pingu@block[thick]{\@col}(\pingu@name-wing-#1)++(\@sidesign*-.225mm,-2mm) -- ++(0,15mm) arc(180:0:\@sidesign*.45mm and .375mm) -- ++(0,-15mm) arc(360:180:\@sidesign*.45mm and .375mm) -- cycle;
-    \path (\pingu@name-wing-#1)++(\@sidesign*.225mm,13mm) node[fill=\@col,rounded corners=2\p@,minimum width=14mm,minimum height=8mm,align=center,rotate=\@angle+\@rot,text=\csname pingu@color@signpost#1@font\endcsname] {\csname pingu@signpost@#1\endcsname};
+    \path (\pingu@name-wing-#1)++(\@sidesign*.225mm,13mm) node[fill=\@col,rounded corners=2\p@,minimum width=14mm,minimum height=8mm,align=center,transform shape,text=\csname pingu@color@signpost#1@font\endcsname] {\csname pingu@signpost@#1\endcsname};
 \endscope
 }
 
@@ -4409,7 +4422,7 @@ coordinate[pos=\pinguanglehl] (\pingu@name-head-left);
 \def\pingu@draw@ea@vrheadset{%
 \pingu@layer{middle}[]
     \pingu@block{\pingu@color@vrheadset} [rounded corners=1.25mm]([yshift=3.45mm]\pingu@name-waist-right|-\pingu@name-eye-right) to[bend left=2] coordinate[pos=.5] (@) ([yshift=3.45mm]\pingu@name-waist-left|-\pingu@name-eye-left) to[bend left=3] coordinate (\pingu@name-vrh-ol) ++(0,-6.25mm) to[bend left=13] ([yshift=-1mm]\pingu@name-head-center) to[bend left=13] ([yshift=3.45mm-6.25mm]\pingu@name-waist-right|-\pingu@name-eye-right) -- cycle;
-    \path (\pingu@name-vrh-ol)++(-2.25mm,2mm) node[text=\pingu@color@vrheadset@text@color,scale=.25] {\pingu@x@vrheadset@text};
+    \path (\pingu@name-vrh-ol)++(-2.25mm,2mm) node[transform shape,text=\pingu@color@vrheadset@text@color,scale=.25] {\pingu@x@vrheadset@text};
 \endpingu@layer
 \if@pingu@do@back@\else
     % top band
@@ -4507,13 +4520,13 @@ vr-controller \@lr\space second shade/.code = \pingu@color{vrcontroller\@lr @sec
             \def\lengthincr{-\rextpadding mm}
             \foreach[count=\i from 0,evaluate=\len as \l using 0.85*\len] \len in \row {
                 \ifnum\i=0 \else % first one is silent:
-                \pingu@block[rounded corners=.125mm]{\csname pingu@color@laptop#1@key\endcsname}(\lengthincr-6.4mm,-\y mm-.5mm) rectangle ++(\l mm,-.75mm) node[midway,centered,text=\@col,scale=.3] {\textbullet};
+                \pingu@block[rounded corners=.125mm]{\csname pingu@color@laptop#1@key\endcsname}(\lengthincr-6.4mm,-\y mm-.5mm) rectangle ++(\l mm,-.75mm) node[midway,centered,transform shape,text=\@col,scale=.3] {\textbullet};
                 \fi
                 \xdef\lengthincr{\the\dimexpr\lengthincr+\l mm+.13mm+\extpadding mm}
             }
         }
         % display, we modify the lower shift to adjust height offset
-        \pingu@block[rounded corners=1pt]{\csname pingu@color@laptop#1@display\endcsname}(-6.7mm,.25mm+.05mm) rectangle ++(13.4mm,6.45mm) node[midway,centered,rotate=\@angle+5,text width=13.2mm,align=center,minimum height=6.2mm] {\csname pingu@x@laptop#1@mid\endcsname};
+        \pingu@block[rounded corners=1pt]{\csname pingu@color@laptop#1@display\endcsname}(-6.7mm,.25mm+.05mm) rectangle ++(13.4mm,6.45mm) node[midway,centered,transform shape,text width=13.2mm,align=center,minimum height=6.2mm] {\csname pingu@x@laptop#1@mid\endcsname};
         \scope[shift={(-6.7mm,.25mm+.05mm)}]
             \csname pingu@x@laptop#1@content\endcsname
         \endscope
@@ -4536,10 +4549,10 @@ vr-controller \@lr\space second shade/.code = \pingu@color{vrcontroller\@lr @sec
     flipflop/.forward to       = /pingu/flip-flops,
 }{flip-flops base left=\pingu@color@flipflop!45!pingu@black, flip-flops band left=\pingu@color@flipflop@base@left!35!pingu@red, flip-flops base right=\pingu@color@flipflop@base@left, flip-flops band right=\pingu@color@flipflop@band@left, flip-flops color right=\pingu@color@flipflop}
 
-\def\@pingu@x@flipflop@path@right{([xshift=-2.33mm+\@tmpshift,yshift=1.33mm-\@tmpshift]\pingu@name-foot-right) to[out=255,in=180] coordinate[pos=.64] (@a) ++(1mm-.75*\@tmpshift,-2*\pingu@foot@single@h) to[bend right=14] coordinate[pos=.82,yshift=.65mm] (@c) ++(2.85mm+.75*\@tmpshift,1mm) % to[out=-4,in=184] 
+\def\@pingu@x@flipflop@path@right{([xshift=-2.33mm+\@tmpshift,yshift=1.33mm-\@tmpshift]\pingu@name-foot-right) to[out=255,in=180] coordinate[pos=.64] (@a) ++(1mm-.75*\@tmpshift,-2*\pingu@foot@single@h) to[bend right=14] coordinate[transform shape,pos=.82,yshift=.65mm] (@c) ++(2.85mm+.75*\@tmpshift,1mm) % to[out=-4,in=184] 
 to[out=35,in=-110] coordinate[pos=.51] (@b) ++(.7mm,2*\pingu@foot@single@h)
 }
-\def\@pingu@x@flipflop@path@left{([xshift=2.66mm-\@tmpshift,yshift=1.33mm-\@tmpshift]\pingu@name-foot-left) to[out=-180+255,in=0] coordinate[pos=.75] (@b) ++(-1mm+.75*\@tmpshift,-2*\pingu@foot@single@h) to[bend left=14] coordinate[pos=.82,yshift=.65mm] (@c) ++(-3.25mm-.75*\@tmpshift,1mm) % to[out=-4,in=184] 
+\def\@pingu@x@flipflop@path@left{([xshift=2.66mm-\@tmpshift,yshift=1.33mm-\@tmpshift]\pingu@name-foot-left) to[out=-180+255,in=0] coordinate[pos=.75] (@b) ++(-1mm+.75*\@tmpshift,-2*\pingu@foot@single@h) to[bend left=14] coordinate[transform shape,pos=.82,yshift=.65mm] (@c) ++(-3.25mm-.75*\@tmpshift,1mm) % to[out=-4,in=184] 
 to[out=180-35,in=-70] coordinate[pos=.45] (@a) ++(-.7mm,2*\pingu@foot@single@h)
 }
 % coordinate[pos=.84] (@a) ++(2.5mm,-2*\pingu@foot@single@h-1.75mm) coordinate (@c) to[out=0,in=285] coordinate[pos=.575] (@b) ++(2.5mm,2*\pingu@foot@single@h+1mm)}
@@ -4723,7 +4736,7 @@ to[out=130,in=-85] coordinate[pos=.16] (\@tmpprefix @b) ++(-.2mm,1.9*\pingu@foot
     
     \pingu@block{\csname pingu@color@guitar#1@tint\endcsname,rounded corners=1pt}(\pingu@name-wing-#1)++(\pingu@wi@guitar@xshift+3.85mm,-3.6mm) coordinate (@) to[out=80,in=-55,looseness=1.15] ++(-1.35mm,4mm) to[out=150,in=-40] ++(.32mm,4.8mm) to[out=200,in=30] ++(-3.15mm,-3mm) to[bend left=30] ++(-1.63mm,0) to[bend left=5] ++(0,1mm) to[out=220,in=30,looseness=1.33] ++(-.83mm,-2.5mm) to[out=280,in=130] ([xshift=-1.5mm]@) -- cycle;
     
-    \pingu@block[draw=\csname pingu@color@guitar#1@outline\endcsname,very thin,rounded corners=.3pt]{\csname pingu@color@guitar#1@head\endcsname}(@g-top-end) to[out=90,in=190] ++(.55mm,.9mm) -- ++(-.55mm,1.9mm) [sharp corners] arc(190:70:.2mm) arc(0:110:.5mm and .8mm) [rounded corners=.3pt] -- ([xshift=-.5mm,yshift=.33mm]@g-top-start) foreach \i in {1,...,4} { coordinate[pos=\i/5-0.1,xshift=.2mm,yshift=-.2mm] (@g-knot-\i) } to[bend left=40] (@g-top-start) -- cycle;
+    \pingu@block[draw=\csname pingu@color@guitar#1@outline\endcsname,very thin,rounded corners=.3pt]{\csname pingu@color@guitar#1@head\endcsname}(@g-top-end) to[out=90,in=190] ++(.55mm,.9mm) -- ++(-.55mm,1.9mm) [sharp corners] arc(190:70:.2mm) arc(0:110:.5mm and .8mm) [rounded corners=.3pt] -- ([xshift=-.5mm,yshift=.33mm]@g-top-start) foreach \i in {1,...,4} { coordinate[transform shape,pos=\i/5-0.1,xshift=.2mm,yshift=-.2mm] (@g-knot-\i) } to[bend left=40] (@g-top-start) -- cycle;
     \def\DrawLines{\foreach \i in {1,...,4} {
         \def\@comp{\csname pingu@x@guitar#1@stringshift\endcsname}%
         \ifnum\i=1
@@ -4767,7 +4780,7 @@ to[out=130,in=-85] coordinate[pos=.16] (\@tmpprefix @b) ++(-.2mm,1.9*\pingu@foot
 \pingu@block[draw=\pingu@color@drums@band@center]{\pingu@color@drums@side@center} ([yshift=-4.5mm,xshift=.1mm]\pingu@name-belly-center) ellipse[x radius=7.2mm,y radius=7.3mm];
 \pingu@draw[thick]{\pingu@color@drums@band@center} ([yshift=-4.5mm,xshift=.15mm]\pingu@name-belly-center)+(-60:7.3mm) -- +(-60:9.3mm);
 \pingu@draw[thick]{\pingu@color@drums@band@center} ([yshift=-4.5mm,xshift=.7mm]\pingu@name-belly-center)+(-120:7.3mm) -- +(-120:9.3mm);
-\pingu@block[draw=\pingu@color@drums@band@center,very thick]{\pingu@color@drums} ([yshift=-5mm]\pingu@name-belly-center) ellipse[x radius=7.2mm,y radius=7.3mm] node[centered,font=\sffamily\footnotesize,align=center] {\pingu@drums@text};
+\pingu@block[draw=\pingu@color@drums@band@center,very thick]{\pingu@color@drums} ([yshift=-5mm]\pingu@name-belly-center) ellipse[x radius=7.2mm,y radius=7.3mm] node[centered,transform shape,font=\sffamily\footnotesize,align=center] {\pingu@drums@text};
 \pingu@draw[very thick]{\pingu@color@drums@band@center} ([yshift=-5mm]\pingu@name-belly-center)+(-60:7.3mm) -- +(-60:9.3mm);
 \pingu@draw[very thick]{\pingu@color@drums@band@center} ([yshift=-5mm]\pingu@name-belly-center)+(-120:7.3mm) -- +(-120:9.3mm);
 

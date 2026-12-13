@@ -661,6 +661,10 @@
 	\begin{tikzpicture}
 		\pingu[tie, tie dots]
 	\end{tikzpicture}}
+\ex{key-tie-stripes}{%
+	\begin{tikzpicture}
+		\pingu[tie, tie stripes]
+	\end{tikzpicture}}
 \ex{key-tie-knot}{%
 \begin{tikzpicture}
 	\pingu[tie, tie knot=orange]

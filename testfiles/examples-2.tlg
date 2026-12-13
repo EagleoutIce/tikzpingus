@@ -112,18 +112,9 @@ ok key-guitar-right-strings-shift
 ok key-guitar-right-tint-color
 ok key-hairs-color
 ok key-hairstyle
-Missing character: There is no f in font nullfont!
-Missing character: There is no o in font nullfont!
-Missing character: There is no r in font nullfont!
-Missing character: There is no e in font nullfont!
-Missing character: There is no g in font nullfont!
-Missing character: There is no r in font nullfont!
-Missing character: There is no o in font nullfont!
-Missing character: There is no u in font nullfont!
-Missing character: There is no n in font nullfont!
-Missing character: There is no d in font nullfont!
 ok key-halo-above
 ok key-halo-glow
+ok key-halo-position
 ok key-halo-raise
 ok key-halo
 ok key-hammer-left-handle-length

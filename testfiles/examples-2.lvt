@@ -461,6 +461,10 @@
 \begin{tikzpicture}
 	\pingu[halo, halo glow=false]
 \end{tikzpicture}}
+\ex{key-halo-position}{%
+\begin{tikzpicture}
+	\pingu[halo, halo position={12:(2mm,1mm){.8}}]
+\end{tikzpicture}}
 \ex{key-halo-raise}{%
 \begin{tikzpicture}
 	\pingu[halo, halo raise=4mm]

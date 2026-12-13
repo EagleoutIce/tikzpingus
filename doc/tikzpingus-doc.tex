@@ -2617,6 +2617,15 @@ Makes any bill appear on the foreground layer.
 	\end{tcblisting}
 \endsubkeyexplain
 
+\subkeyexplain{tie}{tie stripes}{color}{}
+	Change the \keyref{tie pattern} to stripes:
+	\begin{tcblisting}{@}
+	\begin{tikzpicture}
+		\pingu[tie, tie stripes]
+	\end{tikzpicture}
+	\end{tcblisting}
+\endsubkeyexplain
+
 \subsubsection{The sheriff star}
 \showkeyexplain{sheriff star}{color}{}
 \begin{tcblisting}{@}
@@ -3547,6 +3556,15 @@ Define the vertical raise of the halo above the penguins head:
 \begin{tcblisting}{@}
 \begin{tikzpicture}
 	\pingu[halo, halo raise=4mm]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{halo}{halo position}{angle>:(<x>,<y>)<scale}{}
+Turn, move, and scale the halo:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[halo, halo position={12:(2mm,1mm){.8}}]
 \end{tikzpicture}
 \end{tcblisting}
 \endsubkeyexplain
