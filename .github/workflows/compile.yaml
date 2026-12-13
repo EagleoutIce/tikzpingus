@@ -13,6 +13,11 @@ jobs:
     needs: build
     permissions:
       contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
     steps:
       # otherwise we cant commit
       - name: Checkout git repository
@@ -51,3 +56,12 @@ jobs:
           git add -f .nojekyll "examples/build/showcase.pdf" "examples/build/minimal.pdf" "examples/build/cloak.pdf" "examples/build/spl.pdf" "examples/build/hey-pingu.pdf" "doc/build/tikzpingus-doc.pdf" "preview-1.png" "minimal-1.png" "spl-1.png" hey-pingu-*.png
           git commit -m "Newly compiled data"
           git push --force origin HEAD:gh-pages
+      # GitHub Pages does not read gh-pages (its source is "GitHub Actions"), so it gets the files of that commit
+      - name: 📦 Pack the files for GitHub Pages
+        run: mkdir site && git archive HEAD | tar -x -C site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: 🌍 Deploy to GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@v4
