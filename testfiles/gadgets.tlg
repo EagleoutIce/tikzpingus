@@ -639,4 +639,425 @@ ok tilt-left horse left
 ok tilt-left cloak
 ok tilt-left shirt
 ok tilt-left scarf
+ok normal fire right
+ok normal water right
+ok normal earth right,earth right moss
+ok normal air right
+ok normal lightning right
+ok normal ring staff right,ring staff right gem
+ok normal fan right
+ok normal marks,marks cheeks,marks glow
+ok normal beads,beads pendant
+ok normal topknot,topknot pin,topknot ribbon ends
+ok normal topknot,topknot emblem,topknot emblem shape=earth
+ok normal robe,robe fur
+ok normal mantle,mantle clasp
+ok normal water clan
+ok normal fire clan
+ok normal earth clan
+ok normal air clan
+ok chubby fire right
+ok chubby water right
+ok chubby earth right,earth right moss
+ok chubby air right
+ok chubby lightning right
+ok chubby ring staff right,ring staff right gem
+ok chubby fan right
+ok chubby marks,marks cheeks,marks glow
+ok chubby beads,beads pendant
+ok chubby topknot,topknot pin,topknot ribbon ends
+ok chubby topknot,topknot emblem,topknot emblem shape=earth
+ok chubby robe,robe fur
+ok chubby mantle,mantle clasp
+ok chubby water clan
+ok chubby fire clan
+ok chubby earth clan
+ok chubby air clan
+ok legacy fire right
+ok legacy water right
+ok legacy earth right,earth right moss
+ok legacy air right
+ok legacy lightning right
+ok legacy ring staff right,ring staff right gem
+ok legacy fan right
+ok legacy marks,marks cheeks,marks glow
+ok legacy beads,beads pendant
+ok legacy topknot,topknot pin,topknot ribbon ends
+ok legacy topknot,topknot emblem,topknot emblem shape=earth
+ok legacy robe,robe fur
+ok legacy mantle,mantle clasp
+ok legacy water clan
+ok legacy fire clan
+ok legacy earth clan
+ok legacy air clan
+ok tilt-right fire right
+ok tilt-right water right
+ok tilt-right earth right,earth right moss
+ok tilt-right air right
+ok tilt-right lightning right
+ok tilt-right ring staff right,ring staff right gem
+ok tilt-right fan right
+ok tilt-right marks,marks cheeks,marks glow
+ok tilt-right beads,beads pendant
+ok tilt-right topknot,topknot pin,topknot ribbon ends
+ok tilt-right topknot,topknot emblem,topknot emblem shape=earth
+ok tilt-right robe,robe fur
+ok tilt-right mantle,mantle clasp
+ok tilt-right water clan
+ok tilt-right fire clan
+ok tilt-right earth clan
+ok tilt-right air clan
+ok tilt-left fire right
+ok tilt-left water right
+ok tilt-left earth right,earth right moss
+ok tilt-left air right
+ok tilt-left lightning right
+ok tilt-left ring staff right,ring staff right gem
+ok tilt-left fan right
+ok tilt-left marks,marks cheeks,marks glow
+ok tilt-left beads,beads pendant
+ok tilt-left topknot,topknot pin,topknot ribbon ends
+ok tilt-left topknot,topknot emblem,topknot emblem shape=earth
+ok tilt-left robe,robe fur
+ok tilt-left mantle,mantle clasp
+ok tilt-left water clan
+ok tilt-left fire clan
+ok tilt-left earth clan
+ok tilt-left air clan
+ok normal wings wave,fire left,earth right
+ok normal wings wave,robe,robe fur,marks,mantle
+ok normal wings raise,fire left,earth right
+ok normal wings raise,robe,robe fur,marks,mantle
+ok normal wings grab,fire left,earth right
+ok normal wings grab,robe,robe fur,marks,mantle
+ok normal wings shock,fire left,earth right
+ok normal wings shock,robe,robe fur,marks,mantle
+ok normal wings hug,fire left,earth right
+ok normal wings hug,robe,robe fur,marks,mantle
+ok normal wings none,fire left,earth right
+ok normal wings none,robe,robe fur,marks,mantle
+ok normal wings stretch,cloak
+ok normal wings stretch,robe,robe fur,marks,marks lines,mantle
+ok normal wings stretch,glow
+ok normal wings stretch,fire left,fire left amount=7,earth right,earth right size=2
+ok normal wings stretch,trail left,trail right
+ok normal wings stretch,water arch,water arch glow
+ok normal wings stretch,cane left,staff right
+ok normal wings stretch,lightsaber left,sign post right=Hi
+ok normal wings stretch,horse left,guitar right
+ok normal wings stretch,flag left,sword right
+ok normal wings stretch,meta-dots
+ok normal wings stretch,fan left,ring staff right
+ok normal wings stretch,:back,robe
+ok legacy wings stretch,cloak
+ok legacy wings stretch,robe,robe fur,marks,marks lines,mantle
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+ok legacy wings stretch,glow
+ok legacy wings stretch,fire left,fire left amount=7,earth right,earth right size=2
+ok legacy wings stretch,trail left,trail right
+ok legacy wings stretch,water arch,water arch glow
+ok legacy wings stretch,cane left,staff right
+ok legacy wings stretch,lightsaber left,sign post right=Hi
+ok legacy wings stretch,horse left,guitar right
+ok legacy wings stretch,flag left,sword right
+ok legacy wings stretch,meta-dots
+ok legacy wings stretch,fan left,ring staff right
+ok legacy wings stretch,:back,robe
+ok normal wings push,cloak
+ok normal wings push,robe,robe fur,marks,marks lines,mantle
+ok normal wings push,glow
+ok normal wings push,fire left,fire left amount=7,earth right,earth right size=2
+ok normal wings push,trail left,trail right
+ok normal wings push,water arch,water arch glow
+ok normal wings push,cane left,staff right
+ok normal wings push,lightsaber left,sign post right=Hi
+ok normal wings push,horse left,guitar right
+ok normal wings push,flag left,sword right
+ok normal wings push,meta-dots
+ok normal wings push,fan left,ring staff right
+ok normal wings push,:back,robe
+ok legacy wings push,cloak
+ok legacy wings push,robe,robe fur,marks,marks lines,mantle
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+ok legacy wings push,glow
+ok legacy wings push,fire left,fire left amount=7,earth right,earth right size=2
+ok legacy wings push,trail left,trail right
+ok legacy wings push,water arch,water arch glow
+ok legacy wings push,cane left,staff right
+ok legacy wings push,lightsaber left,sign post right=Hi
+ok legacy wings push,horse left,guitar right
+ok legacy wings push,flag left,sword right
+ok legacy wings push,meta-dots
+ok legacy wings push,fan left,ring staff right
+ok legacy wings push,:back,robe
+ok normal wings arch,cloak
+ok normal wings arch,robe,robe fur,marks,marks lines,mantle
+ok normal wings arch,glow
+ok normal wings arch,fire left,fire left amount=7,earth right,earth right size=2
+ok normal wings arch,trail left,trail right
+ok normal wings arch,water arch,water arch glow
+ok normal wings arch,cane left,staff right
+ok normal wings arch,lightsaber left,sign post right=Hi
+ok normal wings arch,horse left,guitar right
+ok normal wings arch,flag left,sword right
+ok normal wings arch,meta-dots
+ok normal wings arch,fan left,ring staff right
+ok normal wings arch,:back,robe
+ok legacy wings arch,cloak
+ok legacy wings arch,robe,robe fur,marks,marks lines,mantle
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+ok legacy wings arch,glow
+ok legacy wings arch,fire left,fire left amount=7,earth right,earth right size=2
+ok legacy wings arch,trail left,trail right
+ok legacy wings arch,water arch,water arch glow
+ok legacy wings arch,cane left,staff right
+ok legacy wings arch,lightsaber left,sign post right=Hi
+ok legacy wings arch,horse left,guitar right
+ok legacy wings arch,flag left,sword right
+ok legacy wings arch,meta-dots
+ok legacy wings arch,fan left,ring staff right
+ok legacy wings arch,:back,robe
+ok normal wings guard,cloak
+ok normal wings guard,robe,robe fur,marks,marks lines,mantle
+ok normal wings guard,glow
+ok normal wings guard,fire left,fire left amount=7,earth right,earth right size=2
+ok normal wings guard,trail left,trail right
+ok normal wings guard,water arch,water arch glow
+ok normal wings guard,cane left,staff right
+ok normal wings guard,lightsaber left,sign post right=Hi
+ok normal wings guard,horse left,guitar right
+ok normal wings guard,flag left,sword right
+ok normal wings guard,meta-dots
+ok normal wings guard,fan left,ring staff right
+ok normal wings guard,:back,robe
+ok legacy wings guard,cloak
+ok legacy wings guard,robe,robe fur,marks,marks lines,mantle
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+ok legacy wings guard,glow
+ok legacy wings guard,fire left,fire left amount=7,earth right,earth right size=2
+ok legacy wings guard,trail left,trail right
+ok legacy wings guard,water arch,water arch glow
+ok legacy wings guard,cane left,staff right
+ok legacy wings guard,lightsaber left,sign post right=Hi
+ok legacy wings guard,horse left,guitar right
+ok legacy wings guard,flag left,sword right
+ok legacy wings guard,meta-dots
+ok legacy wings guard,fan left,ring staff right
+ok legacy wings guard,:back,robe
+ok normal wings grab,banner
+ok normal wings shock,banner
+ok normal wings stretch,banner
+ok normal wings push,banner
+ok normal wings arch,banner
+ok normal wings guard,banner
+ok legacy wings grab,banner
+ok legacy wings shock,banner
+ok legacy wings stretch,banner
+ok legacy wings push,banner
+ok legacy wings arch,banner
+ok legacy wings guard,banner
+ok normal fire left=!hide
+ok normal water left=!hide
+ok normal earth left=!hide
+ok normal air left=!hide
+ok normal lightning left=!hide
+ok normal ring staff left=!hide
+ok normal fan left=!hide
+ok normal trail left=!hide
+ok normal water arch=!hide
+ok normal beads=!hide
+ok normal topknot=!hide
+ok normal topknot,topknot emblem=!hide
+ok normal marks=!hide
+ok normal mantle=!hide
+ok normal robe=!hide
+ok normal xshift=18cm,left wing hug,fan left,:ghost glow
+ok normal bill smile
+ok normal bill pointed
+ok chubby bill smile
+ok chubby bill pointed
+ok legacy bill smile
+ok legacy bill pointed
+ok tilt-right bill smile
+ok tilt-right bill pointed
+ok tilt-left bill smile
+ok tilt-left bill pointed
+ok normal bill smile=!hide
+ok normal bill pointed=!hide
+ok normal wind swirl,wind swirl glow
+ok normal wind swirl,wind swirl leaves,wind swirl flip
+ok normal wind swirl,wind swirl leaves=!hide
+ok normal wings normal,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok normal wings hug,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok normal wings grab,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok normal wings shock,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok normal wings arch,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok normal wings guard,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok chubby wind swirl,wind swirl glow
+ok chubby wings normal,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok chubby wings hug,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok chubby wings grab,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok chubby wings shock,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok chubby wings arch,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok chubby wings guard,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok legacy wind swirl,wind swirl glow
+ok legacy wings normal,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok legacy wings hug,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok legacy wings grab,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok legacy wings shock,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok legacy wings arch,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok legacy wings guard,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-right wind swirl,wind swirl glow
+ok tilt-right wings normal,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-right wings hug,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-right wings grab,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-right wings shock,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-right wings arch,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-right wings guard,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-left wind swirl,wind swirl glow
+ok tilt-left wings normal,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-left wings hug,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-left wings grab,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-left wings shock,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-left wings arch,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-left wings guard,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok normal wind swirl=!hide
+ok normal trail left=!hide,trail left motion=up
+ok normal wings bend,cloak
+ok normal wings bend,robe,robe fur,marks,marks lines,mantle
+ok normal wings bend,glow
+ok normal wings bend,fire left,fire left amount=7,earth right,earth right size=2
+ok normal wings bend,trail left,trail right
+ok normal wings bend,water arch,water arch glow
+ok normal wings bend,cane left,staff right
+ok normal wings bend,lightsaber left,sign post right=Hi
+ok normal wings bend,horse left,guitar right
+ok normal wings bend,flag left,sword right
+ok normal wings bend,meta-dots
+ok normal wings bend,fan left,ring staff right
+ok normal wings bend,:back,robe
+ok legacy wings bend,cloak
+ok legacy wings bend,robe,robe fur,marks,marks lines,mantle
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+Missing character: There is no ; in font nullfont!
+ok legacy wings bend,glow
+ok legacy wings bend,fire left,fire left amount=7,earth right,earth right size=2
+ok legacy wings bend,trail left,trail right
+ok legacy wings bend,water arch,water arch glow
+ok legacy wings bend,cane left,staff right
+ok legacy wings bend,lightsaber left,sign post right=Hi
+ok legacy wings bend,horse left,guitar right
+ok legacy wings bend,flag left,sword right
+ok legacy wings bend,meta-dots
+ok legacy wings bend,fan left,ring staff right
+ok legacy wings bend,:back,robe
+ok normal wings bend,banner
+ok legacy wings bend,banner
+ok normal wings bend,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok chubby wings bend,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok legacy wings bend,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-right wings bend,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok tilt-left wings bend,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right
+ok normal wings bend
+ok normal wings bend,robe,marks,marks lines,water left,water right,water right shape=ball
+ok chubby wings bend
+ok chubby wings bend,robe,marks,marks lines,water left,water right,water right shape=ball
+ok legacy wings bend
+ok legacy wings bend,robe,marks,marks lines,water left,water right,water right shape=ball
+ok tilt-right wings bend
+ok tilt-right wings bend,robe,marks,marks lines,water left,water right,water right shape=ball
+ok tilt-left wings bend
+ok tilt-left wings bend,robe,marks,marks lines,water left,water right,water right shape=ball
+ok normal water curl,water curl glow
+ok chubby water curl,water curl glow
+ok legacy water curl,water curl glow
+ok tilt-right water curl,water curl glow
+ok tilt-left water curl,water curl glow
+ok normal water curl=!hide
+ok normal fire aura,wings wave
+ok chubby fire aura,wings wave
+ok legacy fire aura,wings wave
+ok tilt-right fire aura,wings wave
+ok tilt-left fire aura,wings wave
+ok normal fire aura=!hide
+ok normal water aura,wings wave
+ok chubby water aura,wings wave
+ok legacy water aura,wings wave
+ok tilt-right water aura,wings wave
+ok tilt-left water aura,wings wave
+ok normal water aura=!hide
+ok normal fire floor,wings wave
+ok chubby fire floor,wings wave
+ok legacy fire floor,wings wave
+ok tilt-right fire floor,wings wave
+ok tilt-left fire floor,wings wave
+ok normal fire floor=!hide
+ok normal water floor,wings wave
+ok chubby water floor,wings wave
+ok legacy water floor,wings wave
+ok tilt-right water floor,wings wave
+ok tilt-left water floor,wings wave
+ok normal water floor=!hide
+ok normal air floor,wings wave
+ok chubby air floor,wings wave
+ok legacy air floor,wings wave
+ok tilt-right air floor,wings wave
+ok tilt-left air floor,wings wave
+ok normal air floor=!hide
+ok normal earth floor,wings wave
+ok chubby earth floor,wings wave
+ok legacy earth floor,wings wave
+ok tilt-right earth floor,wings wave
+ok tilt-left earth floor,wings wave
+ok normal earth moss,earth floor,earth aura
+ok chubby earth moss,earth floor,earth aura
+ok legacy earth moss,earth floor,earth aura
+ok tilt-right earth moss,earth floor,earth aura
+ok tilt-left earth moss,earth floor,earth aura
+ok normal earth floor=!hide
+ok normal earth aura,wings wave
+ok chubby earth aura,wings wave
+ok legacy earth aura,wings wave
+ok tilt-right earth aura,wings wave
+ok tilt-left earth aura,wings wave
+ok normal earth aura=!hide
+ok normal lightning aura,wings wave
+ok chubby lightning aura,wings wave
+ok legacy lightning aura,wings wave
+ok tilt-right lightning aura,wings wave
+ok tilt-left lightning aura,wings wave
+ok normal lightning aura=!hide
+ok normal wings normal,fire left,fire left amount=7,fire right,fire right amount=2
+ok normal wings hug,fire left,fire left amount=7,fire right,fire right amount=2
+ok normal wings guard,fire left,fire left amount=7,fire right,fire right amount=2
+ok normal wings bend,fire left,fire left amount=7,fire right,fire right amount=2
+ok normal :back,fire aura,fire floor
+ok normal :back,water curl,water floor
+ok normal :back,wind swirl,air floor
+ok normal :back,earth floor,earth aura
+ok normal :back,lightning aura
 (gadgets.aux)
