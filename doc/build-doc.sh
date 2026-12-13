@@ -8,25 +8,29 @@ set -e -o pipefail
 cd "$(dirname "$0")"
 mkdir -p build
 JOBS=${JOBS:-$(nproc)}
+# pdfTeX keeps all included images open, which are more than the usual limit of 1024 files
+ulimit -n "$(ulimit -Hn)" 2> /dev/null || true
 flags=""
 [ -n "$NOLINKS" ] && flags='\def\pinguDocLinks{0}'
 doc=tikzpingus-doc
 
 # Every example is a job of its own (build/sub_*.tex). They share a format with the preamble of the document,
 # and only those are compiled whose source, preamble, or package changed (build/examples.md5 lists the finished ones).
-# A format keeps no pdf objects, so the fadings of the package are declared again.
-fadings=$(grep '^\\tikzfading\[' ../tex/tikzpingus.sty)
-export fadings
+# A fading of the format makes pdfTeX crash or hang (seen with PGF 3.1.12), so an example with one stops and loads the preamble itself.
+stop='\makeatletter\def\pgf@sys@pdf@install@mask#1{\errmessage{This needs the preamble}}\makeatother'
+export stop
+run() { { pdflatex "${@:2}" -halt-on-error -interaction=batchmode -jobname="$1" -output-directory=build "build/run_$1.tex"; } > /dev/null 2>&1; }
+slow() { sed '$d' build/examples.tex; echo "$1"; }
 compile() {
   local go="\\gdef\\TCBEXTERNALINPUT{\"$1.tex\"}\\tcbEXTERNALIZE"
   [[ $1 == sub_pic-* ]] && go="\\pinguMakeImage{$1}" # a drawing of the text
-  printf '%s\n%s\n' "$fadings" "$go" > "build/run_$1.tex"
-  if pdflatex -fmt=build/examples -halt-on-error -interaction=batchmode -jobname="$1" -output-directory=build "build/run_$1.tex" > /dev/null
+  printf '%s\n%s\n' "$stop" "$go" > "build/run_$1.tex"
+  if run "$1" -fmt=build/examples || { slow "$go" > "build/run_$1.tex"; run "$1"; }
   then printf .
   else echo "example failed: $1 (see build/$1.log)" >&2; echo "$1.tex" >> build/failed; fi
   rm -f "build/run_$1.tex"
 }
-export -f compile
+export -f run slow compile
 
 indices() { for idx in build/$doc*.idx; do makeindex -q -s indexstyle.ist -o "${idx%.idx}.ind" "$idx" 2> /dev/null; done; }
 preamble() { sed '/^\\tcbEXTERNALIZE/,$d' $doc.tex; }
