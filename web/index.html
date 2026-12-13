@@ -12,22 +12,34 @@
 <body>
 <header>
   <h1>tikz<em>pingus</em></h1>
-  <p>Penguins drawn by LaTeX. Click a part to change it, drag a penguin to move it.</p>
+  <nav class="row">
+    <button type="button" id="reset">Reset everything</button>
+    <a id="issue" href="https://github.com/EagleoutIce/tikzpingus/issues/new" target="_blank" rel="noopener">Report an issue</a>
+  </nav>
+  <p>A penguin-approved editor. Click a part or an item to change it, drag a penguin to move it.</p>
 </header>
 <main>
   <section aria-label="Picture">
-    <svg id="stage" role="group" aria-label="The picture"><g id="scene"></g><g id="penguins"></g><rect id="frame" rx="4"/></svg>
-    <div class="row">
+    <div id="picture"><svg id="stage" role="group" aria-label="The picture"><g id="scene"></g><g id="penguins"></g><g id="own"></g><g id="frame"><rect rx=".12"/><path/><circle r=".11"><title>Turn the penguin</title></circle></g><g id="turn"><line/><circle r="4"><title>Turn the item</title></circle></g></svg><p id="status" role="status"></p></div>
+    <div id="tools" class="row">
       <button type="button" id="add">Add penguin</button>
+      <button type="button" id="duplicate">Duplicate</button>
       <button type="button" id="remove">Remove</button>
       <button type="button" id="flip" aria-pressed="false">Flip</button>
-      <label>Size <input type="range" id="scale" min="0.3" max="2" step="0.05"></label>
+      <button type="button" id="shadow" aria-pressed="false">Shadow</button>
     </div>
-    <fieldset id="scenes" class="tiles"><legend>Background</legend></fieldset>
+    <div id="placing" class="fields"></div>
+    <div id="speech"></div>
+    <details id="backgrounds"><summary>Background: <span id="scene-name">none</span></summary>
+      <div id="elements" class="options"></div>
+      <div id="scenes" class="tiles"></div>
+    </details>
   </section>
-  <section aria-label="Selected penguin">
+  <section id="controls" aria-label="Selected penguin">
+    <input type="search" id="search" placeholder="Search for an item" aria-label="Search for an item">
     <div id="parts" class="row" role="group" aria-label="Part"></div>
     <div id="panel"></div>
+    <datalist id="keys"></datalist>
   </section>
   <section aria-label="Result">
     <div class="row">
@@ -36,15 +48,17 @@
       <button type="button" data-type="png">PNG</button>
       <button type="button" data-type="tex">TeX</button>
       <button type="button" id="copy">Copy TeX</button>
-      <span id="status" role="status"></span>
     </div>
-    <pre id="source" tabindex="0" aria-label="TeX code"></pre>
+    <p id="detached" hidden>The picture shows your own code. <button type="button" id="attach">Back to the controls</button> This drops your changes of the code.</p>
+    <textarea id="source" spellcheck="false" rows="16" aria-label="TeX code"></textarea>
   </section>
 </main>
 <footer>
   <a href="https://ctan.org/pkg/tikzpingus">CTAN</a>
   <a href="https://github.com/EagleoutIce/tikzpingus">GitHub</a>
+  <small>This page was made with the help of Claude, the penguins were not.</small>
   <small>TeX runs in this page, nothing is sent: pdfTeX of <a href="https://github.com/busytex/busytex">BusyTeX</a> in the <a href="https://github.com/TeXlyre/texlyre-busytex-build">TeXlyre build</a> (AGPL 3.0), with files of <a href="https://tug.org/texlive/">TeX Live</a>.</small>
 </footer>
+<div id="menu" role="menu" hidden></div>
 </body>
 </html>

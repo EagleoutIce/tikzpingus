@@ -28,13 +28,14 @@ async function start(): Promise<Engine> {
 const engine = start();
 engine.then(() => postMessage({ ready: true }), (problem) => postMessage({ ready: true, error: String(problem.message ?? problem) }));
 
-onmessage = async ({ data: { id, source, svg } }: MessageEvent<{ id: number; source: string; svg: boolean }>) => {
+onmessage = async ({ data: { id, source, svg, marks } }: MessageEvent<{ id: number; source: string; svg: boolean; marks?: string }>) => {
   try {
     const { run, read } = await engine;
-    const log = run(['pdftex', '-fmt=page', '-interaction=nonstopmode', '-halt-on-error', 'main.tex'], { 'main.tex': engineSource(source, svg) });
+    const log = run(['pdftex', '-fmt=page', '-interaction=nonstopmode', '-halt-on-error', 'main.tex'], { 'main.tex': engineSource(source, svg, marks) });
     const pdf = read('/job/main.pdf');
     if (!pdf || /^!/m.test(log)) throw new Error(/^!.*(\n.*){0,3}/m.exec(log)?.[0] ?? log.slice(-500));
-    postMessage({ id, result: svg ? pdfToSvg(pdf, `p${id}-`) : pdf });
+    const colors = Object.fromEntries(Array.from(log.matchAll(/^COLOR (.*)=([\dA-F]{6})$/gm), (m) => [m[1], '#' + m[2].toLowerCase()]));
+    postMessage({ id, result: svg ? pdfToSvg(pdf, `p${id}-`) : pdf, colors });
   } catch (problem) {
     postMessage({ id, error: String((problem as Error).message ?? problem) });
   }

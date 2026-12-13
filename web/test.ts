@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { DEFAULT, engineSource, latexSource, orderOf, partAt, readKeys, readParts, readScenes, thumbOf, together } from './tex.ts';
+import { DEFAULT, OUTFITS, background, baseOf, colorsOf, engineSource, isCode, joinText, latexSource, orderOf, partAt, readKeys, readParts, readPosition, readScenes, splitText, thumbOf, writePosition } from './tex.ts';
 import { pdfToSvg } from './svg.ts';
 
 const read = (name: string) => readFileSync(new URL(name, import.meta.url), 'utf8');
@@ -20,33 +20,63 @@ test('the keys of an item come with it', () => {
   assert.deepEqual(item('ice cream left').colors, ['ice cream left', ...['second', 'cone', 'waffle', 'cherry'].map((key) => `ice cream left ${key}`)]);
   assert.ok(item('horse right').flags.includes('horse right reindeer') && item('on horse').flags.includes('on horse reindeer'));
   assert.deepEqual(item('medal').texts, ['medal text']);
+  assert.ok(item('lightsaber left').flags.includes('lightsaber left glow') && item('tie').flags.includes('tie dots') && item('halo').positions!.includes('halo position'));
+  assert.equal(keys.ids.icecreamleft, 'ice cream left');
   for (const part of parts) for (const values of Object.values(part.styles)) assert.ok(values.length > 1 && values.includes('normal'), part.name);
 });
 
-test('one hat replaces another, a scarf does not', () => assert.deepEqual(['cap', 'hat', 'scarf', 'cape'].map(together), [false, false, true, true]));
+test('flags replace each other, hats do not', () => {
+  assert.equal(baseOf('pride flag left'), baseOf('german flag left'));
+  assert.notEqual(baseOf('cap'), baseOf('hat'));
+});
+
+test('the outfits use keys of the package', () => {
+  for (const [name, outfit] of Object.entries(OUTFITS)) for (const key of Object.keys(outfit)) assert.ok(order.includes(key), `${name}: ${key}`);
+});
+
+test('a hat keeps its position', () => {
+  for (const value of Object.values(keys.positions)) assert.deepEqual(readPosition(writePosition(readPosition(value))), readPosition(value));
+});
 
 test('the names of the previews are unique', () => {
   const names = parts.filter((part) => part.name !== 'right wing').flatMap(thumbOf).map((thumb) => thumb.name);
   assert.equal(new Set(names).size, names.length);
 });
 
-test('the document names colors and keeps texts harmless', () => {
-  const penguin = { x: 1, y: -.5, scale: .5, flip: true, keys: { medal: '', 'medal text': '}\\x 5%', hat: '#ff0010', 'left wing': 'wave', size: 'small' } };
-  const source = latexSource([DEFAULT, penguin], '', order);
+test('the document names colors and can be turned, flipped and scaled', () => {
+  const penguin = { ...DEFAULT, x: 1, y: -.5, scale: .5, rotate: 20, flip: true, shadow: true, says: 'Hi', keys: { hat: '#ff0010', 'left wing': 'wave', size: 'small', 'rook hatch': 'false' } };
+  const source = latexSource([DEFAULT, penguin], undefined, order);
   assert.match(source, /\\definecolor\{color1\}\{HTML\}\{FF0010\}/);
-  assert.match(source, /\\begin\{scope\}\[shift=\{\(1,-0\.5\)\},scale=0\.5,xscale=-1\]/);
-  assert.match(source, /hat=color1,medal,medal text=\{x 5\\%\},left wing=wave,small\]/);
+  assert.match(source, /\\begin\{scope\}\[shift=\{\(1,-0\.5\)\},rotate=20,scale=0\.5,xscale=-1\]/);
+  assert.match(source, /hat=color1,left wing=wave,small,rook hatch=false\]/);
+  assert.match(source, /\\fill\[opacity=\.16\] \(1,/);
+  assert.match(source, /rectangle callout/);
   assert.doesNotMatch(engineSource(source, false), /documentclass|usepackage/);
 });
 
-test('a scene comes with the pics it uses, and no others', () => {
+test('texts are TeX code only if asked and complete', () => {
+  const text = (value: string, tex = true) => /medal text=(\{.*\})\]/.exec(latexSource([{ ...DEFAULT, tex, keys: { 'medal text': value } }], undefined, order))![1];
+  assert.equal(text('\\textcolor{black}{1st}'), '{\\textcolor{black}{1st}}');
+  assert.equal(text('\\textbf{x}', false), '{\\textbackslash{}textbf\\{x\\}}');
+  assert.equal(text('5% & }\\x'), '{5\\% \\& \\}\\textbackslash{}x}');
+  assert.equal(text('\\tiny\\color{#ff0000}a'), '{\\tiny\\color{color1}a}');
+  assert.deepEqual([isCode('{'), isCode('\\input{x}'), isCode('$x^2$')], [false, false, true]);
+  for (const value of ['a', '\\large a', '\\color{#123456}a']) { const { size, color, text } = splitText(value); assert.equal(joinText(size, color, text), value); }
+});
+
+test('the elements of a scene can be left out and get other colors', () => {
   const scenes = readScenes(read('scenery.tex'));
   assert.ok(scenes.length >= 12);
-  for (const { name, code } of scenes) {
-    const [definitions, picture] = code.split('%% picture\n'), defined = [...definitions.matchAll(/pics\/([\w ]+)\//g)].map((m) => m[1]);
-    for (const [, pic] of picture.matchAll(/\\pic(?:\[[^\]]*\])?(?: \([\w ]+\))?(?: at \([^)]*(?:\([^)]*\))?[^)]*\))? \{([a-z ]+)/g)) assert.ok(defined.includes(pic), `${name}: ${pic}`);
+  for (const scene of scenes) {
+    const names = scene.elements.map(({ name }) => name);
+    assert.equal(new Set(names).size, names.length, scene.name);
+    assert.ok(names.length > 1, scene.name);
   }
-  assert.ok(!scenes[0].code.includes('igloo'));
+  const christmas = scenes.find(({ name }) => name === 'christmas')!;
+  assert.match(background(christmas).code, /% christmas tree/);
+  assert.doesNotMatch(background(christmas, ['christmas tree']).code, /christmas tree/);
+  const stage = scenes.find(({ name }) => name === 'stage')!, lamp = colorsOf(stage.elements.find(({ name }) => name === 'spotlights')!)[0];
+  assert.match(background(stage, [], 0, { [`spotlights ${lamp}`]: '#00ff00' }).code, /\{#00ff00\/\.12/);
 });
 
 test('a click finds the part', () => {

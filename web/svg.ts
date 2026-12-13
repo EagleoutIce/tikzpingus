@@ -34,9 +34,11 @@ export function pdfToSvg(bytes: Uint8Array, prefix = 'p', view?: number[], index
   const all = [...at.keys()];
   const forms = new Map(Array.from(pdf.matchAll(/(\/Fm\d+) (\d+) 0 R/g), (m) => [m[1], m[2]]));
   const states = new Map(Array.from(pdf.matchAll(/(\/pgf[\w@.]+) << (.*?)>>(?= ?(?:\/pgf|>>|\n))/g), (m) => [m[1], m[2]]));
+  const patterns = new Map(Array.from(pdf.matchAll(/(\/pgfpat\w+) (\d+) 0 R/g), (m) => [m[1], m[2]]));
   const fontIds = new Map(Array.from(pdf.matchAll(/(\/F\d+) (\d+) 0 R/g), (m) => [m[1], m[2]]));
   const page = all.map(object).filter((o) => /\/Type \/Page\b/.test(o))[index] ?? '';
   const [left, bottom, right, top] = numbers(/\/MediaBox \[([^\]]*)\]/.exec(page)?.[1]);
+  const base: Matrix = [1, 0, 0, -1, -left, top];
 
   const fonts = new Map<string, { width: (code: number) => number; path: (code: number) => string }>();
   const font = (name: string) => {
@@ -61,16 +63,17 @@ export function pdfToSvg(bytes: Uint8Array, prefix = 'p', view?: number[], index
   };
 
   const initial = { fill: '#000000', stroke: '#000000', width: 1, cap: 0, join: 0, dash: [] as number[], ca: 1, CA: 1, clip: '', mask: '', matrix: [1, 0, 0, 1, 0, 0] };
-  function run(id: string | undefined, inherited: typeof initial): string {
+  function run(id: string | undefined, inherited: typeof initial, plain = false): string {
     const [dict, content] = object(id).split(/\bstream\r?\n/);
     if (!content || dict.includes('/Filter')) throw new Error('This PDF cannot be converted to SVG.');
-    const own = /\/Matrix \[([^\]]*)\]/.exec(dict);
+    const own = !plain && /\/Matrix \[([^\]]*)\]/.exec(dict);
     let state = { ...inherited, matrix: own ? multiply(numbers(own[1]), inherited.matrix) : inherited.matrix };
     const stack: typeof state[] = [];
+    const marks: string[] = []; // the items that are being drawn, see pack.ts
     let svg = '', group = '', path = '', args: string[] = [], rule = '', face = '', size = 1, line: Matrix = [], cursor: Matrix = [];
 
     const put = (element: string, attributes = '') => {
-      attributes += (state.clip && ` clip-path="${state.clip}"`) + (state.mask && ` mask="${state.mask}"`);
+      attributes += (state.clip && ` clip-path="${state.clip}"`) + (state.mask && ` mask="${state.mask}"`) + (marks.length ? ` data-item="${marks.at(-1)}"` : '');
       if (attributes !== group) svg += (group && '</g>\n') + (attributes && `<g${attributes}>\n`);
       group = attributes;
       svg += element + '\n';
@@ -94,6 +97,13 @@ export function pdfToSvg(bytes: Uint8Array, prefix = 'p', view?: number[], index
       if (path && (fill || stroke)) put(`<path d="${path}"/>`, attributes);
       if (rule) state.clip = define('clipPath', state.clip && `clip-path="${state.clip}"`, `<path d="${path || 'M0 0'}"${rule === 'W*' ? ' clip-rule="evenodd"' : ''}/>`);
       path = rule = '';
+    };
+    // a tile of a pattern without colors of its own is painted in the given one
+    const tiling = (v: number[]) => {
+      const id = patterns.get(args.at(-1)!), dict = object(id).split(/\bstream\r?\n/)[0], value = (key: string) => numbers(RegExp(`/${key} \\[?([^\\]/]*)`).exec(dict)?.[1]);
+      const [x, y] = value('BBox'), own = value('Matrix'), color = args.length > 1 ? [gray, , hex, cmyk][args.length - 2]!(v.slice(0, -1)) : '#000000';
+      return define('pattern', `patternUnits="userSpaceOnUse" x="${x}" y="${y}" width="${value('XStep')[0]}" height="${value('YStep')[0]}" ` +
+        `patternTransform="matrix(${multiply(own.length ? own : [1, 0, 0, 1, 0, 0], base).map(round).join(' ')})"`, run(id, { ...initial, fill: color, stroke: color }, true));
     };
     const shade = () => {
       const shading = object(/\/Resources (\d+)/.exec(dict)?.[1]), matrix = `matrix(${state.matrix.map(round).join(' ')})`;
@@ -149,6 +159,9 @@ export function pdfToSvg(bytes: Uint8Array, prefix = 'p', view?: number[], index
       J: ([v]) => state.cap = v,
       j: ([v]) => state.join = v,
       M: () => {}, i: () => {}, ri: () => {}, cs: () => {}, CS: () => {},
+      scn: (v) => state.fill = args.at(-1)?.startsWith('/') ? tiling(v) : [gray, , hex, cmyk][v.length - 1]!(v),
+      BMC: () => marks.push(args[0].slice(1)), EMC: () => marks.pop(),
+      DP: ([x, y]) => put(`<circle r="0" data-pivot="${args[2].slice(1)}" cx="${points([x, y]).replace(' ', '" cy="')}"/>`),
       d: () => state.dash = numbers(args[0]),
       g: (v) => state.fill = gray(v),
       G: (v) => state.stroke = gray(v),
@@ -187,7 +200,7 @@ export function pdfToSvg(bytes: Uint8Array, prefix = 'p', view?: number[], index
     return svg + (group && '</g>\n');
   }
 
-  const body = run(/\/Contents (\d+)/.exec(page)?.[1], { ...initial, matrix: [1, 0, 0, -1, -left, top] });
+  const body = run(/\/Contents (\d+)/.exec(page)?.[1], { ...initial, matrix: base });
   const [x, y, width, height] = view ?? [0, 0, round(right - left), round(top - bottom)];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}pt" height="${height}pt" viewBox="${x} ${y} ${width} ${height}">\n` +
     `${defs.length ? `<defs>\n${defs.join('')}</defs>\n` : ''}${body}</svg>\n`;
