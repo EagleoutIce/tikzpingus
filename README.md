@@ -4,6 +4,7 @@
 
 This package allows you to typeset (cute) little penguins in LaTeX with PGF/Ti*k*Z.
 The [documentation](https://github.com/EagleoutIce/tikzpingus/blob/gh-pages/doc/build/tikzpingus-doc.pdf) contains a reference for all currently available options. See the examples below for a quick overview.
+You can also [dress and place penguins in your browser](https://eagleoutice.github.io/tikzpingus/), and copy the TeX code of the result.
 
 <div style="text-align:center">
 
@@ -90,6 +91,10 @@ doc/build-doc.sh              # build/tikzpingus-doc.pdf
 
 Every example of the documentation is compiled in a job of its own, in parallel (`JOBS=8 doc/build-doc.sh` to limit the jobs) and with a format that has the preamble loaded already. Examples are kept in `doc/build` and only compiled again if their source, the preamble, or the package changed. The drawings of the text (the title, the overviews) are such images as well. A build from scratch starts with a dry run, which only writes the sources of the examples and the references, and a draft, which only finds the page numbers. After that the document is repeated until its references and the index are stable. `NOLINKS=1 doc/build-doc.sh` builds without the links from the code to the documentation, which is somewhat faster.
 
+
+## The Web Page
+
+`l3build serve` builds the [web page](https://eagleoutice.github.io/tikzpingus/) and shows it at <http://127.0.0.1:8001/>. It needs Node.js 24 and a TeX Live, `node --test web/test.ts` runs its tests. Each push to `main` publishes it, together with the documentation.
 
 ## Tests
 

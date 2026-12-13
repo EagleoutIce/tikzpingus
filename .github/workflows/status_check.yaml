@@ -4,6 +4,9 @@ name: status check compile
     types: [opened, synchronize]
   workflow_call:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -11,49 +14,63 @@ concurrency:
 jobs:
   build-pdfs:
     runs-on: ubuntu-latest
+    container: texlive/texlive:latest
     steps:
       - name: Checkout git repository
         uses: actions/checkout@v4
         with:
           # xlistings and code-link, only used to typeset the documentation
           submodules: true
-      # https://github.com/actions/cache/issues/342
+      # the script only compiles the examples again that changed
       - name: 💾 Caching
         uses: actions/cache@v4
         with:
-          path: |
-            **/build
-            **/sub_*
-          key: ${{ runner.os }}-pengu-cache-doc-${{ github.run_id }}
-          restore-keys: ${{ runner.os }}-pengu-cache-doc-
+          path: doc/build
+          key: pingu-doc-v1-${{ github.run_id }}
+          restore-keys: pingu-doc-v1-
       - name: 📄 Compile the Documentation
-        uses: xu-cheng/latex-action@v3
-        continue-on-error: true
-        with:
-          pre_compile: "tlmgr remove --force tikzpingus"
-          working_directory: doc
-          root_file: tikzpingus-doc.tex
+        run: bash doc/build-doc.sh
       - name: 📄 Compile Examples
-        uses: xu-cheng/latex-action@v3
+        working-directory: examples
+        # the package of this repository, not the one of TeX Live
+        run: TEXINPUTS="$PWD/../tex:" latexmk -interaction=nonstopmode -halt-on-error
+      - name: 🔍 Upload the logs
+        if: failure()
+        uses: actions/upload-artifact@v4
         with:
-# remove ctan package to insure local
-          pre_compile: "tlmgr remove --force tikzpingus"
-          working_directory: examples
-          root_file: |
-            showcase.tex
-            minimal.tex
-            cloak.tex
-            spl.tex
-            hey-pingu.tex
+          name: logs
+          path: |
+            doc/build/*.log
+            examples/build/*.log
       - name: ⬆️ Upload doc artifacts
         uses: actions/upload-artifact@v4
         with:
           name: doc-output
-          path: |
-            doc/build/*.pdf
-            doc/build/tikzpingus-doc.*
+          path: doc/build/tikzpingus-doc.pdf
+          if-no-files-found: error
       - name: ⬆️ Upload examples artifacts
         uses: actions/upload-artifact@v4
         with:
           name: examples-output
           path: examples/build/*.pdf
+          if-no-files-found: error
+
+  build-page:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      - name: Checkout git repository
+        uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: ✅ Test the web page
+        run: node --test web/test.ts
+      - name: 🐧 Build the web page
+        run: bash web/build.sh
+      - name: ⬆️ Upload the web page
+        uses: actions/upload-artifact@v4
+        with:
+          name: page-output
+          path: web/build/site
+          if-no-files-found: error

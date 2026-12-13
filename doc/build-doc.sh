@@ -34,7 +34,7 @@ preamble() { sed '/^\\tcbEXTERNALIZE/,$d' $doc.tex; }
 # returns 1 if there was nothing to do
 examples() {
   local key stale
-  key=$({ preamble; cat ../tex/*.sty xlistings/xlistings.sty; } | md5sum)
+  key=$({ pdflatex --version; preamble; cat ../tex/*.sty xlistings/xlistings.sty; } | md5sum)
   if [ "$key" != "$(cat build/examples.key 2> /dev/null)" ] || [ ! -f build/examples.fmt ]; then
     rm -f build/examples.md5 build/examples.key
     { echo '\gdef\TCBEXTERNALINPUT{}\gdef\TCBEXTERNALSAFETY{2mm}\gdef\TCBEXTERNALPREAMBLE{}'; preamble; echo '\dump'; } > build/examples.tex
