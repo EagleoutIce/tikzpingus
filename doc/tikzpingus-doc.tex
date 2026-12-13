@@ -1395,7 +1395,7 @@
 \pingu@newgroup{head}{On the Head}{devil horns,bunny ears,head band,rook,halo,strawhat,hat,graduate,space helmet,mitra,witch hat,conical hat,cap,construction helmet,detective cap,crown,princess crown,cake-hat,pumpkin-hat,jack o lantern helmet,headphone,santa hat,wool hat,deer hat,topknot}
 \pingu@newgroup{face}{In the Face}{vampire teeth,eye patch,monocle,glasses,glasses round,sun glasses,sun glasses round,vr-headset,santa beard,mask,blush}
 \pingu@newgroup{body}{On the Body}{heart,tie,sheriff star,bow tie,medal,rectmedal,glow,devil wings,belt,pants,flip-flops,shoes,sneaker,marks,beads}
-\pingu@newgroup{clothes}{Clothes}{cloak,cape,shirt,second shirt,scarf,robe,mantle,water clan,fire clan,earth clan,air clan}
+\pingu@newgroup{clothes}{Clothes}{cloak,cape,shirt,second shirt,scarf,robe,mantle front,water clan,fire clan,earth clan,air clan}
 \pingu@newgroup{elements}{Elements and Effects}{fire,water,earth,air,lightning,trail,water arch,water curl,wind swirl,fire aura,water aura,fire floor,water floor,air floor,earth floor,earth aura,lightning aura}
 \pingu@newgroup{wings}{In the Wings}{horse left reindeer,banner}
 \pingu@newgroup{more}{Around the Penguin}{snowball,basket}
@@ -2014,7 +2014,7 @@ To showcase the capabilities of this package, I have created a couple of example
   \pingu[name=cinda, xshift=7.4cm, body type=legacy, fire clan, topknot, topknot ribbon ends, topknot pin, topknot emblem, right wing guard, left wing bend, eyes angry,
     fire floor, fire left, fire left amount=5, fire left size=1.2, trail left=pingu@yellow!45!pingu@red, trail left motion=up, trail left length=85]
   \pingu[name=boulder, yshift=-6cm, body type=legacy, earth clan, conical hat=pingu@bronze!52!pingu@white, beads, left wing push, right wing wave,
-    earth floor, earth left, earth left amount=3, earth moss, earth right, earth right size=1.4, trail left, trail left motion=up, trail left length=70, trail right, trail right motion=up, trail right length=70]
+    earth floor, earth left, earth left amount=3, earth right, earth right size=1.4, trail left, trail left motion=up, trail left length=70, trail right, trail right motion=up, trail right length=70]
   \pingu[name=whisp, xshift=7.4cm, yshift=-6cm, body type=legacy, air clan, beads=pingu@yellow!80!pingu@bronze, beads pendant=pingu@green!60!pingu@blue, left eye wink, right wing hug, left wing wave,
     wind swirl, wind swirl leaves, fan left=pingu@blue!75!pingu@white, ring staff right, ring staff right gem=pingu@green!60!pingu@blue, 
     marks=pingu@yellow!75!pingu@white, marks cheeks, marks lines, marks glow]
@@ -5122,7 +5122,7 @@ All of them have the same subkeys.
 \subkeyline{fire aura}{fire aura flip}{boolean}{}
 
 \showkeyexplain{water aura}{color}{}
-	Two waves, which rise around the body and roll in above it:
+	Water around the whole body, its waves roll over to the outside:
 \begin{tcblisting}{@}
 \begin{tikzpicture}
 	\pingu[water aura=teal, wings wave]
@@ -5276,10 +5276,10 @@ All of them have the same subkeys.
 \endsubkeyexplain
 
 \subkeyexplain{earth floor}{earth floor moss}{color}{}
-	Let moss grow on the rocks:
+	The moss on the rocks, \texttt{!hide} removes it:
 \begin{tcblisting}{@}
 \begin{tikzpicture}
-	\pingu[earth floor, earth floor moss, wings wave]
+	\pingu[earth floor, earth floor moss=pingu@yellow, wings wave]
 \end{tikzpicture}
 \end{tcblisting}
 \endsubkeyexplain
@@ -5301,11 +5301,11 @@ All of them have the same subkeys.
 \subkeyline{earth floor}{earth floor flip}{boolean}{}
 
 \keyexplain{earth moss}{color}{}
-	Let moss grow on all earth effects, which are \keyref{earth floor}, \keyref{earth aura}, \keyref{earth left}, and \keyref{earth right}.
-	The value \texttt{!hide} removes it again:
+	The moss of all earth effects, which are \keyref{earth floor}, \keyref{earth aura}, \keyref{earth left}, and \keyref{earth right}.
+	The value \texttt{!hide} removes it:
 \begin{tcblisting}{@}
 \begin{tikzpicture}
-	\pingu[earth moss, earth floor, earth left, left wing wave]
+	\pingu[earth moss=!hide, earth floor, earth left, left wing wave]
 \end{tikzpicture}
 \end{tcblisting}
 \endkeyexplain
@@ -5329,10 +5329,10 @@ All of them have the same subkeys.
 \endsubkeyexplain
 
 \subkeyexplain{earth aura}{earth aura moss}{color}{}
-	Let moss grow on the rocks:
+	The moss on the rocks, \texttt{!hide} removes it:
 \begin{tcblisting}{@}
 \begin{tikzpicture}
-	\pingu[earth aura, earth aura moss, wings arch]
+	\pingu[earth aura, earth aura moss=pingu@yellow, wings arch]
 \end{tikzpicture}
 \end{tcblisting}
 \endsubkeyexplain
@@ -6013,10 +6013,10 @@ Change the bending of the banner:
 \endshowkeyexplain
 
 \subkeyexplain{earth left}{earth left moss}{color}{}
-	Let some moss grow on the rock:
+	The moss on the rock, \texttt{!hide} removes it:
 \begin{tcblisting}{@}
 \begin{tikzpicture}
-	\pingu[earth left, earth left moss]
+	\pingu[earth left, earth left moss=pingu@yellow]
 \end{tikzpicture}
 \end{tcblisting}
 \endsubkeyexplain
@@ -6068,10 +6068,10 @@ Change the bending of the banner:
 \endshowkeyexplain
 
 \subkeyexplain{earth right}{earth right moss}{color}{}
-	Let some moss grow on the rock:
+	The moss on the rock, \texttt{!hide} removes it:
 \begin{tcblisting}{@}
 \begin{tikzpicture}
-	\pingu[earth right, earth right moss]
+	\pingu[earth right, earth right moss=pingu@yellow]
 \end{tikzpicture}
 \end{tcblisting}
 \endsubkeyexplain
@@ -8501,31 +8501,31 @@ Which end of the scarf hangs down, \lpingu{none} removes it:
 
 \subkeyline{robe}{robe sleeves length=4mm}{length}{}
 
-\subsubsection{The mantle}
+\subsubsection{The mantle front}
 
-\showkeyexplain{mantle}{color}{}
-	A short mantle for the shoulders:
+\showkeyexplain{mantle front}{color}{}
+	A short cape over the shoulders, open in front:
 \begin{tcblisting}{@}
 \begin{tikzpicture}
-	\pingu[mantle=teal]
+	\pingu[mantle front=teal]
 \end{tikzpicture}
 \end{tcblisting}
 \endshowkeyexplain
 
-\subkeyexplain{mantle}{mantle clasp}{color}{}
-	Close it with a clasp:
+\subkeyexplain{mantle front}{mantle front clasp}{color}{}
+	The clasp which holds it, \keyref{beads} replace it:
 \begin{tcblisting}{@}
 \begin{tikzpicture}
-	\pingu[mantle, mantle clasp]
+	\pingu[mantle front, mantle front clasp=teal]
 \end{tikzpicture}
 \end{tcblisting}
 \endsubkeyexplain
 
-\subkeyline{mantle}{mantle trim=green}{color}{}
+\subkeyline{mantle front}{mantle front trim=green}{color}{}
 
-\subkeyline{mantle}{mantle collar=green}{color}{}
+\subkeyline{mantle front}{mantle front collar=green}{color}{}
 
-\subkeyline{mantle}{mantle length=2mm}{length}{}
+\subkeyline{mantle front}{mantle front length=2mm}{length}{}
 
 \subsubsection{The clans}
 
@@ -8536,7 +8536,7 @@ already selects the matching ribbon and shape:
 \begin{tcblisting}{externalize listing=clan-colors}
 \begin{tikzpicture}
 	\pingu[water clan=teal]
-	\pingu[air clan=pingu@purple, mantle=!hide, xshift=3cm]
+	\pingu[air clan=pingu@purple, mantle front=!hide, xshift=3cm]
 	\pingu[fire clan, topknot, topknot emblem, xshift=6cm]
 \end{tikzpicture}
 \end{tcblisting}
@@ -8569,7 +8569,7 @@ already selects the matching ribbon and shape:
 \endshowkeyexplain
 
 \showkeyexplain{air clan}{color}{}
-	The clothes of the air clan, a robe with a mantle:
+	The clothes of the air clan, a robe with a mantle front:
 \begin{tcblisting}{@}
 \begin{tikzpicture}
 	\pingu[air clan]
