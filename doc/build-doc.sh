@@ -18,7 +18,9 @@ doc=tikzpingus-doc
 fadings=$(grep '^\\tikzfading\[' ../tex/tikzpingus.sty)
 export fadings
 compile() {
-  printf '%s\n\\gdef\\TCBEXTERNALINPUT{"%s.tex"}\\tcbEXTERNALIZE\n' "$fadings" "$1" > "build/run_$1.tex"
+  local go="\\gdef\\TCBEXTERNALINPUT{\"$1.tex\"}\\tcbEXTERNALIZE"
+  [[ $1 == sub_pic-* ]] && go="\\pinguMakeImage{$1}" # a drawing of the text
+  printf '%s\n%s\n' "$fadings" "$go" > "build/run_$1.tex"
   if pdflatex -fmt=build/examples -halt-on-error -interaction=batchmode -jobname="$1" -output-directory=build "build/run_$1.tex" > /dev/null
   then printf .
   else echo "example failed: $1 (see build/$1.log)" >&2; echo "$1.tex" >> build/failed; fi
@@ -26,6 +28,7 @@ compile() {
 }
 export -f compile
 
+indices() { for idx in build/$doc*.idx; do makeindex -q -s indexstyle.ist -o "${idx%.idx}.ind" "$idx" 2> /dev/null; done; }
 preamble() { sed '/^\\tcbEXTERNALIZE/,$d' $doc.tex; }
 
 # returns 1 if there was nothing to do
@@ -52,11 +55,18 @@ examples() {
   [ ! -s build/failed ] || exit 1
 }
 
+# The document reads the defaults of the keys from the package. This takes half a minute, so it runs next to the examples.
+if ! grep -qis "$(md5sum < ../tex/tikzpingus.sty | cut -c-32)" build/$doc.scan; then
+  pdflatex -interaction=batchmode -output-directory=build -jobname=scan "\\def\\pinguDocDry{2}\\input{$doc}" > /dev/null &
+fi
 if [ "$1" = prepare ] || ! compgen -G 'build/sub_*.tex' > /dev/null; then
   echo "examples: writing their sources"
-  pdflatex -interaction=nonstopmode -output-directory=build "\\def\\pinguDocDry{1}\\input{$doc}" > build/dry.log || true
+  pdflatex -draftmode -interaction=nonstopmode -output-directory=build "\\def\\pinguDocDry{1}\\input{$doc}" > build/dry.log || true
+  indices
 fi
 examples || echo "examples: up to date"
+wait
+[ ! -f build/scan.scan ] || mv build/scan.scan build/$doc.scan
 [ "$1" = prepare ] && exit 0
 
 # The document is repeated until the examples, the references, and the index stop changing.
@@ -66,10 +76,14 @@ if [ "$(stamp)" = "$(cat build/stamp 2> /dev/null)" ]; then
   echo "up to date: build/$doc.pdf"
   exit 0
 fi
-for run in 1 2 3 4; do
+# The first run after the dry run only finds the page numbers (\pinguDocDraft), so it writes no pdf.
+draft=""
+[ -f build/$doc.pdf ] || draft='\def\pinguDocDraft{1}'
+for run in 1 2 3 4 5; do
   before=$(state)
   touch build/started
-  pdflatex -interaction=nonstopmode -output-directory=build "$flags\\input{$doc}" > "build/run$run.log" &
+  : > "build/run$run.log"
+  pdflatex ${draft:+-draftmode} -interaction=nonstopmode -output-directory=build "$draft$flags\\input{$doc}" > "build/run$run.log" &
   pid=$!
   # show the page being typeset: updated in place on a terminal, else every 25th page
   tail -f --pid=$pid "build/run$run.log" | grep --line-buffered -o '\[[0-9]\+' | tr -d '[' | while read -r page; do
@@ -88,8 +102,9 @@ for run in 1 2 3 4; do
   fi
   # a run writes the sources of all examples, so older ones are no longer used
   find build -name 'sub_*.tex' ! -newer build/started | while read -r f; do rm -f "${f%.tex}".*; done
-  for idx in build/$doc*.idx; do makeindex -q -s indexstyle.ist -o "${idx%.idx}.ind" "$idx" 2> /dev/null; done
-  [ "$(state)" = "$before" ] && break
+  indices
+  [ -z "$draft" ] && [ "$(state)" = "$before" ] && break
+  draft=""
 done
 stamp > build/stamp
 echo "done: build/$doc.pdf"

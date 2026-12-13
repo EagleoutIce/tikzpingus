@@ -42,14 +42,13 @@
 % doc/xlistings); the package itself does not need them. Compile with
 % \def\pinguDocLinks{0} (before \input) to build without code-link, which is faster.
 \providecommand\pinguDocLinks{1}
-% build-doc.sh writes the sources of the examples with \pinguDocDry first, which does not draw them
+% build-doc.sh starts with \pinguDocDry: 1 only writes the sources of the examples and the .aux file (see before \begin{document}),
+% 2 only scans the source of the package
 \providecommand\pinguDocDry{0}
-\ifnum\pinguDocDry>0 \def\pinguDocLinks{0}\fi
 \newif\ifpingu@doclinks
 \ifnum\pinguDocLinks>0 \pingu@doclinkstrue\fi
 \usepackage[style=plain,hlnumbers=false]{xlistings/xlistings}
 \usepackage[skins,breakable,hooks,xparse,listingsutf8,external]{tcolorbox}
-\ifnum\pinguDocDry>0 \let\tcbexternal@pdfmissing\relax\fi
 \usepackage[sfdefault,scale=.9]{FiraSans}
 % fitting math font
 \usepackage{newtxsf}
@@ -99,8 +98,32 @@
 \newcommand*\typesetselection[1][]{\begingroup\ifx!#1!\else\def\DTLlistformatitem##1{#1}\fi\dotypesetselection}
 \def\dotypesetselection#1{\label{expl-list:#1}\def\CurrentList{#1}\expandafter\DTLformatlist\expandafter{\csname @pingu@#1@\endcsname}\endgroup}
 
+% The drawings of the text are images as well, so that a run does not draw them again, and build-doc.sh makes them in parallel.
+% \pinguimage{code} and, for more code, the environment pinguimage with a name: both write build/sub_pic-<name>.tex and show
+% its image. Without an image they draw. An image has an edge, as drawings may be larger than their box, and <name>.dp has its depth.
+\def\pingu@imageedge{40mm}% also in \pingu@useimage
+\newwrite\pingu@imagefile
+\def\pingu@pic#1{\edef\pingu@imagename{sub_pic-\pdfmdfivesum{\detokenize{#1}}}%
+	\immediate\openout\pingu@imagefile=\pingu@imagename.tex
+	\immediate\write\pingu@imagefile{\detokenize{#1}\@percentchar}\immediate\closeout\pingu@imagefile
+	\pingu@useimage}
+\newenvironment{pinguimage}[1]{\xdef\pingu@imagename{sub_pic-#1}\tcbverbatimwrite{\pingu@imagename.tex}}{\endtcbverbatimwrite\aftergroup\pingu@useimage}
+\def\pingu@useimage{\leavevmode
+	\IfFileExists{\pingu@imagename.pdf}%
+		{\input{\pingu@imagename.dp}\raisebox{-\pingu@imagedepth}{\includegraphics[trim=40mm 40mm 40mm 40mm]{\pingu@imagename.pdf}}}%
+		{\ifnum\pinguDocDry>0 \rule{1pt}{1pt}\else\hbox{\input{\pingu@imagename.tex}\unskip}\fi}}
+% the job of an image: one page with the box and the edge
+\def\pinguMakeImage#1{\begin{document}\setbox\z@\hbox{\input{#1.tex}\unskip}%
+	\immediate\openout\pingu@imagefile=#1.dp
+	\immediate\write\pingu@imagefile{\string\def\string\pingu@imagedepth{\the\dp\z@}\@percentchar}\immediate\closeout\pingu@imagefile
+	\pdfpagewidth=\dimexpr\wd\z@+\pingu@imageedge+\pingu@imageedge\relax\pdfpageheight=\dimexpr\ht\z@+\dp\z@+\pingu@imageedge+\pingu@imageedge\relax
+	\hoffset\z@\voffset\z@\pdfhorigin=\pingu@imageedge\relax\pdfvorigin=\pingu@imageedge\relax
+	\shipout\box\z@
+	\end{document}}
+
 \def\@pingu@stripquotes#1"#2"\@nil{\def\@ts@val{#2}}
-\def\RawSelectionShowcase#1#2{\scalebox{.62}{%
+\def\RawSelectionShowcase#1#2{\pingu@pic{\pingu@selectionpic{#1}{#2}}}
+\def\pingu@selectionpic#1#2{\scalebox{.62}{%
 \tikzpicture[baseline={(pingu-bottom-center)}]
 \pingu[:mix=30!white,name=pingu,#1=#2]
 \pgfonlayer{foreground}
@@ -249,6 +272,10 @@
 }
 
 \let\lst@ifxliterate\iftrue % make literate a star literate
+% listings looks for a free name from 0 on for each rule, which is slow with many rules: start after the last one
+\def\lst@GetFreeMacro#1{\edef\pingu@free{pingu@free@#1}%
+	\@tempcnta=0\csname\pingu@free\endcsname\relax\def\lst@freemacro{#1\the\@tempcnta}\lst@GFM@
+	\expandafter\edef\csname\pingu@free\endcsname{\the\@tempcnta}}
 
 \lstdefinelanguage{pingulang}{
 	language={[LaTeX]TeX},
@@ -266,7 +293,9 @@
 }
 
 % the language is set once: selecting it costs about 10 ms, and there are thousands of inline listings
-\lstset{language=pingulang,texcsstyle=*\@declaredcolor{doc-main}\bfseries}
+\lstset{language=pingulang,texcsstyle=*\@declaredcolor{doc-main}\bfseries,
+	% these stand for the lines of the tikzpicture (\pingu@makeview); an escape to LaTeX would set up the listing once more
+	add to literate={;;b}{{\pinguwrapline{begin}}}1{;;e}{{\pinguwrapline{end}}}1}
 
 % older .aux files still contain the keys of the former link mechanism
 \providecommand\cmdsstore[2]{}
@@ -278,7 +307,8 @@
 
 % A gadget for both hands is shown once, with both: "flag left" is the pair of "flag right".
 \def\pingu@pairkey#1#2{\ifcsname pingu@pair@#1\endcsname,\csname pingu@pair@#1\endcsname#2\fi}
-\def\pingu@pairlabel#1{\ifcsname pingu@pair@#1\endcsname\StrGobbleRight{#1}{6}[\@pbase]\@pbase\ left/right\else#1\fi}
+\def\pingu@pairlabel#1{\ifcsname pingu@pair@#1\endcsname\pingu@pairbase#1\@nil\space left/right\else#1\fi}
+\def\pingu@pairbase#1 right\@nil{#1}
 \def\pingu@prepairs{%
 	\@for\@elem:=\pengu@all@showcases\do{\ifx\@elem\@empty\else
 		\StrBefore{\@elem}{=}[\@sck]\expandafter\gdef\csname pingu@has@\@sck\endcsname{}%
@@ -295,20 +325,23 @@
 	\StrBefore{\@elem}{=}[\@sck]%
 	\IfEndWith{\@sck}{ left}{\StrGobbleRight{\@sck}{5}[\@sbase]\ifcsname pingu@pair@\@sbase\space right\endcsname\let\@elem\@empty\fi}{}%
 }
-\def\RawShowcase#1#2{\scalebox{.62}{%\begin{tcbexternal}{showcase-#2#1}%
+% a variant needs the gadget it belongs to
+\def\pingu@parentkey#1{\ifcsname pingu@parent@#1\endcsname\csname pingu@parent@#1\endcsname,\fi}
+\@namedef{pingu@parent@horse left reindeer}{horse left}
+\def\RawShowcase#1#2{\begingroup\edef\@tmp{\endgroup\noexpand\pingu@pic{\noexpand\pingu@showcasepic{\pingu@parentkey{#1}#1#2\pingu@pairkey{#1}{#2}}{\pingu@pairlabel{#1}}}}\@tmp}
+\def\pingu@showcasepic#1#2{\scalebox{.62}{%
 \tikzpicture[baseline={(pingu-bottom-center)}]
-\edef\@rk{:mix=30!white,name=pingu,#1#2\pingu@pairkey{#1}{#2}}\expandafter\pingu\expandafter[\@rk]
+\pingu[:mix=30!white,name=pingu,#1]
 \pgfonlayer{foreground}
 \node[below=3mm] at(pingu-bottom-center) {\strut}; % buffer
 \pgfinterruptboundingbox
-\node[below=3mm,fill=white,fill opacity=.52,text opacity=1,rounded corners=3pt] at(pingu-bottom-center) {\textsf{\strut\smash{\pingu@pairlabel{#1}}}};
+\node[below=3mm,fill=white,fill opacity=.52,text opacity=1,rounded corners=3pt] at(pingu-bottom-center) {\textsf{\strut\smash{#2}}};
 \endpgfinterruptboundingbox
 \endpgfonlayer
 \endtikzpicture
-%\end{tcbexternal}%
 }}
 
-\setbox0=\hbox{\RawShowcase{}{}}
+\setbox0=\hbox{\pingu@showcasepic{}{}}
 \newdimen\pingu@showcase@height
 \pingu@showcase@height=\dimexpr\ht0+\dp0\relax
 
@@ -329,7 +362,7 @@
 \RedeclareSectionCommand[runin=false,beforeskip=2mm,afterskip=-2mm]{subsubsection}
 
 \tcbset{%
-	colframe=gray,enhanced,unbreakable, arc=2mm,
+	colframe=gray,unbreakable, arc=2mm,
 	fonttitle=\bfseries, sidebyside,
 	boxrule=.35mm,listing options={style=lstpingu},% the language is set already
 	center lower,segmentation at break=false,
@@ -557,7 +590,7 @@
       { \pingu_scan_initline:n {#1} }
       {
         \pingu_scan_code_line:n {#1}
-        \regex_match:nnT { \A \} \{ } {#1}
+        \str_if_eq:eeT { \str_range:nnn {#1} { 1 } { 2 } } { \c_right_brace_str \c_left_brace_str }
           {
             \regex_match:nnF { \A \} \{ .* \} \s* (\%.*)? \Z } {#1}
               {
@@ -573,14 +606,18 @@
 \cs_new_protected:Npn \pingu_scan_code_line:n #1
   {
     \str_if_in:nnT {#1} { /.default } { \pingu_scan_default:n {#1} }
-    \regex_match:nnT { /\.code } {#1} { \pingu_scan_colorkey:n {#1} }
+    \str_if_in:nnT {#1} { /.code } { \pingu_scan_colorkey:n {#1} }
     \str_if_eq:eeT { \str_range:nnn {#1} { 1 } { 2 } } { \c_right_brace_str \c_left_brace_str }
       { \pingu_scan_init:n {#1} }
   }
 \cs_generate_variant:Nn \prop_gput:Nnn { NVV }
 \prg_generate_conditional_variant:Nnn \prop_if_in:Nn { NV } { p , T , F , TF }
 % the external jobs do not need it
-\cs_if_exist:NF \TCBEXTERNALINPUT { \AtBeginDocument { \pingu_scan_source: } }
+\cs_if_exist:NF \TCBEXTERNALINPUT
+  {
+    \int_compare:nNnT { \pinguDocDry } = { 2 } { \AtBeginDocument { \pingu_scan_source: \tex_end:D } }
+    \int_compare:nNnT { \pinguDocDry } = { 0 } { \AtBeginDocument { \pingu_scan_source: } }
+  }
 % a default as text: <name> is the key which sets the color name
 % #1 the key, #2 its default; <@col> is the color of the item, the longest key which starts the key
 \regex_const:Nn \c__pingu_defitem_regex { <@col> }
@@ -1055,14 +1092,26 @@
         \regex_match:NVT \c__pingu_end_regex \l_tmpa_tl
           {
             \seq_pop_right:NN \l__pingu_view_seq \l_tmpa_tl
-            \seq_put_left:Nn \l__pingu_view_seq { (*@\pinguwrapline{begin}@*) }
-            \seq_put_right:Nn \l__pingu_view_seq { (*@\pinguwrapline{end}@*) }
+            \seq_put_left:Nn \l__pingu_view_seq { ;;b }
+            \seq_put_right:Nn \l__pingu_view_seq { ;;e }
           }
       }
     \iow_open:Ne \g_tmpa_iow { \c_sys_jobname_str .view }
     \seq_map_inline:Nn \l__pingu_view_seq { \iow_now:Nn \g_tmpa_iow {##1} }
     \iow_close:N \g_tmpa_iow
   }
+% an example without a name ("externalize listing") is an image as well (see \pingu@pic), but not made smaller
+\cs_new_protected:Npn \pingu@copyexample
+  {
+    \tl_gset:Nx \pingu@imagename { sub_pic- \file_mdfive_hash:n { \kvtcb@listingfile } }
+    \ior_open:Ne \g_tmpb_ior { \kvtcb@listingfile }
+    \iow_open:Ne \g_tmpa_iow { \pingu@imagename .tex }
+    \ior_str_map_inline:Nn \g_tmpb_ior { \iow_now:Nn \g_tmpa_iow {##1} }
+    \iow_close:N \g_tmpa_iow
+    \ior_close:N \g_tmpb_ior
+  }
+\cs_new_protected:Npn \pingu@showexample { \pingu@copyexample \pingu@useimage }
+\cs_set_eq:NN \tcbuselistingtext@input \pingu@showexample
 \cs_generate_variant:Nn \ior_open:Nn { Ne }
 \cs_generate_variant:Nn \iow_open:Nn { Ne }
 \ExplSyntaxOff
@@ -1075,6 +1124,17 @@
   \tcb@temp{\jobname.view}%
   \endgroup
 }
+% the penguin with its coordinates
+\def\PinguCoords#1{\begin{tikzpicture}
+	\pingu[@block/.append style={fill=##1!35!white}, wings wave,eyes shiny,heart=gray!30!white,#1]
+	\pgfonlayer{foreground}
+	\foreach \c/\a in {belly-center/above,head/below,head-top/above,foot-left/right,foot-right/left,eye-right/above left,eye-left/above right,bill/right,bill-bottom/below,wings-side-left/right,wings-side-right/left,wing-left-start/below right,wing-left-tip/right,wing-right-start/below left,wing-right-tip/left,head-right/left,head-left/right,head-center/below,head-back-con-left/above right,head-back-con-right/above left,bottom-center/above,waist-left/right,waist-right/left} {
+		\path[fill=green] (pingu-\c) circle [radius=1.125pt];
+		\node[\a=.5mm,font=\ttfamily,scale=.35,inner sep=1.5pt] (expl-\c) at (pingu-\c) {\c};
+		\draw[green,thin] (expl-\c) -- (pingu-\c);
+	}
+	\endpgfonlayer
+\end{tikzpicture}}%
 \tcbset{external/prefix=sub_}
 % the images of the examples are a bit smaller than drawn
 \def\tcbexternal@inputpdf{%
@@ -1335,7 +1395,7 @@
 \endgroup\global\let\pengu@all@showcases\@empty}
 
 \def\PenguinTitle{%
-\setbox0=\hbox{\tikz{\pingu[body type=tilt-right,eyes wink,conical hat,cane right,bow tie=pingu@purple,left wing grab,cup=doc-main]}}%
+\setbox0=\hbox{\pingu@pic{\tikz{\pingu[body type=tilt-right,eyes wink,conical hat,cane right,bow tie=pingu@purple,left wing grab,cup=doc-main]}}}%
 \begin{tikzpicture}[overlay,remember picture]
 	\node[below left=1.5cm,rotate=-10] at (current page.north east) {\box0};
 \end{tikzpicture}%
@@ -1349,15 +1409,34 @@
 	}{Florian Sihler}}
 \date{Version v1.4 \textendash{} 2026/02/27}
 
+% A dry run sets no listing and no box: the examples are in their files before they are set, and a key only needs its label,
+% its link, and its entry in the index. So the next run knows all keys. The overview of the gadgets is complete at the end.
+\ifnum\pinguDocDry>0
+	\def\tcbinputlisting@core{\ifx\tcbuselistingtext@input\pingu@showexample\pingu@copyexample\fi}
+	\renewcommand\tcbox[2][]{}
+	\let\lpingu\@gobble\let\ipingu\@gobble\let\ltex\@gobble
+	\let\pingu@showdefault\@gobbletwo
+	\expandafter\def\csname pingu_source:nn\endcsname#1#2{\phantomsection\label{src:#2}}
+	\renewcommand\implref[1]{}\renewcommand\SourceMap{}
+	\AtEndDocument{\setbox\z@\vbox{\let\global\relax\TypesetShowcases}}
+\fi
+
+% A draft finds the page numbers for the next run: the boxes have their size but no frame, and the listings have no links.
+\providecommand\pinguDocDraft{0}
+\ifnum\pinguDocDraft>0
+	\tcbset{frame engine=empty,interior engine=empty,interior titled engine=empty,title engine=empty,segmentation engine=empty}
+	\ifpingu@doclinks\AtBeginDocument{\def\lst@codelink{false}}\fi
+\fi
+
 \begin{document}
 \maketitle
 \PenguinTitle
 
 \begingroup
 \vspace*{-4em}\newsavebox\pinguboxA
-\savebox\pinguboxA{\tikz{\pingu[wings raise,santa hat,eyes wink,bow tie=pingu@yellow]}}
+\savebox\pinguboxA{\pingu@pic{\tikz{\pingu[wings raise,santa hat,eyes wink,bow tie=pingu@yellow]}}}
 \newsavebox\pinguboxB
-\savebox\pinguboxB{\tikz{\pingu[wings raise,head band,eyes angry,sunglasses,bow tie=doc-main,body type=chubby]}}
+\savebox\pinguboxB{\pingu@pic{\tikz{\pingu[wings raise,head band,eyes angry,sunglasses,bow tie=doc-main,body type=chubby]}}}
 \begin{center}
 \begin{tikzpicture}
     \node[text width=.95\linewidth, inner sep=11pt] (m) {%
@@ -1379,6 +1458,7 @@
 \endgroup\vfill
 
 \begin{center}
+\begin{pinguimage}{title}
 	\newsavebox\pinguA \newsavebox\pinguB \newsavebox\pinguC \newsavebox\pinguD \newsavebox\pinguE \newsavebox\pinguF \newsavebox\pinguG
 	\def\Table#1(#2)#3{\scope[shift={(#2)},xshift=1.75cm,yshift=1.75cm]\pingu[#1]\endscope\pgfonlayer{foreground}\draw[lightgray,line width=6pt,rounded corners=2pt,line cap=round](#2) |- ++(4.5,1.35) -- ++(0,-1.35);\fill[draw=lightgray,fill=white,line width=3pt,rounded corners=2pt] (#2)++(3pt-1.5pt,-3pt+1.5pt+2mm) rectangle ++(1.15,1.15) node[midway,centered]{\Large$\mathsf{#3}$};\endpgfonlayer}%
 	\setbox\pinguA=\hbox{\tikz{\pingu[santa hat,santa beard,eyes vertical,blush]}}%
@@ -1436,7 +1516,8 @@
    \draw[lightgray,line width=3pt,{Triangle[round,open,fill=white,scale=1.42]}-] (x) -- (e);
    \draw[lightgray,line width=3pt,{Triangle[round,open,fill=white,scale=1.42]}-] (x) -- (d);
    \draw[lightgray,line width=3pt,{Triangle[round,open,fill=white,scale=1.42]}-] (e) -- (f);
-\end{tikzpicture}}
+\end{tikzpicture}}%
+\end{pinguimage}
 \end{center}
 \vfill
 \CompactTableOfContents
@@ -1466,7 +1547,7 @@
 	{\large\textbf{All \textit{anchor} Options}}\\
 	See \autoref{mrk:anchors} for more info. \textit{head top} and \textit{feet} are
 	aliases of \textit{north} and \textit{south}; any other point works as well.\par\noindent
-	\TypesetAnchors
+	\pingu@pic{\TypesetAnchors}
 \end{center}
 \textcolor{gray}{\footnotesize Use \texttt{anchor=\textit{<option>}} to move that point of a penguin onto the origin.}
 
@@ -1501,7 +1582,7 @@ If you just want a penguin, import the package and start with the following:
 \end{tikzpicture}
 \end{tcblisting}
 
-There are \textit{a lot} of configuration-options which can be passed as an optional argument via the known |<key>=<value>|-style. See \autoref{Gadget-Overview} at the start for a complete gadget overview.
+There are \textit{a lot} of configuration-options which can be passed as an optional argument via the known |<key>=<value>|-style. See the \hyperref[Gadget-Overview]{gadget overview} at the start for all of them.
 \begin{tcblisting}{title={Happy penguin with cup!},externalize listing=happy-cup}
 \begin{tikzpicture}
 	\pingu[left wing wave, right wing grab,
@@ -1543,7 +1624,8 @@ changed with the name option:
 \end{tcblisting}
 \phantomsection\label{pingu-coordinates}Lets look at those coordinates in more detail (all labels are to be prefixed by |<|\keyref{name}|>-|):
 \newsavebox\pinguwingright
-\savebox\pinguwingright{%
+\begin{lrbox}{\pinguwingright}%
+\begin{pinguimage}{wing-right}
 \begin{tikzpicture}%
 	\path[use as bounding box] (.25,-1.25) rectangle (-1.9,.7);
 	\scope
@@ -1558,10 +1640,13 @@ changed with the name option:
 		\node[\a=\n,font=\ttfamily,scale=.35,inner sep=2.5pt] (expl-\c) at (pingu-\c) {\c};
 		\draw[teal,thin] (expl-\c) -- (pingu-\c);
 	}
-\end{tikzpicture}}
+\end{tikzpicture}%
+\end{pinguimage}%
+\end{lrbox}
 
 \newsavebox\pinguwingleft
-\savebox\pinguwingleft{%
+\begin{lrbox}{\pinguwingleft}%
+\begin{pinguimage}{wing-left}
 \begin{tikzpicture}%
 	\path[use as bounding box] (\pingu@w@half*2-.25cm,-1.25) rectangle ++(1.9,1.95);
 	\scope
@@ -1576,23 +1661,14 @@ changed with the name option:
 		\draw[teal,thin] (expl-\c) -- (pingu-\c);
 	}
 \end{tikzpicture}%
-}
+\end{pinguimage}%
+\end{lrbox}
 \vfill
-\def\PinguCoords#1{\begin{tikzpicture}
-	\pingu[@block/.append style={fill=##1!35!white}, wings wave,eyes shiny,heart=gray!30!white,#1]
-	\pgfonlayer{foreground}
-	\foreach \c/\a in {belly-center/above,head/below,head-top/above,foot-left/right,foot-right/left,eye-right/above left,eye-left/above right,bill/right,bill-bottom/below,wings-side-left/right,wings-side-right/left,wing-left-start/below right,wing-left-tip/right,wing-right-start/below left,wing-right-tip/left,head-right/left,head-left/right,head-center/below,head-back-con-left/above right,head-back-con-right/above left,bottom-center/above,waist-left/right,waist-right/left} {
-		\path[fill=green] (pingu-\c) circle [radius=1.125pt];
-		\node[\a=.5mm,font=\ttfamily,scale=.35,inner sep=1.5pt] (expl-\c) at (pingu-\c) {\c};
-		\draw[green,thin] (expl-\c) -- (pingu-\c);
-	}
-	\endpgfonlayer
-\end{tikzpicture}}%
 \begin{center}
 	\edef\measurepage{\the\dimexpr\pagegoal-\pagetotal-2\baselineskip\relax}%
 	\ifdim\measurepage<4\baselineskip\clearpage\edef\measurepage{\the\dimexpr\pagegoal-\pagetotal-2\baselineskip\relax}\fi
 	\resizebox*!{\measurepage}{%
-		\PinguCoords{}%
+		\pingu@pic{\PinguCoords{}}%
 	}
 \end{center}
 
@@ -1608,13 +1684,15 @@ While there is more information stored for each wing, the following five coordin
 body types can change the coordinates (left the \keyref{body type} \textit{chubby} and right the \keyref{body type} \textit{legacy}):
 \begin{center}
 	\resizebox\linewidth!{%
-		\PinguCoords{body type=chubby,wings hug}\quad\PinguCoords{body type=legacy,wings hug}
+		\pingu@pic{\PinguCoords{body type=chubby,wings hug}}\quad\pingu@pic{\PinguCoords{body type=legacy,wings hug}}
 	}
 \end{center}
 
 \paragraph{The Layers}\label{internal:layers}
 The parts of a penguin which are behind or in front of the rest are drawn in five layers, which belong to the package and are the same for every penguin. The figure shows them for one penguin; each plane contains only what is drawn in this layer (the penguin on the right is the sum of all planes). When a penguin is finished, its five layers are put into one box of a sixth layer, the stack layer, one above the other, and are empty again. So a picture needs six layers, no matter how many penguins it contains, and a penguin which is drawn later is above all parts of an earlier one. With \keyref{:back}, the order of the five layers is reversed. Only the glow of a lightsaber is not stacked: it has a seventh layer, which is shared by all penguins of the picture and lies above all of them.
 
+\begin{center}
+\begin{pinguimage}{layers}
 \newif\ifpingu@keep
 % a penguin of which only the layer #1 is kept when its layers are put on the stack ("all": everything)
 \newcommand\pinguplane[1]{\begingroup\edef\@onlylayer{#1}\def\@alllayers{all}%
@@ -1625,7 +1703,6 @@ The parts of a penguin which are behind or in front of the rest are drawn in fiv
 		\pingu[flip-flops,cloak,scarf,shirt,crown,bill above,lightsaber right]%
 		\def\@t{g}\ifx\@t\@onlylayer\else\ifx\@onlylayer\@alllayers\else\global\setbox\csname pgf@layerbox@pingu-L-g\endcsname\box\voidb@x\fi\fi
 		\end{tikzpicture}}\endgroup}
-\begin{center}
 \begin{tikzpicture}[scale=.7, transform shape]
 	\foreach \l/\i/\name/\what in {v/0/very background/{flip-flops}, b/1/background/{cloak, feet},
 			m/2/main/{body, clothes, crown}, i/3/middle/{lightsaber}, f/4/foreground/{bill}, g/5/glow/{lightsaber glow}}{
@@ -1639,7 +1716,8 @@ The parts of a penguin which are behind or in front of the rest are drawn in fiv
 	% when the penguin is finished, its planes are put into one box of the stack layer
 	\draw[-Kite,thick,black!70] (12.4,.2) -- node[above,font=\small\sffamily] {stacked} (14.4,.2);
 	\node[inner sep=0,anchor=west] at (14.6,.2) {\pinguplane{all}};
-\end{tikzpicture}
+\end{tikzpicture}%
+\end{pinguimage}
 \end{center}
 The penguin of the figure: |\pingu[flip-flops,cloak,scarf,shirt,crown,bill above,lightsaber right]|
 
@@ -1795,9 +1873,7 @@ So I have started to create some predefined styles, that do change some of the p
 	\foreach \tx/\s in {{draw everything with a line}/{:line}, {fill main penguin}/{:fill}, {draw components with transparency}/{:ghost parts}, {draw all layers with transparency}/{:ghost}, {set main \say{devil}-components}/{:devil},{flip the penguin (swaps left \& right)}/{:back},{do not draw main pingu}/{:hide},{mix the main penguin with a given color}/{:mix},{one slice of cuteness}/{:toast},{mix the main penguin completely with a given color}/{:mix-draw},{mix everything with a given color}/{:mix-all}} {
 		\item \parbox[t]{.8\linewidth}{\raggedright\expandafter\dkeyref\expandafter{\s}, \tx.} \hfill
 		\parbox[t]{.175\linewidth}{\scalebox{.4}{%git@github.com:EagleoutIce/tikzpingus.git
-			\begin{tikzpicture}[baseline=.35\baselineskip]%
-				\pingu[\s]
-			\end{tikzpicture}%
+			\edef\@tmp{\noexpand\pingu@pic{\noexpand\tikz[baseline=.35\noexpand\baselineskip]{\noexpand\pingu[\s]}}}\@tmp
 		}}
 	}
 	\item[] \parbox[t][2.25\baselineskip]{0pt}{}% buffer
@@ -6657,6 +6733,7 @@ Draw the horse with modifications to look more like a donkey:
 \end{tcblisting}
 \endsubkeyexplain
 
+\gappto\pengu@all@showcases{{horse left reindeer=},}% at the end, so that the others keep their place
 \subkeyexplain{horse left}{horse left reindeer}{true/false}{}
 Turn the horse into a reindeer, with antlers, light fur, and a red nose:
 \begin{tcblisting}{@}
