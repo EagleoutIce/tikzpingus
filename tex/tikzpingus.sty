@@ -2644,12 +2644,12 @@ scale=\pingu@x@pumpkinhat@scale]
 }{ice cream \@lr\space second=\@pingu@none,ice cream \@lr\space cone=pingu@bronze!75!pingu@yellow,ice cream \@lr\space waffle={\csname pingu@color@icecream\@lr @cone\endcsname!75!pingu@black},ice cream \@lr\space cherry=\@pingu@none}
 
 \def\pingu@icecream@cone{(-2.1mm,1.6mm) -- (-.2mm,-5.6mm) to[bend right=60] (.2mm,-5.6mm) -- (2.1mm,1.6mm) -- cycle}
-% #1 color, #2 height of the scoop: a ball with a ruffled edge
+% #1 color, #2 height of the scoop: a ball, cut at the bottom, with a ruffled edge as wide as the ball
 \def\pingu@icecream@scoop#1#2{%
     \edef\pingu@tmp{#1}\ifx\pingu@tmp\@pingu@none\else
-    \pingu@block{#1} (0,#2+1.5mm) circle[radius=2.3mm];
-    \foreach \pingu@i in {-2,...,2} {\pingu@block{#1!90!pingu@black} (\pingu@i*1.05mm,#2) circle[radius=.68mm];}
-    \pingu@block{#1!90!pingu@black} (-2.1mm,#2) rectangle (2.1mm,#2+.4mm);
+    \pingu@block{#1} (-1.984mm,#2) arc[start angle=214.23,end angle=-34.23,radius=2.4mm] -- cycle;
+    \pingu@block{#1!90!pingu@black} (-1.95mm,#2+.1mm) to[bend right=10] (1.95mm,#2+.1mm) -- ++(0,.4mm) to[bend left=10] (-1.95mm,#2+.5mm) -- cycle;
+    \foreach \pingu@i/\pingu@j in {-2/.15,-1/-.08,0/-.15,1/-.08,2/.15} {\pingu@block{#1!90!pingu@black} (\pingu@i*.9mm,#2+\pingu@j mm) circle[radius=.6mm];}
     \pingu@block[fill opacity=.6]{white} (-1.05mm,#2+2.3mm) ellipse[x radius=.36mm,y radius=.62mm,rotate=-40];
     \fi
 }
