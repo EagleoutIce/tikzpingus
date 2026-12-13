@@ -8,6 +8,8 @@ You can also [dress and place penguins in your browser](https://eagleoutice.gith
 
 <div style="text-align:center">
 
+[<img src="https://github.com/EagleoutIce/tikzpingus/blob/gh-pages/elements-1.png?raw=true" width="600" alt="Four penguins, one for each element: water, fire, earth, and air." />](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/examples/build/elements.pdf)
+
 [<img src="https://github.com/EagleoutIce/tikzpingus/blob/gh-pages/minimal-1.png?raw=true" width="600" alt="The current minimal penguin test."/>](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/examples/build/minimal.pdf)
 </div>
 
@@ -98,7 +100,7 @@ Every example of the documentation is compiled in a job of its own, in parallel 
 
 ## Tests
 
-`l3build check` draws the 780 examples of the documentation, every gadget on every body type (600 penguins) and compares the anchors of the body types and the layers of the penguins with their saved values. A TeX error or a moved anchor fails the check (about 3 minutes). After a wanted change, `l3build save <name>` updates the expected log.
+`l3build check` draws the 1091 examples of the documentation, every gadget on every body type (990 penguins) and compares the anchors of the body types and the layers of the penguins with their saved values. A TeX error or a moved anchor fails the check (about 3 minutes). After a wanted change, `l3build save <name>` updates the expected log.
 
 ## Contributors
 

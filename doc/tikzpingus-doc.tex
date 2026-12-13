@@ -135,6 +135,9 @@
 \endtikzpicture
 }}
 
+% the overviews have the same columns in all rows, so the last one is filled
+\def\pingu@showcase@cols{7}
+\def\pingu@showcase@rest{\loop\ifnum\@tempcnta<\pingu@showcase@cols\relax\advance\@tempcnta\@ne\hbox to\pingu@showcase@w\linewidth{\hss}\hfill\repeat\null\par}
 % selection | key to set | key to clear
 \newcommand*\TypesetSelection[3]{%
 \global\@tempcnta\z@
@@ -142,13 +145,13 @@
 \edef\@ts@list{\csname @pingu@#1@\endcsname}%
 \@for\@ts@elem:=\@ts@list\do{%
   \advance\@tempcnta\@ne
-  \ifnum\@tempcnta>6 \global\@tempcnta\@ne\vspace{-3pt}\par\fi
+  \ifnum\@tempcnta>\pingu@showcase@cols \global\@tempcnta\@ne\hfill\null\par\fi
   \ifx\@ts@elem\@empty\else
   \expandafter\@pingu@stripquotes\@ts@elem\@nil
   \edef\@tmp{\noexpand\RawSelectionShowcase{/pingu/#3/.code={},#2}{\@ts@val}}%
-  \hfill\parbox[b][\pingu@showcase@height]{.137\linewidth}{\centering~\clap{\@tmp}~}\hfill
+  \parbox[b][\pingu@showcase@height]{\pingu@showcase@w\linewidth}{\centering~\clap{\@tmp}~}\hfill
   \fi
-}\strut%
+}\pingu@showcase@rest%
 \endgroup}
 
 \def\@ts@anchordot#1#2#3#4{%
@@ -345,7 +348,7 @@
 \newdimen\pingu@showcase@height
 \pingu@showcase@height=\dimexpr\ht0+\dp0\relax
 
-\def\pingu@showcase@w{.14}\newif\ifpingu@wide
+\def\pingu@showcase@w{.138}\newif\ifpingu@wide
 \def\ShowcasePengu#1=#2;{{\hypersetup{linkcolor=.}%
 \hyperref[pk:/pingu/#1]{%
 	\parbox[b][\pingu@showcase@height]{\pingu@showcase@w\linewidth}{\centering\ifx!#2!\def\Arg{}\else\def\Arg{=#2}\fi\edef\MakeShowcase{\noexpand\RawShowcase{#1}{\Arg}}~\clap{\MakeShowcase}~}%
@@ -923,7 +926,7 @@
 	\pingu@extname{#2}%
 	{\def\\{_}\protected@xdef\@key{#2}}%
 	{\def\\{}\protected@xdef\@idxkey{#2}\@gobblekey{\@idxkey}}% backslash should not interfere with keys
-	\tcbset{@/.style={externalize listing=key-\keyexternalname}}% set for externalize
+	\tcbset{@/.style={externalize listing=key-\keyexternalname,before skip=1mm,after skip=1mm}}% set for externalize
 	\phantomsection\label{pk:#1\@labelhack\@key}\index[\current@indexfile]{\cursub\@idxkey?\hyperref[pk:#1\@labelhack\@key]{\protect\lpingu{#2}}}%
 	\@append@key
 }
@@ -942,7 +945,7 @@
 \newif\ifpingu@nexttitle
 % When the example follows right away, the header is the title of its box, which saves a lot of room.
 \def\pingu@tcbaccent{colback=doc-main!14!white}
-\newenvironment{keyexplain}[4][/pingu/]{\ifx\explaincolor\pingu@softexplaincolor\else\par\vspace{1.6ex}\fi\noindent\minipage{\linewidth}
+\newenvironment{keyexplain}[4][/pingu/]{\ifx\explaincolor\pingu@softexplaincolor\par\else\par\vspace{1.6ex}\fi\begingroup\parindent\z@
 	\parskip\smallskipamount\global\pingu@aliasfalse
 	\DefineKey[#1]{#2}%
 	\pingu@keydefault{#2}{#4}%
@@ -966,9 +969,10 @@
 		 \edef\pingu@boxcmd{\noexpand\tcbox[left=3pt,right=3pt,top=3pt,bottom=3pt,colframe=white,colback=\explaincolor,on line\pingu@boxaccent]}%
 		 \rlap{\pingu@boxcmd{%
 			\parbox{\dimexpr\linewidth-2\fboxsep+\keyexplainindent}{\small\pingu@header@body}%
-		}}\par\endgroup}%
+		}}\par\endgroup\nobreak}%
 }
-{\ifpingu@title\endgroup\fi\endminipage\parfillskip\z@\@plus1fil\par\smallskip}
+% an entry can break between its text and its example, its first lines stay with the header
+{\ifpingu@title\endgroup\fi\par\endgroup\smallskip}
 
 \newcommand*\keyref[2][/pingu/]{\hyperref[pk:#1#2]{\lpingu{#1#2}}}
 \newcommand*\dkeyref[2][/pingu/]{\hyperref[pk:#1#2]{\lpingu{#2}}}
@@ -1383,15 +1387,43 @@
 \AtEndDocument{\@for\CurrentList:=bodytype,lefteye,leftwing,leftfoot,bill,hairstyle\do{%
 	\expandafter\expandafter\expandafter\pingu@register@selection\expandafter\expandafter\expandafter{\csname @pingu@\CurrentList @\endcsname}}}
 
-\def\TypesetShowcases{\@tempcnta\z@\pingu@prepairs
+% The groups of the overview: #1 id | #2 title | #3 the gadgets without left and right, all others are in the group "wings" if
+% there is one for each side, and in "more" if not.
+\def\pingu@groups{}
+\def\pingu@newgroup#1#2#3{\appto\pingu@groups{#1,}\@namedef{pingu@grouptitle@#1}{#2}%
+	\@for\@elem:=#3\do{\ifx\@elem\@empty\else\expandafter\def\csname pingu@groupof@\@elem\endcsname{#1}\fi}}
+\pingu@newgroup{head}{On the Head}{devil horns,bunny ears,head band,rook,halo,strawhat,hat,graduate,space helmet,mitra,witch hat,conical hat,cap,construction helmet,detective cap,crown,princess crown,cake-hat,pumpkin-hat,jack o lantern helmet,headphone,santa hat,wool hat,deer hat,topknot}
+\pingu@newgroup{face}{In the Face}{vampire teeth,eye patch,monocle,glasses,glasses round,sun glasses,sun glasses round,vr-headset,santa beard,mask,blush}
+\pingu@newgroup{body}{On the Body}{heart,tie,sheriff star,bow tie,medal,rectmedal,glow,devil wings,belt,pants,flip-flops,shoes,sneaker,marks,beads}
+\pingu@newgroup{clothes}{Clothes}{cloak,cape,shirt,second shirt,scarf,robe,mantle front,water clan,fire clan,earth clan,air clan}
+\pingu@newgroup{elements}{Elements and Effects}{fire,water,earth,air,lightning,trail,water arch,water curl,wind swirl,fire aura,water aura,fire floor,water floor,air floor,earth floor,earth aura,lightning aura}
+\pingu@newgroup{wings}{In the Wings}{horse left reindeer,banner}
+\pingu@newgroup{more}{Around the Penguin}{snowball,basket}
+\def\pingu@sortshowcase{%
+	\StrBefore{\@elem}{=}[\@sck]\let\@sbase\@sck\def\@sgroup{more}%
+	\IfEndWith{\@sck}{ left}{\StrGobbleRight{\@sck}{5}[\@sbase]\def\@sgroup{wings}}{}%
+	\IfEndWith{\@sck}{ right}{\StrGobbleRight{\@sck}{6}[\@sbase]\def\@sgroup{wings}}{}%
+	\ifcsname pingu@groupof@\@sbase\endcsname\edef\@sgroup{\csname pingu@groupof@\@sbase\endcsname}\fi
+	\expandafter\@sortshowcase\expandafter{\@elem}}
+\def\@sortshowcase#1{\csappto{pingu@group@\@sgroup}{{#1},}}
+% #1 label | #2 title | #3 text: the title of an overview stays with its first row
+\newcommand\pingu@overview[3]{\par\medskip\begingroup\parindent\z@\parskip\z@\interlinepenalty\@M\centering
+	\phantomsection\label{#1}{\large\textbf{#2}}\\*{\small#3}\par\endgroup\nobreak\smallskip}
+\def\TypesetShowcases{\pingu@prepairs
 \begingroup\parskip\z@ \parindent\z@
-\@for\@elem:=\pengu@all@showcases\do{%
-	\pingu@isleftpair
-	\ifx\@elem\@empty\else\advance\@tempcnta\@ne
-	\IfSubStr{\@elem}{flag}{\pingu@widetrue\def\pingu@showcase@w{.28}\advance\@tempcnta\@ne}{\pingu@widefalse\def\pingu@showcase@w{.14}}%
-	\ifnum\@tempcnta>6 \ifpingu@wide \global\@tempcnta=2 \else\global\@tempcnta=1 \fi\par\fi
-	\edef\@tmp{\noexpand\ShowcasePengu\@elem;}\hfill\@tmp\hfill
-\fi}%
+\@for\@elem:=\pengu@all@showcases\do{\pingu@isleftpair\ifx\@elem\@empty\else\pingu@sortshowcase\fi}%
+\@for\pingu@group:=\pingu@groups\do{\ifx\pingu@group\@empty\else\ifcsname pingu@group@\pingu@group\endcsname
+	\par\smallskip
+	{\normalsize\textbf{\csname pingu@grouptitle@\pingu@group\endcsname}\enspace\textcolor{gray}{\leaders\hrule height .7ex depth -.65ex\hfill\kern\z@}}\par\nobreak
+	% the effects are wider than the penguin
+	\def\@tmp{elements}\ifx\pingu@group\@tmp\def\pingu@showcase@cols{6}\def\pingu@showcase@one{.161}\nobreak\medskip\else\def\pingu@showcase@cols{7}\def\pingu@showcase@one{.138}\fi
+	\@tempcnta\z@\expandafter\let\expandafter\pingu@grouplist\csname pingu@group@\pingu@group\endcsname
+	\@for\@elem:=\pingu@grouplist\do{\ifx\@elem\@empty\else\advance\@tempcnta\@ne
+		\StrBefore{\@elem}{=}[\@sck]\def\@sbase{on horse}\ifx\@sck\@sbase\def\@sck{flag}\fi
+		\IfSubStr{\@sck}{flag}{\pingu@widetrue\def\pingu@showcase@w{.278}\advance\@tempcnta\@ne}{\pingu@widefalse\let\pingu@showcase@w\pingu@showcase@one}%
+		\ifnum\@tempcnta>\pingu@showcase@cols\relax \ifpingu@wide \@tempcnta=2 \else\@tempcnta=1 \fi\null\par\fi
+		\edef\@tmp{\noexpand\ShowcasePengu\@elem;}\leavevmode\@tmp\hfill
+	\fi}\let\pingu@showcase@w\pingu@showcase@one\pingu@showcase@rest\fi\fi}%
 \endgroup\global\let\pengu@all@showcases\@empty}
 
 \def\PenguinTitle{%
@@ -1519,10 +1551,9 @@
 \end{tikzpicture}}%
 \end{pinguimage}
 \end{center}
-\vfill
+\smallskip
 \CompactTableOfContents
 
-\clearpage
 \phantomsection\addcontentsline{toc}{section}{Overviews}
 
 \foreach \selection/\name/\clear/\txt in {%
@@ -1533,31 +1564,17 @@
 	bill/bill/@bill/{See \autoref{mrk:pengu-change-comps} for more info.},
 	hairstyle/hairstyle/@hair/{See \autoref{mrk:pengu-change-comps} for more info.}%
 } {\typeout{Generating overview for \name}%
-\needspace{6\baselineskip}\begin{center}
-	\phantomsection\label{sec:overview-\name}
-	{\large\textbf{All \textit{\name} Options}}\\
-	\txt\par\noindent
-	\TypesetSelection{\selection}{\name}{\clear}
-\end{center}
-\textcolor{gray}{\footnotesize Use \texttt{\name=\textit{<option>}} to set the \textit{\name} of a penguin.}
+\pingu@overview{sec:overview-\name}{All \textit{\name} Options}{Use \texttt{\name=\textit{<option>}}. \txt}%
+\TypesetSelection{\selection}{\name}{\clear}
 }
 \typeout{Generating overview for anchors}%
-\needspace{6\baselineskip}\begin{center}
-	\phantomsection\label{sec:overview-anchors}
-	{\large\textbf{All \textit{anchor} Options}}\\
+\pingu@overview{sec:overview-anchors}{All \textit{anchor} Options}{Use \texttt{anchor=\textit{<option>}} to move that point of a penguin onto the origin.
 	See \autoref{mrk:anchors} for more info. \textit{head top} and \textit{feet} are
-	aliases of \textit{north} and \textit{south}; any other point works as well.\par\noindent
-	\pingu@pic{\TypesetAnchors}
-\end{center}
-\textcolor{gray}{\footnotesize Use \texttt{anchor=\textit{<option>}} to move that point of a penguin onto the origin.}
+	aliases of \textit{north} and \textit{south}; any other point works as well.}%
+{\centering\pingu@pic{\TypesetAnchors}\par}
 
-\needspace{.4\textheight}\phantomsection\label{Gadget-Overview}
-\begin{center}
-	{\large\textbf{Gadget Overview}}\\
-	These automatically link to the respective documentation sections.
-\end{center}
+\pingu@overview{Gadget-Overview}{Gadget Overview}{These automatically link to the respective documentation sections.}%
 \nopagebreak\TypesetShowcases
-\clearpage
 
 \section{Introduction}
 \subsection{Dependencies}
@@ -1596,7 +1613,7 @@ Please note, that \say{left} and \say{right} have been chosen from the penguin-p
 	If you want to use |\pengu| instead, you can use |\let\pengu\pingu| in your preamble to create an alias.
 \end{commandexplain}
 
-\clearpage Besides the keys defined by this package, you can use the keys of \TikZ\ and |pgf| as well (the duck was generated by the lovely \href{https://github.com/samcarter/tikzducks}{tikzducks} package):
+Besides the keys defined by this package, you can use the keys of \TikZ\ and |pgf| as well (the duck was generated by the lovely \href{https://github.com/samcarter/tikzducks}{tikzducks} package):
 \begin{tcblisting}{title={The Reunion},externalize listing=pengu-duck}
 \begin{tikzpicture}
 	\duck
@@ -1824,6 +1841,11 @@ This is shown in Box~\say{\nameref{wing-showcase}}.
 	\pingu[wings wave, heart=teal, xshift=3.5cm]
 	\pingu[wings hug, heart=orange, xshift=7cm]
 	\pingu[left wing grab, right wing shock, heart=purple, xshift=10.5cm]
+	\pingu[wings stretch, heart=green, yshift=-4cm]
+	\pingu[wings push, heart=teal, yshift=-4cm, xshift=3.5cm]
+	\pingu[wings arch, heart=orange, yshift=-4cm, xshift=7cm]
+	\pingu[wings guard, heart=purple, yshift=-4cm, xshift=10.5cm]
+	\pingu[wings bend, heart=green, yshift=-8cm]
 \end{tikzpicture}
 \end{tcblisting}
 
@@ -1986,9 +2008,21 @@ To showcase the capabilities of this package, I have created a couple of example
 \end{tikzpicture}
 \end{tcblisting}
 
+\begin{tcblisting}{title={The Four Elements},externalize listing=elements,nameref={Example: Elements},label=example-elements}
+\begin{tikzpicture}[scale=.7]
+  \pingu[name=tavi, body type=legacy, water clan, topknot, marks=pingu@blue!45!pingu@white, marks wings=false, wings bend, eyes shiny, blush, bill smile, water curl]
+  \pingu[name=cinda, xshift=7.4cm, body type=legacy, fire clan, topknot, topknot ribbon ends, topknot pin, topknot emblem, right wing guard, left wing bend, eyes angry,
+    fire floor, fire left, fire left amount=5, fire left size=1.2, trail left=pingu@yellow!45!pingu@red, trail left motion=up, trail left length=85]
+  \pingu[name=boulder, yshift=-6cm, body type=legacy, earth clan, conical hat=pingu@bronze!52!pingu@white, beads, left wing push, right wing wave,
+    earth floor, earth left, earth left amount=3, earth right, earth right size=1.4, trail left, trail left motion=up, trail left length=70, trail right, trail right motion=up, trail right length=70]
+  \pingu[name=whisp, xshift=7.4cm, yshift=-6cm, body type=legacy, air clan, beads=pingu@yellow!80!pingu@bronze, beads pendant=pingu@green!60!pingu@blue, left eye wink, right wing hug, left wing wave,
+    wind swirl, wind swirl leaves, fan left=pingu@blue!75!pingu@white, ring staff right, ring staff right gem=pingu@green!60!pingu@blue, 
+    marks=pingu@yellow!75!pingu@white, marks cheeks, marks lines, marks glow]
+\end{tikzpicture}
+\end{tcblisting}
+
 % \section{Examples}
 
-\clearpage
 \appendix
 
 \section{Full Reference}\label{sec:full-ref}
@@ -2491,9 +2525,11 @@ Aliases may set custom defaults. Those defaults are not listed as they may chang
 \subsubsection{The Bill}
 \keyexplain{bill}{bill-selector}{\@pingu@select@bill@}
 	Change the style of the bill (\autoref{mrk:pengu-change-comps}):
-\begin{tcblisting}{listing options={style=lstpingu,language=pingulang,deleteemph={[2]{flat}}}}
+\begin{tcblisting}{listing options={style=lstpingu,language=pingulang,deleteemph={[2]{flat,smile,pointed}}}}
 \begin{tikzpicture}
 	\pingu[bill=flat]
+	\pingu[bill=smile, xshift=3.5cm]
+	\pingu[bill=pointed, xshift=7cm]
 \end{tikzpicture}
 \end{tcblisting}
 \endkeyexplain
@@ -4896,6 +4932,597 @@ Make it cute:
 
 \subkeyline{blush}{blush opacity=.86}{factor}{}
 
+\subsubsection{The marks}
+
+\showkeyexplain{marks}{color}{}
+	Paint marks on the head and the wings. The clans select their shape, \keyref{marks wings}\texttt{=false} keeps them off the wings:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[marks=green, wings wave]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{marks}{marks shape}{air, water, earth, fire, or lightning}{}
+	Another shape, the wings and the cheeks have their own variants of it:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[marks, marks shape=water, wings wave]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{marks}{marks cheeks}{color}{}
+	Marks for the cheeks, too:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[marks, marks cheeks=pingu@blue]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{marks}{marks glow}{color}{}
+	Let the marks glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[marks, marks glow, wings wave]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{marks}{marks head=false}{boolean}{}
+
+\subkeyline{marks}{marks wings=false}{boolean}{}
+
+\subkeyline{marks}{marks opacity=.5}{factor}{}
+
+\subkeyline{marks}{marks scale=1.2}{factor}{}
+
+\subkeyexplain{marks}{marks lines}{boolean}{}
+	Add long lines which follow the curves of the head, the body, and the wings up to their tips. If there are marks on the cheeks, the lines of the head run into them:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[marks, marks lines, marks cheeks, wings push]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{marks}{marks lines color}{color}{}
+	The lines in another color, here with a glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[marks, marks lines, marks lines color=pingu@yellow, marks glow=pingu@yellow, wings arch]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{marks}{marks lines width=.7mm}{length}{}
+
+\subsubsection{The water arch}
+
+\showkeyexplain{water arch}{color}{}
+	An arch of water from one wing to the other, for every wing position:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water arch=teal, wings arch]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{water arch}{water arch height}{length}{}
+	How far the arch is above the head:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water arch, water arch height=11mm, wings wave]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{water arch}{water arch glow}{color}{}
+	Let it glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water arch, water arch glow, wings push]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{water arch}{water arch stream=green}{color}{}
+
+\subkeyline{water arch}{water arch foam=green}{color}{}
+
+\subkeyline{water arch}{water arch drops=green}{color}{}
+
+\subkeyline{water arch}{water arch width=5mm}{length}{}
+
+\subkeyline{water arch}{water arch spread=9mm}{length}{}
+
+\subkeyline{water arch}{water arch lean=4mm}{length}{}
+
+\subkeyline{water arch}{water arch opacity=.7}{factor}{}
+
+\subkeyline{water arch}{water arch behind}{boolean}{}
+
+\subsubsection{The water curl}
+
+\showkeyexplain{water curl}{color}{}
+	A stream of water, which flows in front of the penguin, around its back, and rolls in above its wing:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water curl=teal, wings bend]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{water curl}{water curl glow}{color}{}
+	Let it glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water curl, water curl glow, water clan]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{water curl}{water curl flip}{boolean}{}
+	Roll in above the other wing:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water curl, water curl flip, wings wave]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{water curl}{water curl stream=green}{color}{}
+
+\subkeyline{water curl}{water curl foam=green}{color}{}
+
+\subkeyline{water curl}{water curl drops=green}{color}{}
+
+\subkeyline{water curl}{water curl size=.8}{factor}{}
+
+\subkeyline{water curl}{water curl raise=3mm}{length}{}
+
+\subkeyline{water curl}{water curl opacity=.7}{factor}{}
+
+\subsubsection{Effects around the body and at the floor}
+All of them have the same subkeys.
+
+\showkeyexplain{fire aura}{color}{}
+	Flames around the whole body:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire aura=teal, wings wave]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{fire aura}{fire aura glow}{color}{}
+	Let it glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire aura, fire aura glow, wings wave]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{fire aura}{fire aura second=green}{color}{}
+
+\subkeyline{fire aura}{fire aura third=green}{color}{}
+
+\subkeyline{fire aura}{fire aura sparks=green}{color}{}
+
+\subkeyline{fire aura}{fire aura size=.8}{factor}{}
+
+\subkeyline{fire aura}{fire aura height=1.3}{factor}{}
+
+\subkeyline{fire aura}{fire aura raise=2mm}{length}{}
+
+\subkeyline{fire aura}{fire aura opacity=.7}{factor}{}
+
+\subkeyline{fire aura}{fire aura flip}{boolean}{}
+
+\showkeyexplain{water aura}{color}{}
+	Water around the whole body, its waves roll over to the outside:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water aura=teal, wings wave]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{water aura}{water aura glow}{color}{}
+	Let it glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water aura, water aura glow, wings wave]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{water aura}{water aura second=green}{color}{}
+
+\subkeyline{water aura}{water aura third=green}{color}{}
+
+\subkeyline{water aura}{water aura sparks=green}{color}{}
+
+\subkeyline{water aura}{water aura size=.8}{factor}{}
+
+\subkeyline{water aura}{water aura height=1.3}{factor}{}
+
+\subkeyline{water aura}{water aura raise=2mm}{length}{}
+
+\subkeyline{water aura}{water aura opacity=.7}{factor}{}
+
+\subkeyline{water aura}{water aura flip}{boolean}{}
+
+\showkeyexplain{fire floor}{color}{}
+	Flames at the floor, behind the penguin and in front of it:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire floor=teal, wings bend]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{fire floor}{fire floor glow}{color}{}
+	Let it glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire floor, fire floor glow, wings bend]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{fire floor}{fire floor second=green}{color}{}
+
+\subkeyline{fire floor}{fire floor third=green}{color}{}
+
+\subkeyline{fire floor}{fire floor sparks=green}{color}{}
+
+\subkeyline{fire floor}{fire floor size=.8}{factor}{}
+
+\subkeyline{fire floor}{fire floor height=1.3}{factor}{}
+
+\subkeyline{fire floor}{fire floor raise=2mm}{length}{}
+
+\subkeyline{fire floor}{fire floor opacity=.7}{factor}{}
+
+\subkeyline{fire floor}{fire floor flip}{boolean}{}
+
+\showkeyexplain{water floor}{color}{}
+	Two waves, which roll to the outside:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water floor=teal, wings stretch]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{water floor}{water floor glow}{color}{}
+	Let it glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water floor, water floor glow, wings stretch]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{water floor}{water floor second=green}{color}{}
+
+\subkeyline{water floor}{water floor third=green}{color}{}
+
+\subkeyline{water floor}{water floor sparks=green}{color}{}
+
+\subkeyline{water floor}{water floor size=.8}{factor}{}
+
+\subkeyline{water floor}{water floor height=1.3}{factor}{}
+
+\subkeyline{water floor}{water floor raise=2mm}{length}{}
+
+\subkeyline{water floor}{water floor opacity=.7}{factor}{}
+
+\subkeyline{water floor}{water floor flip}{boolean}{}
+
+\showkeyexplain{air floor}{color}{}
+	Wind which turns around the feet:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[air floor=teal, air clan]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{air floor}{air floor glow}{color}{}
+	Let it glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[air floor, air floor glow, air clan]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{air floor}{air floor second=green}{color}{}
+
+\subkeyline{air floor}{air floor third=green}{color}{}
+
+\subkeyline{air floor}{air floor sparks=green}{color}{}
+
+\subkeyline{air floor}{air floor size=.8}{factor}{}
+
+\subkeyline{air floor}{air floor height=1.3}{factor}{}
+
+\subkeyline{air floor}{air floor raise=2mm}{length}{}
+
+\subkeyline{air floor}{air floor opacity=.7}{factor}{}
+
+\subkeyline{air floor}{air floor flip}{boolean}{}
+
+\showkeyexplain{earth floor}{color}{}
+	Rocks which break out of the floor:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth floor=teal, earth clan]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{earth floor}{earth floor glow}{color}{}
+	Let it glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth floor, earth floor glow, earth clan]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{earth floor}{earth floor moss}{color}{}
+	The moss on the rocks, \texttt{!hide} removes it:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth floor, earth floor moss=pingu@yellow, wings wave]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{earth floor}{earth floor second=green}{color}{}
+
+\subkeyline{earth floor}{earth floor third=green}{color}{}
+
+\subkeyline{earth floor}{earth floor sparks=green}{color}{}
+
+\subkeyline{earth floor}{earth floor size=.8}{factor}{}
+
+\subkeyline{earth floor}{earth floor height=1.3}{factor}{}
+
+\subkeyline{earth floor}{earth floor raise=2mm}{length}{}
+
+\subkeyline{earth floor}{earth floor opacity=.7}{factor}{}
+
+\subkeyline{earth floor}{earth floor flip}{boolean}{}
+
+\keyexplain{earth moss}{color}{}
+	The moss of all earth effects, which are \keyref{earth floor}, \keyref{earth aura}, \keyref{earth left}, and \keyref{earth right}.
+	The value \texttt{!hide} removes it:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth moss=!hide, earth floor, earth left, left wing wave]
+\end{tikzpicture}
+\end{tcblisting}
+\endkeyexplain
+
+\showkeyexplain{earth aura}{color}{}
+	Rocks which float around the body:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth aura=teal, wings arch]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{earth aura}{earth aura glow}{color}{}
+	Let it glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth aura, earth aura glow, wings arch]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{earth aura}{earth aura moss}{color}{}
+	The moss on the rocks, \texttt{!hide} removes it:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth aura, earth aura moss=pingu@yellow, wings arch]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{earth aura}{earth aura second=green}{color}{}
+
+\subkeyline{earth aura}{earth aura third=green}{color}{}
+
+\subkeyline{earth aura}{earth aura sparks=green}{color}{}
+
+\subkeyline{earth aura}{earth aura size=.8}{factor}{}
+
+\subkeyline{earth aura}{earth aura height=1.3}{factor}{}
+
+\subkeyline{earth aura}{earth aura raise=2mm}{length}{}
+
+\subkeyline{earth aura}{earth aura opacity=.7}{factor}{}
+
+\subkeyline{earth aura}{earth aura flip}{boolean}{}
+
+\showkeyexplain{lightning aura}{color}{}
+	Lightning from the body to all sides:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[lightning aura=teal, wings bend]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{lightning aura}{lightning aura glow}{color}{}
+	Let it glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[lightning aura, lightning aura glow, wings bend]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{lightning aura}{lightning aura second=green}{color}{}
+
+\subkeyline{lightning aura}{lightning aura third=green}{color}{}
+
+\subkeyline{lightning aura}{lightning aura sparks=green}{color}{}
+
+\subkeyline{lightning aura}{lightning aura size=.8}{factor}{}
+
+\subkeyline{lightning aura}{lightning aura height=1.3}{factor}{}
+
+\subkeyline{lightning aura}{lightning aura raise=2mm}{length}{}
+
+\subkeyline{lightning aura}{lightning aura opacity=.7}{factor}{}
+
+\subkeyline{lightning aura}{lightning aura flip}{boolean}{}
+
+\subsubsection{The wind swirl}
+
+\showkeyexplain{wind swirl}{color}{}
+	Three lines of wind, which rise around the penguin, in front of it and behind it, but never in front of what it holds:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[wind swirl=teal]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{wind swirl}{wind swirl flip}{boolean}{}
+	Turn to the other side:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[wind swirl, wind swirl flip, wings wave]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{wind swirl}{wind swirl glow}{color}{}
+	Let it glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[wind swirl, wind swirl glow, air clan]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{wind swirl}{wind swirl leaves}{color}{}
+	Let it carry leaves of three kinds, they follow the wind:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[wind swirl, wind swirl leaves, wings wave]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{wind swirl}{wind swirl second=green}{color}{}
+
+\subkeyline{wind swirl}{wind swirl back=green}{color}{}
+
+\subkeyline{wind swirl}{wind swirl size=1.2}{factor}{}
+
+\subkeyline{wind swirl}{wind swirl height=.8}{factor}{}
+
+\subkeyline{wind swirl}{wind swirl raise=3mm}{length}{}
+
+\subkeyline{wind swirl}{wind swirl opacity=.7}{factor}{}
+
+\subsubsection{The beads}
+
+\showkeyexplain{beads}{color}{}
+	A chain of beads:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[beads=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{beads}{beads pendant}{color}{}
+	Add a pendant:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[beads, beads pendant]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{beads}{beads second=green}{color}{}
+
+\subkeyline{beads}{beads size=1.1mm}{length}{}
+
+\subkeyline{beads}{beads drop=2mm}{length}{}
+
+\subsubsection{The topknot}
+
+\showkeyexplain{topknot}{color}{}
+	A topknot with a ribbon:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[topknot=brown]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{topknot}{topknot pin}{color}{}
+	Put a pin through it:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[topknot, topknot pin]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{topknot}{topknot ribbon ends}{color}{}
+	Show the ends of the ribbon:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[topknot, topknot ribbon ends]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{topknot}{topknot emblem}{color}{}
+	Show an emblem in front of it. The clans select its shape:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[topknot, topknot emblem]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{topknot}{topknot emblem shape}{air, water, earth, fire, or lightning}{}
+	The shape of the emblem:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[topknot, topknot emblem=pingu@blue, topknot emblem shape=water]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{topknot}{topknot position}{angle:(x,y)scale}{}
+	Move, turn and scale it:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[topknot, topknot position={-20:(3mm,-1mm)1.2}]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{topknot}{topknot ribbon=green}{color}{}
+
+\subkeyline{topknot}{topknot shine=green}{color}{}
+
 \subsubsection{The banner}
 
 \showkeyexplain{banner}{text}{}
@@ -5167,6 +5794,718 @@ Change the bending of the banner:
 \subkeyline{ice cream right}{ice cream right cone=green}{color}{}
 
 \subkeyline{ice cream right}{ice cream right waffle=green}{color}{}
+
+\subsubsection{The fire}
+
+\showkeyexplain{fire left}{color}{}
+	Let a fire burn above the wing. It is upright for every wing position:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire left=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{fire left}{fire left size}{factor}{}
+	Make it bigger or smaller. A bigger one grows away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire left, fire left size=1.6]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{fire left}{fire left amount}{number}{}
+	A bigger fire with up to seven flames, which are one blaze:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire left, fire left amount=4]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{fire left}{fire left glow color=green}{color}{}
+
+\subkeyexplain{fire left}{fire left position}{angle:(x,y)scale}{}
+	Move, turn and scale it. The $x$-axis points away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire left, fire left position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{fire left}{fire left middle=green}{color}{}
+
+\subkeyline{fire left}{fire left core=green}{color}{}
+
+\subkeyline{fire left}{fire left sparks=green}{color}{}
+
+\subkeyline{fire left}{fire left glow=.8}{factor}{}
+
+\showkeyexplain{fire right}{color}{}
+	Let a fire burn above the wing. It is upright for every wing position:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire right=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{fire right}{fire right size}{factor}{}
+	Make it bigger or smaller. A bigger one grows away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire right, fire right size=1.6]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{fire right}{fire right amount}{number}{}
+	Show up to seven of them:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire right, fire right amount=4]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{fire right}{fire right glow color=green}{color}{}
+
+\subkeyexplain{fire right}{fire right position}{angle:(x,y)scale}{}
+	Move, turn and scale it. The $x$-axis points away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire right, fire right position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{fire right}{fire right middle=green}{color}{}
+
+\subkeyline{fire right}{fire right core=green}{color}{}
+
+\subkeyline{fire right}{fire right sparks=green}{color}{}
+
+\subkeyline{fire right}{fire right glow=.8}{factor}{}
+
+\subsubsection{The water}
+
+\showkeyexplain{water left}{color}{}
+	A wave above the wing:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water left=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{water left}{water left shape}{stream, or ball}{}
+	A stream of water, or a ball:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water left, water left shape=ball, left wing bend]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{water left}{water left size}{factor}{}
+	Make it bigger or smaller. A bigger one grows away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water left, water left size=1.6]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{water left}{water left amount}{number}{}
+	Show up to seven of them:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water left, water left amount=4]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{water left}{water left glow color=green}{color}{}
+
+\subkeyexplain{water left}{water left position}{angle:(x,y)scale}{}
+	Move, turn and scale it. The $x$-axis points away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water left, water left position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{water left}{water left stream=green}{color}{}
+
+\subkeyline{water left}{water left foam=green}{color}{}
+
+\subkeyline{water left}{water left drops=green}{color}{}
+
+\subkeyline{water left}{water left glow=.8}{factor}{}
+
+\showkeyexplain{water right}{color}{}
+	A wave above the wing:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water right=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{water right}{water right shape}{stream, or ball}{}
+	A stream of water, or a ball:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water right, water right shape=ball, right wing bend]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{water right}{water right size}{factor}{}
+	Make it bigger or smaller. A bigger one grows away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water right, water right size=1.6]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{water right}{water right amount}{number}{}
+	Show up to seven of them:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water right, water right amount=4]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{water right}{water right glow color=green}{color}{}
+
+\subkeyexplain{water right}{water right position}{angle:(x,y)scale}{}
+	Move, turn and scale it. The $x$-axis points away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water right, water right position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{water right}{water right stream=green}{color}{}
+
+\subkeyline{water right}{water right foam=green}{color}{}
+
+\subkeyline{water right}{water right drops=green}{color}{}
+
+\subkeyline{water right}{water right glow=.8}{factor}{}
+
+\subsubsection{The earth}
+
+\showkeyexplain{earth left}{color}{}
+	Lift a rock above the wing:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth left=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{earth left}{earth left moss}{color}{}
+	The moss on the rock, \texttt{!hide} removes it:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth left, earth left moss=pingu@yellow]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{earth left}{earth left size}{factor}{}
+	Make it bigger or smaller. A bigger one grows away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth left, earth left size=1.6]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{earth left}{earth left amount}{number}{}
+	Show up to seven of them:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth left, earth left amount=4]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{earth left}{earth left glow color=green}{color}{}
+
+\subkeyexplain{earth left}{earth left position}{angle:(x,y)scale}{}
+	Move, turn and scale it. The $x$-axis points away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth left, earth left position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{earth left}{earth left light=green}{color}{}
+
+\subkeyline{earth left}{earth left shade=green}{color}{}
+
+\subkeyline{earth left}{earth left pebbles=green}{color}{}
+
+\subkeyline{earth left}{earth left glow=.8}{factor}{}
+
+\showkeyexplain{earth right}{color}{}
+	Lift a rock above the wing:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth right=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{earth right}{earth right moss}{color}{}
+	The moss on the rock, \texttt{!hide} removes it:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth right, earth right moss=pingu@yellow]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{earth right}{earth right size}{factor}{}
+	Make it bigger or smaller. A bigger one grows away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth right, earth right size=1.6]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{earth right}{earth right amount}{number}{}
+	Show up to seven of them:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth right, earth right amount=4]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{earth right}{earth right glow color=green}{color}{}
+
+\subkeyexplain{earth right}{earth right position}{angle:(x,y)scale}{}
+	Move, turn and scale it. The $x$-axis points away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth right, earth right position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{earth right}{earth right light=green}{color}{}
+
+\subkeyline{earth right}{earth right shade=green}{color}{}
+
+\subkeyline{earth right}{earth right pebbles=green}{color}{}
+
+\subkeyline{earth right}{earth right glow=.8}{factor}{}
+
+\subsubsection{The air}
+
+\showkeyexplain{air left}{color}{}
+	A swirl of air above the wing:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[air left=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{air left}{air left size}{factor}{}
+	Make it bigger or smaller. A bigger one grows away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[air left, air left size=1.6]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{air left}{air left amount}{number}{}
+	Show up to seven of them:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[air left, air left amount=4]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{air left}{air left glow color=green}{color}{}
+
+\subkeyexplain{air left}{air left position}{angle:(x,y)scale}{}
+	Move, turn and scale it. The $x$-axis points away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[air left, air left position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{air left}{air left second=green}{color}{}
+
+\subkeyline{air left}{air left puffs=green}{color}{}
+
+\subkeyline{air left}{air left glow=.8}{factor}{}
+
+\showkeyexplain{air right}{color}{}
+	A swirl of air above the wing:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[air right=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{air right}{air right size}{factor}{}
+	Make it bigger or smaller. A bigger one grows away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[air right, air right size=1.6]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{air right}{air right amount}{number}{}
+	Show up to seven of them:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[air right, air right amount=4]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{air right}{air right glow color=green}{color}{}
+
+\subkeyexplain{air right}{air right position}{angle:(x,y)scale}{}
+	Move, turn and scale it. The $x$-axis points away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[air right, air right position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{air right}{air right second=green}{color}{}
+
+\subkeyline{air right}{air right puffs=green}{color}{}
+
+\subkeyline{air right}{air right glow=.8}{factor}{}
+
+\subsubsection{The lightning}
+
+\showkeyexplain{lightning left}{color}{}
+	A bolt of lightning above the wing:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[lightning left=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{lightning left}{lightning left size}{factor}{}
+	Make it bigger or smaller. A bigger one grows away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[lightning left, lightning left size=1.6]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{lightning left}{lightning left amount}{number}{}
+	Show more than one bolt:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[lightning left, lightning left amount=3]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{lightning left}{lightning left glow color=green}{color}{}
+
+\subkeyexplain{lightning left}{lightning left position}{angle:(x,y)scale}{}
+	Move, turn and scale it. The $x$-axis points away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[lightning left, lightning left position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{lightning left}{lightning left core=green}{color}{}
+
+\subkeyline{lightning left}{lightning left forks=green}{color}{}
+
+\subkeyline{lightning left}{lightning left sparks=green}{color}{}
+
+\subkeyline{lightning left}{lightning left glow=.8}{factor}{}
+
+\showkeyexplain{lightning right}{color}{}
+	A bolt of lightning above the wing:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[lightning right=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{lightning right}{lightning right size}{factor}{}
+	Make it bigger or smaller. A bigger one grows away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[lightning right, lightning right size=1.6]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{lightning right}{lightning right amount}{number}{}
+	Show more than one bolt:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[lightning right, lightning right amount=3]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{lightning right}{lightning right glow color=green}{color}{}
+
+\subkeyexplain{lightning right}{lightning right position}{angle:(x,y)scale}{}
+	Move, turn and scale it. The $x$-axis points away from the penguin:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[lightning right, lightning right position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{lightning right}{lightning right core=green}{color}{}
+
+\subkeyline{lightning right}{lightning right forks=green}{color}{}
+
+\subkeyline{lightning right}{lightning right sparks=green}{color}{}
+
+\subkeyline{lightning right}{lightning right glow=.8}{factor}{}
+
+\subsubsection{The ring staff}
+
+\showkeyexplain{ring staff left}{color}{}
+	A staff with rings:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[ring staff left=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{ring staff left}{ring staff left gem}{color}{}
+	Put a gem into the big ring:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[ring staff left, ring staff left gem]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{ring staff left}{ring staff left rings=green}{color}{}
+
+\subkeyline{ring staff left}{ring staff left grip=green}{color}{}
+
+\subkeyline{ring staff left}{ring staff left length=20mm}{length}{}
+
+\subkeyline{ring staff left}{ring staff left raise=-5mm}{length}{}
+
+\showkeyexplain{ring staff right}{color}{}
+	A staff with rings:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[ring staff right=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{ring staff right}{ring staff right gem}{color}{}
+	Put a gem into the big ring:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[ring staff right, ring staff right gem]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{ring staff right}{ring staff right rings=green}{color}{}
+
+\subkeyline{ring staff right}{ring staff right grip=green}{color}{}
+
+\subkeyline{ring staff right}{ring staff right length=20mm}{length}{}
+
+\subkeyline{ring staff right}{ring staff right raise=-5mm}{length}{}
+
+\subsubsection{The fan}
+
+\showkeyexplain{fan left}{color}{}
+	A folding fan:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fan left=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{fan left}{fan left spread}{angle}{}
+	Open the fan more or less:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fan left, fan left spread=80]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{fan left}{fan left folds=green}{color}{}
+
+\subkeyline{fan left}{fan left rim=green}{color}{}
+
+\subkeyline{fan left}{fan left ribs=green}{color}{}
+
+\subkeyline{fan left}{fan left radius=7mm}{length}{}
+
+\subkeyline{fan left}{fan left angle=0}{angle}{}
+
+\showkeyexplain{fan right}{color}{}
+	A folding fan:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fan right=green]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{fan right}{fan right spread}{angle}{}
+	Open the fan more or less:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fan right, fan right spread=80]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{fan right}{fan right folds=green}{color}{}
+
+\subkeyline{fan right}{fan right rim=green}{color}{}
+
+\subkeyline{fan right}{fan right ribs=green}{color}{}
+
+\subkeyline{fan right}{fan right radius=7mm}{length}{}
+
+\subkeyline{fan right}{fan right angle=0}{angle}{}
+
+\subsubsection{The trail}
+
+\showkeyexplain{trail left}{color}{}
+	Lines which show how the wing got to its position:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[trail left=teal, left wing push]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{trail left}{trail left motion}{swing, up, down, left, or right}{}
+	Straight lines for a wing which moves to one side. Without a color, the lines have the one of the element in the same wing:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire left, trail left, trail left motion=up, left wing push]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{trail left}{trail left glow}{color}{}
+	Let the lines glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[trail left, trail left glow, left wing arch]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{trail left}{trail left flip}{boolean}{}
+	The wing came from the other side:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[trail left, trail left flip, left wing stretch]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{trail left}{trail left amount=5}{number}{}
+
+\subkeyline{trail left}{trail left length=110}{angle}{}
+
+\subkeyline{trail left}{trail left width=1.2mm}{length}{}
+
+\subkeyline{trail left}{trail left gap=1.2mm}{length}{}
+
+\subkeyline{trail left}{trail left radius=2mm}{length}{}
+
+\subkeyline{trail left}{trail left opacity=.5}{factor}{}
+
+\showkeyexplain{trail right}{color}{}
+	Lines which show how the wing got to its position:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[trail right=teal, right wing push]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{trail right}{trail right motion}{swing, up, down, left, or right}{}
+	Straight lines for a wing which moves to one side. Without a color, the lines have the one of the element in the same wing:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire right, trail right, trail right motion=up, right wing push]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{trail right}{trail right glow}{color}{}
+	Let the lines glow:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[trail right, trail right glow, right wing arch]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{trail right}{trail right flip}{boolean}{}
+	The wing came from the other side:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[trail right, trail right flip, right wing stretch]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{trail right}{trail right amount=5}{number}{}
+
+\subkeyline{trail right}{trail right length=110}{angle}{}
+
+\subkeyline{trail right}{trail right width=1.2mm}{length}{}
+
+\subkeyline{trail right}{trail right gap=1.2mm}{length}{}
+
+\subkeyline{trail right}{trail right radius=2mm}{length}{}
+
+\subkeyline{trail right}{trail right opacity=.5}{factor}{}
 
 \subsubsection{The fish}
 
@@ -7101,6 +8440,142 @@ Which end of the scarf hangs down, \lpingu{none} removes it:
 \subkeyline{scarf}{scarf raise=-1mm}{length}{}
 
 \subkeyline{scarf}{scarf thickness=4mm}{length}{}
+
+\subsubsection{The robe}
+
+\showkeyexplain{robe}{color}{}
+	A wrapped robe with a sash. The sleeves follow every wing position:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[robe=teal, right wing wave, left wing hug]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{robe}{robe fur}{color}{}
+	Line the edges with fur:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[robe, robe fur]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{robe}{robe flip}{boolean}{}
+	Wrap it the other way around:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[robe, robe flip]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyexplain{robe}{robe sleeves}{boolean}{}
+	Show or hide the sleeves:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[robe, robe sleeves=false]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{robe}{robe trim=green}{color}{}
+
+\subkeyline{robe}{robe hem=green}{color}{}
+
+\subkeyline{robe}{robe hem height=2mm}{length}{}
+
+\subkeyline{robe}{robe sash=green}{color}{}
+
+\subkeyline{robe}{robe knot=green}{color}{}
+
+\subkeyline{robe}{robe knot position=0mm}{length}{}
+
+\subkeyline{robe}{robe sash height=3mm}{length}{}
+
+\subkeyline{robe}{robe sash raise=.5mm}{length}{}
+
+\subkeyline{robe}{robe sleeves color=green}{color}{}
+
+\subkeyline{robe}{robe cuffs=green}{color}{}
+
+\subkeyline{robe}{robe sleeves length=4mm}{length}{}
+
+\subsubsection{The mantle front}
+
+\showkeyexplain{mantle front}{color}{}
+	A short cape over the shoulders, open in front:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[mantle front=teal]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\subkeyexplain{mantle front}{mantle front clasp}{color}{}
+	The clasp which holds it, \keyref{beads} replace it:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[mantle front, mantle front clasp=teal]
+\end{tikzpicture}
+\end{tcblisting}
+\endsubkeyexplain
+
+\subkeyline{mantle front}{mantle front trim=green}{color}{}
+
+\subkeyline{mantle front}{mantle front collar=green}{color}{}
+
+\subkeyline{mantle front}{mantle front length=2mm}{length}{}
+
+\subsubsection{The clans}
+
+Shortcuts for clothes: every clan is a style which sets the robe in colors that belong together.
+They are mixed from one color, the one of the robe, so |water clan=teal| changes all of them. Every part can be changed
+or hidden afterwards with its own keys. The hair, a hat, an emblem, beads, and marks are extras. Just add them, the clan
+already selects the matching ribbon and shape:
+\begin{tcblisting}{externalize listing=clan-colors}
+\begin{tikzpicture}
+	\pingu[water clan=teal]
+	\pingu[air clan=pingu@purple, mantle front=!hide, xshift=3cm]
+	\pingu[fire clan, topknot, topknot emblem, xshift=6cm]
+\end{tikzpicture}
+\end{tcblisting}
+
+\showkeyexplain{water clan}{color}{}
+	The clothes of the water clan, a robe with fur for the cold:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[water clan]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\showkeyexplain{fire clan}{color}{}
+	The clothes of the fire clan, a robe in warm colors:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[fire clan]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\showkeyexplain{earth clan}{color}{}
+	The clothes of the earth clan, a robe in the colors of the ground:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[earth clan]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
+
+\showkeyexplain{air clan}{color}{}
+	The clothes of the air clan, a robe with a mantle front:
+\begin{tcblisting}{@}
+\begin{tikzpicture}
+	\pingu[air clan]
+\end{tikzpicture}
+\end{tcblisting}
+\endshowkeyexplain
 
 % set up for inclusion
 \lstset{includerangemarker=false,rangeprefix={\%\ <}, rangesuffix={>}}

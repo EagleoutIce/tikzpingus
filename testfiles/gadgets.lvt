@@ -606,4 +606,395 @@
 \gadget{tilt-left}{cloak}
 \gadget{tilt-left}{shirt}
 \gadget{tilt-left}{scarf}
+\gadget{normal}{fire right}
+\gadget{normal}{water right}
+\gadget{normal}{earth right,earth right moss=!hide}
+\gadget{normal}{air right}
+\gadget{normal}{lightning right}
+\gadget{normal}{ring staff right,ring staff right gem}
+\gadget{normal}{fan right}
+\gadget{normal}{marks,marks cheeks,marks glow}
+\gadget{normal}{beads,beads pendant}
+\gadget{normal}{topknot,topknot pin,topknot ribbon ends}
+\gadget{normal}{topknot,topknot emblem,topknot emblem shape=earth}
+\gadget{normal}{robe,robe fur}
+\gadget{normal}{mantle front,mantle front clasp=!hide}
+\gadget{normal}{water clan}
+\gadget{normal}{fire clan}
+\gadget{normal}{earth clan}
+\gadget{normal}{air clan}
+\gadget{chubby}{fire right}
+\gadget{chubby}{water right}
+\gadget{chubby}{earth right,earth right moss=!hide}
+\gadget{chubby}{air right}
+\gadget{chubby}{lightning right}
+\gadget{chubby}{ring staff right,ring staff right gem}
+\gadget{chubby}{fan right}
+\gadget{chubby}{marks,marks cheeks,marks glow}
+\gadget{chubby}{beads,beads pendant}
+\gadget{chubby}{topknot,topknot pin,topknot ribbon ends}
+\gadget{chubby}{topknot,topknot emblem,topknot emblem shape=earth}
+\gadget{chubby}{robe,robe fur}
+\gadget{chubby}{mantle front,mantle front clasp=!hide}
+\gadget{chubby}{water clan}
+\gadget{chubby}{fire clan}
+\gadget{chubby}{earth clan}
+\gadget{chubby}{air clan}
+\gadget{legacy}{fire right}
+\gadget{legacy}{water right}
+\gadget{legacy}{earth right,earth right moss=!hide}
+\gadget{legacy}{air right}
+\gadget{legacy}{lightning right}
+\gadget{legacy}{ring staff right,ring staff right gem}
+\gadget{legacy}{fan right}
+\gadget{legacy}{marks,marks cheeks,marks glow}
+\gadget{legacy}{beads,beads pendant}
+\gadget{legacy}{topknot,topknot pin,topknot ribbon ends}
+\gadget{legacy}{topknot,topknot emblem,topknot emblem shape=earth}
+\gadget{legacy}{robe,robe fur}
+\gadget{legacy}{mantle front,mantle front clasp=!hide}
+\gadget{legacy}{water clan}
+\gadget{legacy}{fire clan}
+\gadget{legacy}{earth clan}
+\gadget{legacy}{air clan}
+\gadget{tilt-right}{fire right}
+\gadget{tilt-right}{water right}
+\gadget{tilt-right}{earth right,earth right moss=!hide}
+\gadget{tilt-right}{air right}
+\gadget{tilt-right}{lightning right}
+\gadget{tilt-right}{ring staff right,ring staff right gem}
+\gadget{tilt-right}{fan right}
+\gadget{tilt-right}{marks,marks cheeks,marks glow}
+\gadget{tilt-right}{beads,beads pendant}
+\gadget{tilt-right}{topknot,topknot pin,topknot ribbon ends}
+\gadget{tilt-right}{topknot,topknot emblem,topknot emblem shape=earth}
+\gadget{tilt-right}{robe,robe fur}
+\gadget{tilt-right}{mantle front,mantle front clasp=!hide}
+\gadget{tilt-right}{water clan}
+\gadget{tilt-right}{fire clan}
+\gadget{tilt-right}{earth clan}
+\gadget{tilt-right}{air clan}
+\gadget{tilt-left}{fire right}
+\gadget{tilt-left}{water right}
+\gadget{tilt-left}{earth right,earth right moss=!hide}
+\gadget{tilt-left}{air right}
+\gadget{tilt-left}{lightning right}
+\gadget{tilt-left}{ring staff right,ring staff right gem}
+\gadget{tilt-left}{fan right}
+\gadget{tilt-left}{marks,marks cheeks,marks glow}
+\gadget{tilt-left}{beads,beads pendant}
+\gadget{tilt-left}{topknot,topknot pin,topknot ribbon ends}
+\gadget{tilt-left}{topknot,topknot emblem,topknot emblem shape=earth}
+\gadget{tilt-left}{robe,robe fur}
+\gadget{tilt-left}{mantle front,mantle front clasp=!hide}
+\gadget{tilt-left}{water clan}
+\gadget{tilt-left}{fire clan}
+\gadget{tilt-left}{earth clan}
+\gadget{tilt-left}{air clan}
+\gadget{normal}{wings wave,fire left,earth right}
+\gadget{normal}{wings wave,robe,robe fur,marks,mantle front}
+\gadget{normal}{wings raise,fire left,earth right}
+\gadget{normal}{wings raise,robe,robe fur,marks,mantle front}
+\gadget{normal}{wings grab,fire left,earth right}
+\gadget{normal}{wings grab,robe,robe fur,marks,mantle front}
+\gadget{normal}{wings shock,fire left,earth right}
+\gadget{normal}{wings shock,robe,robe fur,marks,mantle front}
+\gadget{normal}{wings hug,fire left,earth right}
+\gadget{normal}{wings hug,robe,robe fur,marks,mantle front}
+\gadget{normal}{wings none,fire left,earth right}
+\gadget{normal}{wings none,robe,robe fur,marks,mantle front}
+\gadget{normal}{wings stretch,cloak}
+\gadget{normal}{wings stretch,robe,robe fur,marks,marks lines,mantle front}
+\gadget{normal}{wings stretch,glow}
+\gadget{normal}{wings stretch,fire left,fire left amount=7,earth right,earth right size=2}
+\gadget{normal}{wings stretch,trail left,trail right}
+\gadget{normal}{wings stretch,water arch,water arch glow}
+\gadget{normal}{wings stretch,cane left,staff right}
+\gadget{normal}{wings stretch,lightsaber left,sign post right=Hi}
+\gadget{normal}{wings stretch,horse left,guitar right}
+\gadget{normal}{wings stretch,flag left,sword right}
+\gadget{normal}{wings stretch,meta-dots}
+\gadget{normal}{wings stretch,fan left,ring staff right}
+\gadget{normal}{wings stretch,:back,robe}
+\gadget{legacy}{wings stretch,cloak}
+\gadget{legacy}{wings stretch,robe,robe fur,marks,marks lines,mantle front}
+\gadget{legacy}{wings stretch,glow}
+\gadget{legacy}{wings stretch,fire left,fire left amount=7,earth right,earth right size=2}
+\gadget{legacy}{wings stretch,trail left,trail right}
+\gadget{legacy}{wings stretch,water arch,water arch glow}
+\gadget{legacy}{wings stretch,cane left,staff right}
+\gadget{legacy}{wings stretch,lightsaber left,sign post right=Hi}
+\gadget{legacy}{wings stretch,horse left,guitar right}
+\gadget{legacy}{wings stretch,flag left,sword right}
+\gadget{legacy}{wings stretch,meta-dots}
+\gadget{legacy}{wings stretch,fan left,ring staff right}
+\gadget{legacy}{wings stretch,:back,robe}
+\gadget{normal}{wings push,cloak}
+\gadget{normal}{wings push,robe,robe fur,marks,marks lines,mantle front}
+\gadget{normal}{wings push,glow}
+\gadget{normal}{wings push,fire left,fire left amount=7,earth right,earth right size=2}
+\gadget{normal}{wings push,trail left,trail right}
+\gadget{normal}{wings push,water arch,water arch glow}
+\gadget{normal}{wings push,cane left,staff right}
+\gadget{normal}{wings push,lightsaber left,sign post right=Hi}
+\gadget{normal}{wings push,horse left,guitar right}
+\gadget{normal}{wings push,flag left,sword right}
+\gadget{normal}{wings push,meta-dots}
+\gadget{normal}{wings push,fan left,ring staff right}
+\gadget{normal}{wings push,:back,robe}
+\gadget{legacy}{wings push,cloak}
+\gadget{legacy}{wings push,robe,robe fur,marks,marks lines,mantle front}
+\gadget{legacy}{wings push,glow}
+\gadget{legacy}{wings push,fire left,fire left amount=7,earth right,earth right size=2}
+\gadget{legacy}{wings push,trail left,trail right}
+\gadget{legacy}{wings push,water arch,water arch glow}
+\gadget{legacy}{wings push,cane left,staff right}
+\gadget{legacy}{wings push,lightsaber left,sign post right=Hi}
+\gadget{legacy}{wings push,horse left,guitar right}
+\gadget{legacy}{wings push,flag left,sword right}
+\gadget{legacy}{wings push,meta-dots}
+\gadget{legacy}{wings push,fan left,ring staff right}
+\gadget{legacy}{wings push,:back,robe}
+\gadget{normal}{wings arch,cloak}
+\gadget{normal}{wings arch,robe,robe fur,marks,marks lines,mantle front}
+\gadget{normal}{wings arch,glow}
+\gadget{normal}{wings arch,fire left,fire left amount=7,earth right,earth right size=2}
+\gadget{normal}{wings arch,trail left,trail right}
+\gadget{normal}{wings arch,water arch,water arch glow}
+\gadget{normal}{wings arch,cane left,staff right}
+\gadget{normal}{wings arch,lightsaber left,sign post right=Hi}
+\gadget{normal}{wings arch,horse left,guitar right}
+\gadget{normal}{wings arch,flag left,sword right}
+\gadget{normal}{wings arch,meta-dots}
+\gadget{normal}{wings arch,fan left,ring staff right}
+\gadget{normal}{wings arch,:back,robe}
+\gadget{legacy}{wings arch,cloak}
+\gadget{legacy}{wings arch,robe,robe fur,marks,marks lines,mantle front}
+\gadget{legacy}{wings arch,glow}
+\gadget{legacy}{wings arch,fire left,fire left amount=7,earth right,earth right size=2}
+\gadget{legacy}{wings arch,trail left,trail right}
+\gadget{legacy}{wings arch,water arch,water arch glow}
+\gadget{legacy}{wings arch,cane left,staff right}
+\gadget{legacy}{wings arch,lightsaber left,sign post right=Hi}
+\gadget{legacy}{wings arch,horse left,guitar right}
+\gadget{legacy}{wings arch,flag left,sword right}
+\gadget{legacy}{wings arch,meta-dots}
+\gadget{legacy}{wings arch,fan left,ring staff right}
+\gadget{legacy}{wings arch,:back,robe}
+\gadget{normal}{wings guard,cloak}
+\gadget{normal}{wings guard,robe,robe fur,marks,marks lines,mantle front}
+\gadget{normal}{wings guard,glow}
+\gadget{normal}{wings guard,fire left,fire left amount=7,earth right,earth right size=2}
+\gadget{normal}{wings guard,trail left,trail right}
+\gadget{normal}{wings guard,water arch,water arch glow}
+\gadget{normal}{wings guard,cane left,staff right}
+\gadget{normal}{wings guard,lightsaber left,sign post right=Hi}
+\gadget{normal}{wings guard,horse left,guitar right}
+\gadget{normal}{wings guard,flag left,sword right}
+\gadget{normal}{wings guard,meta-dots}
+\gadget{normal}{wings guard,fan left,ring staff right}
+\gadget{normal}{wings guard,:back,robe}
+\gadget{legacy}{wings guard,cloak}
+\gadget{legacy}{wings guard,robe,robe fur,marks,marks lines,mantle front}
+\gadget{legacy}{wings guard,glow}
+\gadget{legacy}{wings guard,fire left,fire left amount=7,earth right,earth right size=2}
+\gadget{legacy}{wings guard,trail left,trail right}
+\gadget{legacy}{wings guard,water arch,water arch glow}
+\gadget{legacy}{wings guard,cane left,staff right}
+\gadget{legacy}{wings guard,lightsaber left,sign post right=Hi}
+\gadget{legacy}{wings guard,horse left,guitar right}
+\gadget{legacy}{wings guard,flag left,sword right}
+\gadget{legacy}{wings guard,meta-dots}
+\gadget{legacy}{wings guard,fan left,ring staff right}
+\gadget{legacy}{wings guard,:back,robe}
+\gadget{normal}{wings grab,banner}
+\gadget{normal}{wings shock,banner}
+\gadget{normal}{wings stretch,banner}
+\gadget{normal}{wings push,banner}
+\gadget{normal}{wings arch,banner}
+\gadget{normal}{wings guard,banner}
+\gadget{legacy}{wings grab,banner}
+\gadget{legacy}{wings shock,banner}
+\gadget{legacy}{wings stretch,banner}
+\gadget{legacy}{wings push,banner}
+\gadget{legacy}{wings arch,banner}
+\gadget{legacy}{wings guard,banner}
+\gadget{normal}{fire left=!hide}
+\gadget{normal}{water left=!hide}
+\gadget{normal}{earth left=!hide}
+\gadget{normal}{air left=!hide}
+\gadget{normal}{lightning left=!hide}
+\gadget{normal}{ring staff left=!hide}
+\gadget{normal}{fan left=!hide}
+\gadget{normal}{trail left=!hide}
+\gadget{normal}{water arch=!hide}
+\gadget{normal}{beads=!hide}
+\gadget{normal}{topknot=!hide}
+\gadget{normal}{topknot,topknot emblem=!hide}
+\gadget{normal}{marks=!hide}
+\gadget{normal}{mantle front=!hide}
+\gadget{normal}{robe=!hide}
+\gadget{normal}{xshift=18cm,left wing hug,fan left,:ghost glow}
+\gadget{normal}{bill smile}
+\gadget{normal}{bill pointed}
+\gadget{chubby}{bill smile}
+\gadget{chubby}{bill pointed}
+\gadget{legacy}{bill smile}
+\gadget{legacy}{bill pointed}
+\gadget{tilt-right}{bill smile}
+\gadget{tilt-right}{bill pointed}
+\gadget{tilt-left}{bill smile}
+\gadget{tilt-left}{bill pointed}
+\gadget{normal}{bill smile=!hide}
+\gadget{normal}{bill pointed=!hide}
+\gadget{normal}{wind swirl,wind swirl glow}
+\gadget{normal}{wind swirl,wind swirl leaves,wind swirl flip}
+\gadget{normal}{wind swirl,wind swirl leaves=!hide}
+\gadget{normal}{wings normal,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{normal}{wings hug,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{normal}{wings grab,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{normal}{wings shock,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{normal}{wings arch,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{normal}{wings guard,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{chubby}{wind swirl,wind swirl glow}
+\gadget{chubby}{wings normal,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{chubby}{wings hug,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{chubby}{wings grab,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{chubby}{wings shock,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{chubby}{wings arch,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{chubby}{wings guard,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{legacy}{wind swirl,wind swirl glow}
+\gadget{legacy}{wings normal,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{legacy}{wings hug,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{legacy}{wings grab,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{legacy}{wings shock,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{legacy}{wings arch,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{legacy}{wings guard,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-right}{wind swirl,wind swirl glow}
+\gadget{tilt-right}{wings normal,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-right}{wings hug,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-right}{wings grab,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-right}{wings shock,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-right}{wings arch,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-right}{wings guard,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-left}{wind swirl,wind swirl glow}
+\gadget{tilt-left}{wings normal,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-left}{wings hug,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-left}{wings grab,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-left}{wings shock,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-left}{wings arch,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-left}{wings guard,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{normal}{wind swirl=!hide}
+\gadget{normal}{trail left=!hide,trail left motion=up}
+\gadget{normal}{wings bend,cloak}
+\gadget{normal}{wings bend,robe,robe fur,marks,marks lines,mantle front}
+\gadget{normal}{wings bend,glow}
+\gadget{normal}{wings bend,fire left,fire left amount=7,earth right,earth right size=2}
+\gadget{normal}{wings bend,trail left,trail right}
+\gadget{normal}{wings bend,water arch,water arch glow}
+\gadget{normal}{wings bend,cane left,staff right}
+\gadget{normal}{wings bend,lightsaber left,sign post right=Hi}
+\gadget{normal}{wings bend,horse left,guitar right}
+\gadget{normal}{wings bend,flag left,sword right}
+\gadget{normal}{wings bend,meta-dots}
+\gadget{normal}{wings bend,fan left,ring staff right}
+\gadget{normal}{wings bend,:back,robe}
+\gadget{legacy}{wings bend,cloak}
+\gadget{legacy}{wings bend,robe,robe fur,marks,marks lines,mantle front}
+\gadget{legacy}{wings bend,glow}
+\gadget{legacy}{wings bend,fire left,fire left amount=7,earth right,earth right size=2}
+\gadget{legacy}{wings bend,trail left,trail right}
+\gadget{legacy}{wings bend,water arch,water arch glow}
+\gadget{legacy}{wings bend,cane left,staff right}
+\gadget{legacy}{wings bend,lightsaber left,sign post right=Hi}
+\gadget{legacy}{wings bend,horse left,guitar right}
+\gadget{legacy}{wings bend,flag left,sword right}
+\gadget{legacy}{wings bend,meta-dots}
+\gadget{legacy}{wings bend,fan left,ring staff right}
+\gadget{legacy}{wings bend,:back,robe}
+\gadget{normal}{wings bend,banner}
+\gadget{legacy}{wings bend,banner}
+\gadget{normal}{wings bend,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{chubby}{wings bend,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{legacy}{wings bend,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-right}{wings bend,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{tilt-left}{wings bend,fire left,trail left,trail left motion=up,trail right,trail right motion=left,water right}
+\gadget{normal}{wings bend}
+\gadget{normal}{wings bend,robe,marks,marks lines,water left,water right,water right shape=ball}
+\gadget{chubby}{wings bend}
+\gadget{chubby}{wings bend,robe,marks,marks lines,water left,water right,water right shape=ball}
+\gadget{legacy}{wings bend}
+\gadget{legacy}{wings bend,robe,marks,marks lines,water left,water right,water right shape=ball}
+\gadget{tilt-right}{wings bend}
+\gadget{tilt-right}{wings bend,robe,marks,marks lines,water left,water right,water right shape=ball}
+\gadget{tilt-left}{wings bend}
+\gadget{tilt-left}{wings bend,robe,marks,marks lines,water left,water right,water right shape=ball}
+\gadget{normal}{water curl,water curl glow}
+\gadget{chubby}{water curl,water curl glow}
+\gadget{legacy}{water curl,water curl glow}
+\gadget{tilt-right}{water curl,water curl glow}
+\gadget{tilt-left}{water curl,water curl glow}
+\gadget{normal}{water curl=!hide}
+\gadget{normal}{fire aura,wings wave}
+\gadget{chubby}{fire aura,wings wave}
+\gadget{legacy}{fire aura,wings wave}
+\gadget{tilt-right}{fire aura,wings wave}
+\gadget{tilt-left}{fire aura,wings wave}
+\gadget{normal}{fire aura=!hide}
+\gadget{normal}{water aura,wings wave}
+\gadget{chubby}{water aura,wings wave}
+\gadget{legacy}{water aura,wings wave}
+\gadget{tilt-right}{water aura,wings wave}
+\gadget{tilt-left}{water aura,wings wave}
+\gadget{normal}{water aura=!hide}
+\gadget{normal}{fire floor,wings wave}
+\gadget{chubby}{fire floor,wings wave}
+\gadget{legacy}{fire floor,wings wave}
+\gadget{tilt-right}{fire floor,wings wave}
+\gadget{tilt-left}{fire floor,wings wave}
+\gadget{normal}{fire floor=!hide}
+\gadget{normal}{water floor,wings wave}
+\gadget{chubby}{water floor,wings wave}
+\gadget{legacy}{water floor,wings wave}
+\gadget{tilt-right}{water floor,wings wave}
+\gadget{tilt-left}{water floor,wings wave}
+\gadget{normal}{water floor=!hide}
+\gadget{normal}{air floor,wings wave}
+\gadget{chubby}{air floor,wings wave}
+\gadget{legacy}{air floor,wings wave}
+\gadget{tilt-right}{air floor,wings wave}
+\gadget{tilt-left}{air floor,wings wave}
+\gadget{normal}{air floor=!hide}
+\gadget{normal}{earth floor,wings wave}
+\gadget{chubby}{earth floor,wings wave}
+\gadget{legacy}{earth floor,wings wave}
+\gadget{tilt-right}{earth floor,wings wave}
+\gadget{tilt-left}{earth floor,wings wave}
+\gadget{normal}{earth moss=!hide,earth floor,earth aura}
+\gadget{chubby}{earth moss=!hide,earth floor,earth aura}
+\gadget{legacy}{earth moss=!hide,earth floor,earth aura}
+\gadget{tilt-right}{earth moss=!hide,earth floor,earth aura}
+\gadget{tilt-left}{earth moss=!hide,earth floor,earth aura}
+\gadget{normal}{earth floor=!hide}
+\gadget{normal}{earth aura,wings wave}
+\gadget{chubby}{earth aura,wings wave}
+\gadget{legacy}{earth aura,wings wave}
+\gadget{tilt-right}{earth aura,wings wave}
+\gadget{tilt-left}{earth aura,wings wave}
+\gadget{normal}{earth aura=!hide}
+\gadget{normal}{lightning aura,wings wave}
+\gadget{chubby}{lightning aura,wings wave}
+\gadget{legacy}{lightning aura,wings wave}
+\gadget{tilt-right}{lightning aura,wings wave}
+\gadget{tilt-left}{lightning aura,wings wave}
+\gadget{normal}{lightning aura=!hide}
+\gadget{normal}{wings normal,fire left,fire left amount=7,fire right,fire right amount=2}
+\gadget{normal}{wings hug,fire left,fire left amount=7,fire right,fire right amount=2}
+\gadget{normal}{wings guard,fire left,fire left amount=7,fire right,fire right amount=2}
+\gadget{normal}{wings bend,fire left,fire left amount=7,fire right,fire right amount=2}
+\gadget{normal}{:back,fire aura,fire floor}
+\gadget{normal}{:back,water curl,water floor}
+\gadget{normal}{:back,wind swirl,air floor}
+\gadget{normal}{:back,earth floor,earth aura}
+\gadget{normal}{:back,lightning aura}
 \end{document}

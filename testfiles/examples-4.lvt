@@ -803,4 +803,1245 @@
   \pingu[xshift=-2.1cm,yshift=.1cm,body type=legacy,scarf=pingu@blue,scarf stripes=pingu@white,scarf end=right,wool hat=pingu@blue!70!pingu@black,snowball right,right wing wave,left wing hug,eyes shiny,blush]
   \pingu[body type=legacy,body=pingu@black!88!blue,deer hat,scarf=orange,scarf end=left,cup=pingu@red,cup steam,cup straw=!hide,wings grab,eyes shiny]
 \end{tikzpicture}}
+\ex{key-fire-left}{%
+\begin{tikzpicture}
+	\pingu[fire left=green]
+\end{tikzpicture}}
+\ex{key-fire-left-position}{%
+\begin{tikzpicture}
+	\pingu[fire left, fire left position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}}
+\ex{key-fire-left-middle}{%
+\begin{tikzpicture}
+	\pingu[fire left,fire left middle=green]
+\end{tikzpicture}}
+\ex{key-fire-left-core}{%
+\begin{tikzpicture}
+	\pingu[fire left,fire left core=green]
+\end{tikzpicture}}
+\ex{key-fire-left-sparks}{%
+\begin{tikzpicture}
+	\pingu[fire left,fire left sparks=green]
+\end{tikzpicture}}
+\ex{key-fire-left-glow}{%
+\begin{tikzpicture}
+	\pingu[fire left,fire left glow=.8]
+\end{tikzpicture}}
+\ex{key-fire-right}{%
+\begin{tikzpicture}
+	\pingu[fire right=green]
+\end{tikzpicture}}
+\ex{key-fire-right-position}{%
+\begin{tikzpicture}
+	\pingu[fire right, fire right position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}}
+\ex{key-fire-right-middle}{%
+\begin{tikzpicture}
+	\pingu[fire right,fire right middle=green]
+\end{tikzpicture}}
+\ex{key-fire-right-core}{%
+\begin{tikzpicture}
+	\pingu[fire right,fire right core=green]
+\end{tikzpicture}}
+\ex{key-fire-right-sparks}{%
+\begin{tikzpicture}
+	\pingu[fire right,fire right sparks=green]
+\end{tikzpicture}}
+\ex{key-fire-right-glow}{%
+\begin{tikzpicture}
+	\pingu[fire right,fire right glow=.8]
+\end{tikzpicture}}
+\ex{key-water-left}{%
+\begin{tikzpicture}
+	\pingu[water left=green]
+\end{tikzpicture}}
+\ex{key-water-left-position}{%
+\begin{tikzpicture}
+	\pingu[water left, water left position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}}
+\ex{key-water-left-stream}{%
+\begin{tikzpicture}
+	\pingu[water left,water left stream=green]
+\end{tikzpicture}}
+\ex{key-water-left-foam}{%
+\begin{tikzpicture}
+	\pingu[water left,water left foam=green]
+\end{tikzpicture}}
+\ex{key-water-left-drops}{%
+\begin{tikzpicture}
+	\pingu[water left,water left drops=green]
+\end{tikzpicture}}
+\ex{key-water-left-glow}{%
+\begin{tikzpicture}
+	\pingu[water left,water left glow=.8]
+\end{tikzpicture}}
+\ex{key-water-right}{%
+\begin{tikzpicture}
+	\pingu[water right=green]
+\end{tikzpicture}}
+\ex{key-water-right-position}{%
+\begin{tikzpicture}
+	\pingu[water right, water right position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}}
+\ex{key-water-right-stream}{%
+\begin{tikzpicture}
+	\pingu[water right,water right stream=green]
+\end{tikzpicture}}
+\ex{key-water-right-foam}{%
+\begin{tikzpicture}
+	\pingu[water right,water right foam=green]
+\end{tikzpicture}}
+\ex{key-water-right-drops}{%
+\begin{tikzpicture}
+	\pingu[water right,water right drops=green]
+\end{tikzpicture}}
+\ex{key-water-right-glow}{%
+\begin{tikzpicture}
+	\pingu[water right,water right glow=.8]
+\end{tikzpicture}}
+\ex{key-earth-left}{%
+\begin{tikzpicture}
+	\pingu[earth left=green]
+\end{tikzpicture}}
+\ex{key-earth-left-moss}{%
+\begin{tikzpicture}
+	\pingu[earth left, earth left moss=pingu@yellow]
+\end{tikzpicture}}
+\ex{key-earth-left-position}{%
+\begin{tikzpicture}
+	\pingu[earth left, earth left position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}}
+\ex{key-earth-left-light}{%
+\begin{tikzpicture}
+	\pingu[earth left,earth left light=green]
+\end{tikzpicture}}
+\ex{key-earth-left-shade}{%
+\begin{tikzpicture}
+	\pingu[earth left,earth left shade=green]
+\end{tikzpicture}}
+\ex{key-earth-left-pebbles}{%
+\begin{tikzpicture}
+	\pingu[earth left,earth left pebbles=green]
+\end{tikzpicture}}
+\ex{key-earth-left-glow}{%
+\begin{tikzpicture}
+	\pingu[earth left,earth left glow=.8]
+\end{tikzpicture}}
+\ex{key-earth-right}{%
+\begin{tikzpicture}
+	\pingu[earth right=green]
+\end{tikzpicture}}
+\ex{key-earth-right-moss}{%
+\begin{tikzpicture}
+	\pingu[earth right, earth right moss=pingu@yellow]
+\end{tikzpicture}}
+\ex{key-earth-right-position}{%
+\begin{tikzpicture}
+	\pingu[earth right, earth right position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}}
+\ex{key-earth-right-light}{%
+\begin{tikzpicture}
+	\pingu[earth right,earth right light=green]
+\end{tikzpicture}}
+\ex{key-earth-right-shade}{%
+\begin{tikzpicture}
+	\pingu[earth right,earth right shade=green]
+\end{tikzpicture}}
+\ex{key-earth-right-pebbles}{%
+\begin{tikzpicture}
+	\pingu[earth right,earth right pebbles=green]
+\end{tikzpicture}}
+\ex{key-earth-right-glow}{%
+\begin{tikzpicture}
+	\pingu[earth right,earth right glow=.8]
+\end{tikzpicture}}
+\ex{key-air-left}{%
+\begin{tikzpicture}
+	\pingu[air left=green]
+\end{tikzpicture}}
+\ex{key-air-left-position}{%
+\begin{tikzpicture}
+	\pingu[air left, air left position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}}
+\ex{key-air-left-second}{%
+\begin{tikzpicture}
+	\pingu[air left,air left second=green]
+\end{tikzpicture}}
+\ex{key-air-left-puffs}{%
+\begin{tikzpicture}
+	\pingu[air left,air left puffs=green]
+\end{tikzpicture}}
+\ex{key-air-left-glow}{%
+\begin{tikzpicture}
+	\pingu[air left,air left glow=.8]
+\end{tikzpicture}}
+\ex{key-air-right}{%
+\begin{tikzpicture}
+	\pingu[air right=green]
+\end{tikzpicture}}
+\ex{key-air-right-position}{%
+\begin{tikzpicture}
+	\pingu[air right, air right position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}}
+\ex{key-air-right-second}{%
+\begin{tikzpicture}
+	\pingu[air right,air right second=green]
+\end{tikzpicture}}
+\ex{key-air-right-puffs}{%
+\begin{tikzpicture}
+	\pingu[air right,air right puffs=green]
+\end{tikzpicture}}
+\ex{key-air-right-glow}{%
+\begin{tikzpicture}
+	\pingu[air right,air right glow=.8]
+\end{tikzpicture}}
+\ex{key-ring-staff-left}{%
+\begin{tikzpicture}
+	\pingu[ring staff left=green]
+\end{tikzpicture}}
+\ex{key-ring-staff-left-gem}{%
+\begin{tikzpicture}
+	\pingu[ring staff left, ring staff left gem]
+\end{tikzpicture}}
+\ex{key-ring-staff-left-rings}{%
+\begin{tikzpicture}
+	\pingu[ring staff left,ring staff left rings=green]
+\end{tikzpicture}}
+\ex{key-ring-staff-left-grip}{%
+\begin{tikzpicture}
+	\pingu[ring staff left,ring staff left grip=green]
+\end{tikzpicture}}
+\ex{key-ring-staff-left-length}{%
+\begin{tikzpicture}
+	\pingu[ring staff left,ring staff left length=20mm]
+\end{tikzpicture}}
+\ex{key-ring-staff-left-raise}{%
+\begin{tikzpicture}
+	\pingu[ring staff left,ring staff left raise=-5mm]
+\end{tikzpicture}}
+\ex{key-ring-staff-right}{%
+\begin{tikzpicture}
+	\pingu[ring staff right=green]
+\end{tikzpicture}}
+\ex{key-ring-staff-right-gem}{%
+\begin{tikzpicture}
+	\pingu[ring staff right, ring staff right gem]
+\end{tikzpicture}}
+\ex{key-ring-staff-right-rings}{%
+\begin{tikzpicture}
+	\pingu[ring staff right,ring staff right rings=green]
+\end{tikzpicture}}
+\ex{key-ring-staff-right-grip}{%
+\begin{tikzpicture}
+	\pingu[ring staff right,ring staff right grip=green]
+\end{tikzpicture}}
+\ex{key-ring-staff-right-length}{%
+\begin{tikzpicture}
+	\pingu[ring staff right,ring staff right length=20mm]
+\end{tikzpicture}}
+\ex{key-ring-staff-right-raise}{%
+\begin{tikzpicture}
+	\pingu[ring staff right,ring staff right raise=-5mm]
+\end{tikzpicture}}
+\ex{key-fan-left}{%
+\begin{tikzpicture}
+	\pingu[fan left=green]
+\end{tikzpicture}}
+\ex{key-fan-left-spread}{%
+\begin{tikzpicture}
+	\pingu[fan left, fan left spread=80]
+\end{tikzpicture}}
+\ex{key-fan-left-folds}{%
+\begin{tikzpicture}
+	\pingu[fan left,fan left folds=green]
+\end{tikzpicture}}
+\ex{key-fan-left-rim}{%
+\begin{tikzpicture}
+	\pingu[fan left,fan left rim=green]
+\end{tikzpicture}}
+\ex{key-fan-left-ribs}{%
+\begin{tikzpicture}
+	\pingu[fan left,fan left ribs=green]
+\end{tikzpicture}}
+\ex{key-fan-left-radius}{%
+\begin{tikzpicture}
+	\pingu[fan left,fan left radius=7mm]
+\end{tikzpicture}}
+\ex{key-fan-left-angle}{%
+\begin{tikzpicture}
+	\pingu[fan left,fan left angle=0]
+\end{tikzpicture}}
+\ex{key-fan-right}{%
+\begin{tikzpicture}
+	\pingu[fan right=green]
+\end{tikzpicture}}
+\ex{key-fan-right-spread}{%
+\begin{tikzpicture}
+	\pingu[fan right, fan right spread=80]
+\end{tikzpicture}}
+\ex{key-fan-right-folds}{%
+\begin{tikzpicture}
+	\pingu[fan right,fan right folds=green]
+\end{tikzpicture}}
+\ex{key-fan-right-rim}{%
+\begin{tikzpicture}
+	\pingu[fan right,fan right rim=green]
+\end{tikzpicture}}
+\ex{key-fan-right-ribs}{%
+\begin{tikzpicture}
+	\pingu[fan right,fan right ribs=green]
+\end{tikzpicture}}
+\ex{key-fan-right-radius}{%
+\begin{tikzpicture}
+	\pingu[fan right,fan right radius=7mm]
+\end{tikzpicture}}
+\ex{key-fan-right-angle}{%
+\begin{tikzpicture}
+	\pingu[fan right,fan right angle=0]
+\end{tikzpicture}}
+\ex{key-marks}{%
+\begin{tikzpicture}
+	\pingu[marks=green, wings wave]
+\end{tikzpicture}}
+\ex{key-marks-shape}{%
+\begin{tikzpicture}
+	\pingu[marks, marks shape=water, wings wave]
+\end{tikzpicture}}
+\ex{key-marks-cheeks}{%
+\begin{tikzpicture}
+	\pingu[marks, marks cheeks=pingu@blue]
+\end{tikzpicture}}
+\ex{key-marks-glow}{%
+\begin{tikzpicture}
+	\pingu[marks, marks glow, wings wave]
+\end{tikzpicture}}
+\ex{key-marks-head}{%
+\begin{tikzpicture}
+	\pingu[marks,marks head=false]
+\end{tikzpicture}}
+\ex{key-marks-wings}{%
+\begin{tikzpicture}
+	\pingu[marks,marks wings=false]
+\end{tikzpicture}}
+\ex{key-marks-opacity}{%
+\begin{tikzpicture}
+	\pingu[marks,marks opacity=.5]
+\end{tikzpicture}}
+\ex{key-marks-scale}{%
+\begin{tikzpicture}
+	\pingu[marks,marks scale=1.2]
+\end{tikzpicture}}
+\ex{key-beads}{%
+\begin{tikzpicture}
+	\pingu[beads=green]
+\end{tikzpicture}}
+\ex{key-beads-pendant}{%
+\begin{tikzpicture}
+	\pingu[beads, beads pendant]
+\end{tikzpicture}}
+\ex{key-beads-second}{%
+\begin{tikzpicture}
+	\pingu[beads,beads second=green]
+\end{tikzpicture}}
+\ex{key-beads-size}{%
+\begin{tikzpicture}
+	\pingu[beads,beads size=1.1mm]
+\end{tikzpicture}}
+\ex{key-beads-drop}{%
+\begin{tikzpicture}
+	\pingu[beads,beads drop=2mm]
+\end{tikzpicture}}
+\ex{key-topknot}{%
+\begin{tikzpicture}
+	\pingu[topknot=brown]
+\end{tikzpicture}}
+\ex{key-topknot-pin}{%
+\begin{tikzpicture}
+	\pingu[topknot, topknot pin]
+\end{tikzpicture}}
+\ex{key-topknot-ribbon-ends}{%
+\begin{tikzpicture}
+	\pingu[topknot, topknot ribbon ends]
+\end{tikzpicture}}
+\ex{key-topknot-emblem}{%
+\begin{tikzpicture}
+	\pingu[topknot, topknot emblem]
+\end{tikzpicture}}
+\ex{key-topknot-emblem-shape}{%
+\begin{tikzpicture}
+	\pingu[topknot, topknot emblem=pingu@blue, topknot emblem shape=water]
+\end{tikzpicture}}
+\ex{key-topknot-position}{%
+\begin{tikzpicture}
+	\pingu[topknot, topknot position={-20:(3mm,-1mm)1.2}]
+\end{tikzpicture}}
+\ex{key-topknot-ribbon}{%
+\begin{tikzpicture}
+	\pingu[topknot,topknot ribbon=green]
+\end{tikzpicture}}
+\ex{key-topknot-shine}{%
+\begin{tikzpicture}
+	\pingu[topknot,topknot shine=green]
+\end{tikzpicture}}
+\ex{key-robe}{%
+\begin{tikzpicture}
+	\pingu[robe=teal, right wing wave, left wing hug]
+\end{tikzpicture}}
+\ex{key-robe-fur}{%
+\begin{tikzpicture}
+	\pingu[robe, robe fur]
+\end{tikzpicture}}
+\ex{key-robe-flip}{%
+\begin{tikzpicture}
+	\pingu[robe, robe flip]
+\end{tikzpicture}}
+\ex{key-robe-sleeves}{%
+\begin{tikzpicture}
+	\pingu[robe, robe sleeves=false]
+\end{tikzpicture}}
+\ex{key-robe-trim}{%
+\begin{tikzpicture}
+	\pingu[robe,robe trim=green]
+\end{tikzpicture}}
+\ex{key-robe-hem}{%
+\begin{tikzpicture}
+	\pingu[robe,robe hem=green]
+\end{tikzpicture}}
+\ex{key-robe-hem-height}{%
+\begin{tikzpicture}
+	\pingu[robe,robe hem height=2mm]
+\end{tikzpicture}}
+\ex{key-robe-sash}{%
+\begin{tikzpicture}
+	\pingu[robe,robe sash=green]
+\end{tikzpicture}}
+\ex{key-robe-knot}{%
+\begin{tikzpicture}
+	\pingu[robe,robe knot=green]
+\end{tikzpicture}}
+\ex{key-robe-knot-position}{%
+\begin{tikzpicture}
+	\pingu[robe,robe knot position=0mm]
+\end{tikzpicture}}
+\ex{key-robe-sash-height}{%
+\begin{tikzpicture}
+	\pingu[robe,robe sash height=3mm]
+\end{tikzpicture}}
+\ex{key-robe-sash-raise}{%
+\begin{tikzpicture}
+	\pingu[robe,robe sash raise=.5mm]
+\end{tikzpicture}}
+\ex{key-robe-sleeves-color}{%
+\begin{tikzpicture}
+	\pingu[robe,robe sleeves color=green]
+\end{tikzpicture}}
+\ex{key-robe-cuffs}{%
+\begin{tikzpicture}
+	\pingu[robe,robe cuffs=green]
+\end{tikzpicture}}
+\ex{key-robe-sleeves-length}{%
+\begin{tikzpicture}
+	\pingu[robe,robe sleeves length=4mm]
+\end{tikzpicture}}
+\ex{key-mantle-front}{%
+\begin{tikzpicture}
+	\pingu[mantle front=teal]
+\end{tikzpicture}}
+\ex{key-mantle-front-clasp}{%
+\begin{tikzpicture}
+	\pingu[mantle front, mantle front clasp=teal]
+\end{tikzpicture}}
+\ex{key-mantle-front-trim}{%
+\begin{tikzpicture}
+	\pingu[mantle front,mantle front trim=green]
+\end{tikzpicture}}
+\ex{key-mantle-front-collar}{%
+\begin{tikzpicture}
+	\pingu[mantle front,mantle front collar=green]
+\end{tikzpicture}}
+\ex{key-mantle-front-length}{%
+\begin{tikzpicture}
+	\pingu[mantle front,mantle front length=2mm]
+\end{tikzpicture}}
+\ex{key-water-clan}{%
+\begin{tikzpicture}
+	\pingu[water clan]
+\end{tikzpicture}}
+\ex{key-fire-clan}{%
+\begin{tikzpicture}
+	\pingu[fire clan]
+\end{tikzpicture}}
+\ex{key-earth-clan}{%
+\begin{tikzpicture}
+	\pingu[earth clan]
+\end{tikzpicture}}
+\ex{key-lightning-left}{%
+\begin{tikzpicture}
+	\pingu[lightning left=green]
+\end{tikzpicture}}
+\ex{key-lightning-left-size}{%
+\begin{tikzpicture}
+	\pingu[lightning left, lightning left size=1.6]
+\end{tikzpicture}}
+\ex{key-lightning-left-amount}{%
+\begin{tikzpicture}
+	\pingu[lightning left, lightning left amount=3]
+\end{tikzpicture}}
+\ex{key-lightning-left-position}{%
+\begin{tikzpicture}
+	\pingu[lightning left, lightning left position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}}
+\ex{key-lightning-left-glow}{%
+\begin{tikzpicture}
+	\pingu[lightning left,lightning left glow=.8]
+\end{tikzpicture}}
+\ex{key-lightning-left-glow-color}{%
+\begin{tikzpicture}
+	\pingu[lightning left,lightning left glow color=green]
+\end{tikzpicture}}
+\ex{key-lightning-left-core}{%
+\begin{tikzpicture}
+	\pingu[lightning left,lightning left core=green]
+\end{tikzpicture}}
+\ex{key-lightning-left-forks}{%
+\begin{tikzpicture}
+	\pingu[lightning left,lightning left forks=green]
+\end{tikzpicture}}
+\ex{key-lightning-left-sparks}{%
+\begin{tikzpicture}
+	\pingu[lightning left,lightning left sparks=green]
+\end{tikzpicture}}
+\ex{key-lightning-right}{%
+\begin{tikzpicture}
+	\pingu[lightning right=green]
+\end{tikzpicture}}
+\ex{key-lightning-right-size}{%
+\begin{tikzpicture}
+	\pingu[lightning right, lightning right size=1.6]
+\end{tikzpicture}}
+\ex{key-lightning-right-amount}{%
+\begin{tikzpicture}
+	\pingu[lightning right, lightning right amount=3]
+\end{tikzpicture}}
+\ex{key-lightning-right-position}{%
+\begin{tikzpicture}
+	\pingu[lightning right, lightning right position={10:(2mm,1mm)1.3}]
+\end{tikzpicture}}
+\ex{key-lightning-right-glow}{%
+\begin{tikzpicture}
+	\pingu[lightning right,lightning right glow=.8]
+\end{tikzpicture}}
+\ex{key-lightning-right-glow-color}{%
+\begin{tikzpicture}
+	\pingu[lightning right,lightning right glow color=green]
+\end{tikzpicture}}
+\ex{key-lightning-right-core}{%
+\begin{tikzpicture}
+	\pingu[lightning right,lightning right core=green]
+\end{tikzpicture}}
+\ex{key-lightning-right-forks}{%
+\begin{tikzpicture}
+	\pingu[lightning right,lightning right forks=green]
+\end{tikzpicture}}
+\ex{key-lightning-right-sparks}{%
+\begin{tikzpicture}
+	\pingu[lightning right,lightning right sparks=green]
+\end{tikzpicture}}
+\ex{key-marks-shape-lightning}{%
+\begin{tikzpicture}
+	\pingu[marks, marks shape=lightning, wings wave]
+\end{tikzpicture}}
+\ex{clan-colors}{%
+\begin{tikzpicture}
+	\pingu[water clan=teal]
+	\pingu[air clan=pingu@purple, mantle front=!hide, xshift=3cm]
+	\pingu[fire clan, topknot, topknot emblem, xshift=6cm]
+\end{tikzpicture}}
+\ex{key-air-clan}{%
+\begin{tikzpicture}
+	\pingu[air clan]
+\end{tikzpicture}}
+\ex{key-fire-left-size}{%
+\begin{tikzpicture}
+	\pingu[fire left, fire left size=1.6]
+\end{tikzpicture}}
+\ex{key-fire-left-amount}{%
+\begin{tikzpicture}
+	\pingu[fire left, fire left amount=4]
+\end{tikzpicture}}
+\ex{key-fire-left-glow-color}{%
+\begin{tikzpicture}
+	\pingu[fire left,fire left glow color=green]
+\end{tikzpicture}}
+\ex{key-fire-right-size}{%
+\begin{tikzpicture}
+	\pingu[fire right, fire right size=1.6]
+\end{tikzpicture}}
+\ex{key-fire-right-amount}{%
+\begin{tikzpicture}
+	\pingu[fire right, fire right amount=4]
+\end{tikzpicture}}
+\ex{key-fire-right-glow-color}{%
+\begin{tikzpicture}
+	\pingu[fire right,fire right glow color=green]
+\end{tikzpicture}}
+\ex{key-water-left-size}{%
+\begin{tikzpicture}
+	\pingu[water left, water left size=1.6]
+\end{tikzpicture}}
+\ex{key-water-left-amount}{%
+\begin{tikzpicture}
+	\pingu[water left, water left amount=4]
+\end{tikzpicture}}
+\ex{key-water-left-glow-color}{%
+\begin{tikzpicture}
+	\pingu[water left,water left glow color=green]
+\end{tikzpicture}}
+\ex{key-water-right-size}{%
+\begin{tikzpicture}
+	\pingu[water right, water right size=1.6]
+\end{tikzpicture}}
+\ex{key-water-right-amount}{%
+\begin{tikzpicture}
+	\pingu[water right, water right amount=4]
+\end{tikzpicture}}
+\ex{key-water-right-glow-color}{%
+\begin{tikzpicture}
+	\pingu[water right,water right glow color=green]
+\end{tikzpicture}}
+\ex{key-earth-left-size}{%
+\begin{tikzpicture}
+	\pingu[earth left, earth left size=1.6]
+\end{tikzpicture}}
+\ex{key-earth-left-amount}{%
+\begin{tikzpicture}
+	\pingu[earth left, earth left amount=4]
+\end{tikzpicture}}
+\ex{key-earth-left-glow-color}{%
+\begin{tikzpicture}
+	\pingu[earth left,earth left glow color=green]
+\end{tikzpicture}}
+\ex{key-earth-right-size}{%
+\begin{tikzpicture}
+	\pingu[earth right, earth right size=1.6]
+\end{tikzpicture}}
+\ex{key-earth-right-amount}{%
+\begin{tikzpicture}
+	\pingu[earth right, earth right amount=4]
+\end{tikzpicture}}
+\ex{key-earth-right-glow-color}{%
+\begin{tikzpicture}
+	\pingu[earth right,earth right glow color=green]
+\end{tikzpicture}}
+\ex{key-air-left-size}{%
+\begin{tikzpicture}
+	\pingu[air left, air left size=1.6]
+\end{tikzpicture}}
+\ex{key-air-left-amount}{%
+\begin{tikzpicture}
+	\pingu[air left, air left amount=4]
+\end{tikzpicture}}
+\ex{key-air-left-glow-color}{%
+\begin{tikzpicture}
+	\pingu[air left,air left glow color=green]
+\end{tikzpicture}}
+\ex{key-air-right-size}{%
+\begin{tikzpicture}
+	\pingu[air right, air right size=1.6]
+\end{tikzpicture}}
+\ex{key-air-right-amount}{%
+\begin{tikzpicture}
+	\pingu[air right, air right amount=4]
+\end{tikzpicture}}
+\ex{key-air-right-glow-color}{%
+\begin{tikzpicture}
+	\pingu[air right,air right glow color=green]
+\end{tikzpicture}}
+\ex{key-trail-left}{%
+\begin{tikzpicture}
+	\pingu[trail left=teal, left wing push]
+\end{tikzpicture}}
+\ex{key-trail-left-glow}{%
+\begin{tikzpicture}
+	\pingu[trail left, trail left glow, left wing arch]
+\end{tikzpicture}}
+\ex{key-trail-left-flip}{%
+\begin{tikzpicture}
+	\pingu[trail left, trail left flip, left wing stretch]
+\end{tikzpicture}}
+\ex{key-trail-left-amount}{%
+\begin{tikzpicture}
+	\pingu[trail left,trail left amount=5]
+\end{tikzpicture}}
+\ex{key-trail-left-length}{%
+\begin{tikzpicture}
+	\pingu[trail left,trail left length=110]
+\end{tikzpicture}}
+\ex{key-trail-left-width}{%
+\begin{tikzpicture}
+	\pingu[trail left,trail left width=1.2mm]
+\end{tikzpicture}}
+\ex{key-trail-left-gap}{%
+\begin{tikzpicture}
+	\pingu[trail left,trail left gap=1.2mm]
+\end{tikzpicture}}
+\ex{key-trail-left-radius}{%
+\begin{tikzpicture}
+	\pingu[trail left,trail left radius=2mm]
+\end{tikzpicture}}
+\ex{key-trail-left-opacity}{%
+\begin{tikzpicture}
+	\pingu[trail left,trail left opacity=.5]
+\end{tikzpicture}}
+\ex{key-trail-right}{%
+\begin{tikzpicture}
+	\pingu[trail right=teal, right wing push]
+\end{tikzpicture}}
+\ex{key-trail-right-glow}{%
+\begin{tikzpicture}
+	\pingu[trail right, trail right glow, right wing arch]
+\end{tikzpicture}}
+\ex{key-trail-right-flip}{%
+\begin{tikzpicture}
+	\pingu[trail right, trail right flip, right wing stretch]
+\end{tikzpicture}}
+\ex{key-trail-right-amount}{%
+\begin{tikzpicture}
+	\pingu[trail right,trail right amount=5]
+\end{tikzpicture}}
+\ex{key-trail-right-length}{%
+\begin{tikzpicture}
+	\pingu[trail right,trail right length=110]
+\end{tikzpicture}}
+\ex{key-trail-right-width}{%
+\begin{tikzpicture}
+	\pingu[trail right,trail right width=1.2mm]
+\end{tikzpicture}}
+\ex{key-trail-right-gap}{%
+\begin{tikzpicture}
+	\pingu[trail right,trail right gap=1.2mm]
+\end{tikzpicture}}
+\ex{key-trail-right-radius}{%
+\begin{tikzpicture}
+	\pingu[trail right,trail right radius=2mm]
+\end{tikzpicture}}
+\ex{key-trail-right-opacity}{%
+\begin{tikzpicture}
+	\pingu[trail right,trail right opacity=.5]
+\end{tikzpicture}}
+\ex{key-wind-swirl}{%
+\begin{tikzpicture}
+	\pingu[wind swirl=teal]
+\end{tikzpicture}}
+\ex{key-wind-swirl-flip}{%
+\begin{tikzpicture}
+	\pingu[wind swirl, wind swirl flip, wings wave]
+\end{tikzpicture}}
+\ex{key-wind-swirl-glow}{%
+\begin{tikzpicture}
+	\pingu[wind swirl, wind swirl glow, air clan]
+\end{tikzpicture}}
+\ex{key-wind-swirl-leaves}{%
+\begin{tikzpicture}
+	\pingu[wind swirl, wind swirl leaves, wings wave]
+\end{tikzpicture}}
+\ex{key-wind-swirl-second}{%
+\begin{tikzpicture}
+	\pingu[wind swirl, wind swirl second=green]
+\end{tikzpicture}}
+\ex{key-wind-swirl-back}{%
+\begin{tikzpicture}
+	\pingu[wind swirl, wind swirl back=green]
+\end{tikzpicture}}
+\ex{key-wind-swirl-size}{%
+\begin{tikzpicture}
+	\pingu[wind swirl, wind swirl size=1.2]
+\end{tikzpicture}}
+\ex{key-wind-swirl-height}{%
+\begin{tikzpicture}
+	\pingu[wind swirl, wind swirl height=.8]
+\end{tikzpicture}}
+\ex{key-wind-swirl-raise}{%
+\begin{tikzpicture}
+	\pingu[wind swirl, wind swirl raise=3mm]
+\end{tikzpicture}}
+\ex{key-wind-swirl-opacity}{%
+\begin{tikzpicture}
+	\pingu[wind swirl, wind swirl opacity=.7]
+\end{tikzpicture}}
+\ex{key-trail-left-motion-up}{%
+\begin{tikzpicture}
+	\pingu[trail left, trail left motion=up]
+\end{tikzpicture}}
+\ex{key-trail-left-motion-down}{%
+\begin{tikzpicture}
+	\pingu[trail left, trail left motion=down]
+\end{tikzpicture}}
+\ex{key-trail-left-motion-left}{%
+\begin{tikzpicture}
+	\pingu[trail left, trail left motion=left]
+\end{tikzpicture}}
+\ex{key-trail-left-motion-right}{%
+\begin{tikzpicture}
+	\pingu[trail left, trail left motion=right]
+\end{tikzpicture}}
+\ex{key-trail-right-motion-up}{%
+\begin{tikzpicture}
+	\pingu[trail right, trail right motion=up]
+\end{tikzpicture}}
+\ex{key-trail-right-motion-down}{%
+\begin{tikzpicture}
+	\pingu[trail right, trail right motion=down]
+\end{tikzpicture}}
+\ex{key-trail-right-motion-left}{%
+\begin{tikzpicture}
+	\pingu[trail right, trail right motion=left]
+\end{tikzpicture}}
+\ex{key-trail-right-motion-right}{%
+\begin{tikzpicture}
+	\pingu[trail right, trail right motion=right]
+\end{tikzpicture}}
+\ex{key-water-left-shape}{%
+\begin{tikzpicture}
+	\pingu[water left, water left shape=ball, left wing bend]
+\end{tikzpicture}}
+\ex{key-water-right-shape}{%
+\begin{tikzpicture}
+	\pingu[water right, water right shape=ball, right wing bend]
+\end{tikzpicture}}
+\ex{key-water-curl}{%
+\begin{tikzpicture}
+	\pingu[water curl=teal, wings bend]
+\end{tikzpicture}}
+\ex{key-water-curl-glow}{%
+\begin{tikzpicture}
+	\pingu[water curl, water curl glow, water clan]
+\end{tikzpicture}}
+\ex{key-water-curl-flip}{%
+\begin{tikzpicture}
+	\pingu[water curl, water curl flip, wings wave]
+\end{tikzpicture}}
+\ex{key-water-curl-stream}{%
+\begin{tikzpicture}
+	\pingu[water curl, water curl stream=green]
+\end{tikzpicture}}
+\ex{key-water-curl-foam}{%
+\begin{tikzpicture}
+	\pingu[water curl, water curl foam=green]
+\end{tikzpicture}}
+\ex{key-water-curl-drops}{%
+\begin{tikzpicture}
+	\pingu[water curl, water curl drops=green]
+\end{tikzpicture}}
+\ex{key-water-curl-size}{%
+\begin{tikzpicture}
+	\pingu[water curl, water curl size=.8]
+\end{tikzpicture}}
+\ex{key-water-curl-raise}{%
+\begin{tikzpicture}
+	\pingu[water curl, water curl raise=3mm]
+\end{tikzpicture}}
+\ex{key-water-curl-opacity}{%
+\begin{tikzpicture}
+	\pingu[water curl, water curl opacity=.7]
+\end{tikzpicture}}
+\ex{key-earth-moss}{%
+\begin{tikzpicture}
+	\pingu[earth moss=!hide, earth floor, earth left, left wing wave]
+\end{tikzpicture}}
+\ex{key-earth-aura-moss}{%
+\begin{tikzpicture}
+	\pingu[earth aura, earth aura moss=pingu@yellow, wings arch]
+\end{tikzpicture}}
+\ex{key-earth-floor-moss}{%
+\begin{tikzpicture}
+	\pingu[earth floor, earth floor moss=pingu@yellow, wings wave]
+\end{tikzpicture}}
+\ex{key-fire-aura}{%
+\begin{tikzpicture}
+	\pingu[fire aura=teal, wings wave]
+\end{tikzpicture}}
+\ex{key-fire-aura-glow}{%
+\begin{tikzpicture}
+	\pingu[fire aura, fire aura glow, wings wave]
+\end{tikzpicture}}
+\ex{key-fire-aura-second}{%
+\begin{tikzpicture}
+	\pingu[fire aura, fire aura second=green]
+\end{tikzpicture}}
+\ex{key-fire-aura-third}{%
+\begin{tikzpicture}
+	\pingu[fire aura, fire aura third=green]
+\end{tikzpicture}}
+\ex{key-fire-aura-sparks}{%
+\begin{tikzpicture}
+	\pingu[fire aura, fire aura sparks=green]
+\end{tikzpicture}}
+\ex{key-fire-aura-size}{%
+\begin{tikzpicture}
+	\pingu[fire aura, fire aura size=.8]
+\end{tikzpicture}}
+\ex{key-fire-aura-height}{%
+\begin{tikzpicture}
+	\pingu[fire aura, fire aura height=1.3]
+\end{tikzpicture}}
+\ex{key-fire-aura-raise}{%
+\begin{tikzpicture}
+	\pingu[fire aura, fire aura raise=2mm]
+\end{tikzpicture}}
+\ex{key-fire-aura-opacity}{%
+\begin{tikzpicture}
+	\pingu[fire aura, fire aura opacity=.7]
+\end{tikzpicture}}
+\ex{key-fire-aura-flip}{%
+\begin{tikzpicture}
+	\pingu[fire aura, fire aura flip]
+\end{tikzpicture}}
+\ex{key-water-aura}{%
+\begin{tikzpicture}
+	\pingu[water aura=teal, wings wave]
+\end{tikzpicture}}
+\ex{key-water-aura-glow}{%
+\begin{tikzpicture}
+	\pingu[water aura, water aura glow, wings wave]
+\end{tikzpicture}}
+\ex{key-water-aura-second}{%
+\begin{tikzpicture}
+	\pingu[water aura, water aura second=green]
+\end{tikzpicture}}
+\ex{key-water-aura-third}{%
+\begin{tikzpicture}
+	\pingu[water aura, water aura third=green]
+\end{tikzpicture}}
+\ex{key-water-aura-sparks}{%
+\begin{tikzpicture}
+	\pingu[water aura, water aura sparks=green]
+\end{tikzpicture}}
+\ex{key-water-aura-size}{%
+\begin{tikzpicture}
+	\pingu[water aura, water aura size=.8]
+\end{tikzpicture}}
+\ex{key-water-aura-height}{%
+\begin{tikzpicture}
+	\pingu[water aura, water aura height=1.3]
+\end{tikzpicture}}
+\ex{key-water-aura-raise}{%
+\begin{tikzpicture}
+	\pingu[water aura, water aura raise=2mm]
+\end{tikzpicture}}
+\ex{key-water-aura-opacity}{%
+\begin{tikzpicture}
+	\pingu[water aura, water aura opacity=.7]
+\end{tikzpicture}}
+\ex{key-water-aura-flip}{%
+\begin{tikzpicture}
+	\pingu[water aura, water aura flip]
+\end{tikzpicture}}
+\ex{key-fire-floor}{%
+\begin{tikzpicture}
+	\pingu[fire floor=teal, wings bend]
+\end{tikzpicture}}
+\ex{key-fire-floor-glow}{%
+\begin{tikzpicture}
+	\pingu[fire floor, fire floor glow, wings bend]
+\end{tikzpicture}}
+\ex{key-fire-floor-second}{%
+\begin{tikzpicture}
+	\pingu[fire floor, fire floor second=green]
+\end{tikzpicture}}
+\ex{key-fire-floor-third}{%
+\begin{tikzpicture}
+	\pingu[fire floor, fire floor third=green]
+\end{tikzpicture}}
+\ex{key-fire-floor-sparks}{%
+\begin{tikzpicture}
+	\pingu[fire floor, fire floor sparks=green]
+\end{tikzpicture}}
+\ex{key-fire-floor-size}{%
+\begin{tikzpicture}
+	\pingu[fire floor, fire floor size=.8]
+\end{tikzpicture}}
+\ex{key-fire-floor-height}{%
+\begin{tikzpicture}
+	\pingu[fire floor, fire floor height=1.3]
+\end{tikzpicture}}
+\ex{key-fire-floor-raise}{%
+\begin{tikzpicture}
+	\pingu[fire floor, fire floor raise=2mm]
+\end{tikzpicture}}
+\ex{key-fire-floor-opacity}{%
+\begin{tikzpicture}
+	\pingu[fire floor, fire floor opacity=.7]
+\end{tikzpicture}}
+\ex{key-fire-floor-flip}{%
+\begin{tikzpicture}
+	\pingu[fire floor, fire floor flip]
+\end{tikzpicture}}
+\ex{key-water-floor}{%
+\begin{tikzpicture}
+	\pingu[water floor=teal, wings stretch]
+\end{tikzpicture}}
+\ex{key-water-floor-glow}{%
+\begin{tikzpicture}
+	\pingu[water floor, water floor glow, wings stretch]
+\end{tikzpicture}}
+\ex{key-water-floor-second}{%
+\begin{tikzpicture}
+	\pingu[water floor, water floor second=green]
+\end{tikzpicture}}
+\ex{key-water-floor-third}{%
+\begin{tikzpicture}
+	\pingu[water floor, water floor third=green]
+\end{tikzpicture}}
+\ex{key-water-floor-sparks}{%
+\begin{tikzpicture}
+	\pingu[water floor, water floor sparks=green]
+\end{tikzpicture}}
+\ex{key-water-floor-size}{%
+\begin{tikzpicture}
+	\pingu[water floor, water floor size=.8]
+\end{tikzpicture}}
+\ex{key-water-floor-height}{%
+\begin{tikzpicture}
+	\pingu[water floor, water floor height=1.3]
+\end{tikzpicture}}
+\ex{key-water-floor-raise}{%
+\begin{tikzpicture}
+	\pingu[water floor, water floor raise=2mm]
+\end{tikzpicture}}
+\ex{key-water-floor-opacity}{%
+\begin{tikzpicture}
+	\pingu[water floor, water floor opacity=.7]
+\end{tikzpicture}}
+\ex{key-water-floor-flip}{%
+\begin{tikzpicture}
+	\pingu[water floor, water floor flip]
+\end{tikzpicture}}
+\ex{key-air-floor}{%
+\begin{tikzpicture}
+	\pingu[air floor=teal, air clan]
+\end{tikzpicture}}
+\ex{key-air-floor-glow}{%
+\begin{tikzpicture}
+	\pingu[air floor, air floor glow, air clan]
+\end{tikzpicture}}
+\ex{key-air-floor-second}{%
+\begin{tikzpicture}
+	\pingu[air floor, air floor second=green]
+\end{tikzpicture}}
+\ex{key-air-floor-third}{%
+\begin{tikzpicture}
+	\pingu[air floor, air floor third=green]
+\end{tikzpicture}}
+\ex{key-air-floor-sparks}{%
+\begin{tikzpicture}
+	\pingu[air floor, air floor sparks=green]
+\end{tikzpicture}}
+\ex{key-air-floor-size}{%
+\begin{tikzpicture}
+	\pingu[air floor, air floor size=.8]
+\end{tikzpicture}}
+\ex{key-air-floor-height}{%
+\begin{tikzpicture}
+	\pingu[air floor, air floor height=1.3]
+\end{tikzpicture}}
+\ex{key-air-floor-raise}{%
+\begin{tikzpicture}
+	\pingu[air floor, air floor raise=2mm]
+\end{tikzpicture}}
+\ex{key-air-floor-opacity}{%
+\begin{tikzpicture}
+	\pingu[air floor, air floor opacity=.7]
+\end{tikzpicture}}
+\ex{key-air-floor-flip}{%
+\begin{tikzpicture}
+	\pingu[air floor, air floor flip]
+\end{tikzpicture}}
+\ex{key-earth-floor}{%
+\begin{tikzpicture}
+	\pingu[earth floor=teal, earth clan]
+\end{tikzpicture}}
+\ex{key-earth-floor-glow}{%
+\begin{tikzpicture}
+	\pingu[earth floor, earth floor glow, earth clan]
+\end{tikzpicture}}
+\ex{key-earth-floor-second}{%
+\begin{tikzpicture}
+	\pingu[earth floor, earth floor second=green]
+\end{tikzpicture}}
+\ex{key-earth-floor-third}{%
+\begin{tikzpicture}
+	\pingu[earth floor, earth floor third=green]
+\end{tikzpicture}}
+\ex{key-earth-floor-sparks}{%
+\begin{tikzpicture}
+	\pingu[earth floor, earth floor sparks=green]
+\end{tikzpicture}}
+\ex{key-earth-floor-size}{%
+\begin{tikzpicture}
+	\pingu[earth floor, earth floor size=.8]
+\end{tikzpicture}}
+\ex{key-earth-floor-height}{%
+\begin{tikzpicture}
+	\pingu[earth floor, earth floor height=1.3]
+\end{tikzpicture}}
+\ex{key-earth-floor-raise}{%
+\begin{tikzpicture}
+	\pingu[earth floor, earth floor raise=2mm]
+\end{tikzpicture}}
+\ex{key-earth-floor-opacity}{%
+\begin{tikzpicture}
+	\pingu[earth floor, earth floor opacity=.7]
+\end{tikzpicture}}
+\ex{key-earth-floor-flip}{%
+\begin{tikzpicture}
+	\pingu[earth floor, earth floor flip]
+\end{tikzpicture}}
+\ex{key-earth-aura}{%
+\begin{tikzpicture}
+	\pingu[earth aura=teal, wings arch]
+\end{tikzpicture}}
+\ex{key-earth-aura-glow}{%
+\begin{tikzpicture}
+	\pingu[earth aura, earth aura glow, wings arch]
+\end{tikzpicture}}
+\ex{key-earth-aura-second}{%
+\begin{tikzpicture}
+	\pingu[earth aura, earth aura second=green]
+\end{tikzpicture}}
+\ex{key-earth-aura-third}{%
+\begin{tikzpicture}
+	\pingu[earth aura, earth aura third=green]
+\end{tikzpicture}}
+\ex{key-earth-aura-sparks}{%
+\begin{tikzpicture}
+	\pingu[earth aura, earth aura sparks=green]
+\end{tikzpicture}}
+\ex{key-earth-aura-size}{%
+\begin{tikzpicture}
+	\pingu[earth aura, earth aura size=.8]
+\end{tikzpicture}}
+\ex{key-earth-aura-height}{%
+\begin{tikzpicture}
+	\pingu[earth aura, earth aura height=1.3]
+\end{tikzpicture}}
+\ex{key-earth-aura-raise}{%
+\begin{tikzpicture}
+	\pingu[earth aura, earth aura raise=2mm]
+\end{tikzpicture}}
+\ex{key-earth-aura-opacity}{%
+\begin{tikzpicture}
+	\pingu[earth aura, earth aura opacity=.7]
+\end{tikzpicture}}
+\ex{key-earth-aura-flip}{%
+\begin{tikzpicture}
+	\pingu[earth aura, earth aura flip]
+\end{tikzpicture}}
+\ex{key-lightning-aura}{%
+\begin{tikzpicture}
+	\pingu[lightning aura=teal, wings bend]
+\end{tikzpicture}}
+\ex{key-lightning-aura-glow}{%
+\begin{tikzpicture}
+	\pingu[lightning aura, lightning aura glow, wings bend]
+\end{tikzpicture}}
+\ex{key-lightning-aura-second}{%
+\begin{tikzpicture}
+	\pingu[lightning aura, lightning aura second=green]
+\end{tikzpicture}}
+\ex{key-lightning-aura-third}{%
+\begin{tikzpicture}
+	\pingu[lightning aura, lightning aura third=green]
+\end{tikzpicture}}
+\ex{key-lightning-aura-sparks}{%
+\begin{tikzpicture}
+	\pingu[lightning aura, lightning aura sparks=green]
+\end{tikzpicture}}
+\ex{key-lightning-aura-size}{%
+\begin{tikzpicture}
+	\pingu[lightning aura, lightning aura size=.8]
+\end{tikzpicture}}
+\ex{key-lightning-aura-height}{%
+\begin{tikzpicture}
+	\pingu[lightning aura, lightning aura height=1.3]
+\end{tikzpicture}}
+\ex{key-lightning-aura-raise}{%
+\begin{tikzpicture}
+	\pingu[lightning aura, lightning aura raise=2mm]
+\end{tikzpicture}}
+\ex{key-lightning-aura-opacity}{%
+\begin{tikzpicture}
+	\pingu[lightning aura, lightning aura opacity=.7]
+\end{tikzpicture}}
+\ex{key-lightning-aura-flip}{%
+\begin{tikzpicture}
+	\pingu[lightning aura, lightning aura flip]
+\end{tikzpicture}}
+\ex{key-water-arch}{%
+\begin{tikzpicture}
+	\pingu[water arch=teal, wings arch]
+\end{tikzpicture}}
+\ex{key-water-arch-height}{%
+\begin{tikzpicture}
+	\pingu[water arch, water arch height=11mm, wings wave]
+\end{tikzpicture}}
+\ex{key-water-arch-glow}{%
+\begin{tikzpicture}
+	\pingu[water arch, water arch glow, wings push]
+\end{tikzpicture}}
+\ex{key-water-arch-stream}{%
+\begin{tikzpicture}
+	\pingu[water arch,water arch stream=green]
+\end{tikzpicture}}
+\ex{key-water-arch-foam}{%
+\begin{tikzpicture}
+	\pingu[water arch,water arch foam=green]
+\end{tikzpicture}}
+\ex{key-water-arch-drops}{%
+\begin{tikzpicture}
+	\pingu[water arch,water arch drops=green]
+\end{tikzpicture}}
+\ex{key-water-arch-width}{%
+\begin{tikzpicture}
+	\pingu[water arch,water arch width=5mm]
+\end{tikzpicture}}
+\ex{key-water-arch-spread}{%
+\begin{tikzpicture}
+	\pingu[water arch,water arch spread=9mm]
+\end{tikzpicture}}
+\ex{key-water-arch-lean}{%
+\begin{tikzpicture}
+	\pingu[water arch,water arch lean=4mm]
+\end{tikzpicture}}
+\ex{key-water-arch-opacity}{%
+\begin{tikzpicture}
+	\pingu[water arch,water arch opacity=.7]
+\end{tikzpicture}}
+\ex{key-water-arch-behind}{%
+\begin{tikzpicture}
+	\pingu[water arch,water arch behind]
+\end{tikzpicture}}
+\ex{key-marks-lines}{%
+\begin{tikzpicture}
+	\pingu[marks, marks lines, marks cheeks, wings push]
+\end{tikzpicture}}
+\ex{key-marks-lines-color}{%
+\begin{tikzpicture}
+	\pingu[marks, marks lines, marks lines color=pingu@yellow, marks glow=pingu@yellow, wings arch]
+\end{tikzpicture}}
+\ex{key-marks-lines-width}{%
+\begin{tikzpicture}
+	\pingu[marks,marks lines width=.7mm]
+\end{tikzpicture}}
+\ex{elements}{%
+\begin{tikzpicture}
+  \pingu[name=tavi, body type=legacy, water clan, topknot, marks=pingu@blue!45!pingu@white, marks wings=false, wings bend, eyes shiny, blush, bill smile, water curl]
+  \pingu[name=cinda, xshift=7.4cm, body type=legacy, fire clan, topknot, topknot ribbon ends, topknot pin, topknot emblem, right wing guard, left wing bend, eyes angry,
+    fire floor, fire left, fire left amount=5, fire left size=1.2, trail left=pingu@yellow!45!pingu@red, trail left motion=up, trail left length=85]
+  \pingu[name=boulder, yshift=-6cm, body type=legacy, earth clan, conical hat=pingu@bronze!52!pingu@white, beads, left wing push, right wing wave,
+    earth floor, earth left, earth left amount=3, earth right, earth right size=1.4, trail left, trail left motion=up, trail left length=70, trail right, trail right motion=up, trail right length=70]
+  \pingu[name=whisp, xshift=7.4cm, yshift=-6cm, body type=legacy, air clan, beads=pingu@yellow!80!pingu@bronze, beads pendant=pingu@green!60!pingu@blue, left eye wink, right wing hug, left wing wave,
+    wind swirl, wind swirl leaves, fan left=pingu@blue!75!pingu@white, ring staff right, ring staff right gem=pingu@green!60!pingu@blue, 
+    marks=pingu@yellow!75!pingu@white, marks cheeks, marks lines, marks glow]
+\end{tikzpicture}}
 \end{document}

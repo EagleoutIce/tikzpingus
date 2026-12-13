@@ -22,6 +22,8 @@ test('the keys of an item come with it', () => {
   assert.deepEqual(item('medal').texts, ['medal text']);
   assert.ok(item('lightsaber left').flags.includes('lightsaber left glow') && item('tie').flags.includes('tie dots') && item('halo').positions!.includes('halo position'));
   assert.equal(keys.ids.icecreamleft, 'ice cream left');
+  const wings = parts.find((part) => part.name === 'left wing')!.styles['left wing'];
+  for (const wing of ['wave', 'stretch', 'push', 'arch', 'bend', 'guard']) assert.ok(wings.includes(wing), wing);
   for (const part of parts) for (const values of Object.values(part.styles)) assert.ok(values.length > 1 && values.includes('normal'), part.name);
 });
 

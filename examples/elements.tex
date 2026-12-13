@@ -1,0 +1,22 @@
+\errorcontextlines 999999
+\documentclass{article}
+\makeatletter\def\input@path{{../tex/}}\makeatother
+\usepackage[glows]{tikzpingus}
+\usepackage[active, tightpage]{preview}
+\setlength\PreviewBorder{4mm}
+
+% Four friends, one for each element: Tavi (water), Cinda (fire), Boulder (earth) and Whisp (air).
+\begin{document}
+\begin{preview}
+\begin{tikzpicture}
+  \pingu[name=tavi, body type=legacy, water clan, topknot, marks=pingu@blue!45!pingu@white, marks wings=false, wings bend, eyes shiny, blush, bill smile, water curl]
+  \pingu[name=cinda, xshift=7.4cm, body type=legacy, fire clan, topknot, topknot ribbon ends, topknot pin, topknot emblem, right wing guard, left wing bend, eyes angry,
+    fire floor, fire left, fire left amount=5, fire left size=1.2, trail left=pingu@yellow!45!pingu@red, trail left motion=up, trail left length=85]
+  \pingu[name=boulder, yshift=-6cm, body type=legacy, earth clan, conical hat=pingu@bronze!52!pingu@white, beads, left wing push, right wing wave,
+    earth floor, earth left, earth left amount=3, earth right, earth right size=1.4, trail left, trail left motion=up, trail left length=70, trail right, trail right motion=up, trail right length=70]
+  \pingu[name=whisp, xshift=7.4cm, yshift=-6cm, body type=legacy, air clan, beads=pingu@yellow!80!pingu@bronze, beads pendant=pingu@green!60!pingu@blue, left eye wink, right wing hug, left wing wave,
+    wind swirl, wind swirl leaves, fan left=pingu@blue!75!pingu@white, ring staff right, ring staff right gem=pingu@green!60!pingu@blue, 
+    marks=pingu@yellow!75!pingu@white, marks cheeks, marks lines, marks glow]
+\end{tikzpicture}
+\end{preview}
+\end{document}

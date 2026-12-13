@@ -6,22 +6,22 @@ export type Settings = { colors: string[]; flags: string[]; texts: string[]; num
 export type Item = Settings & { key: string };
 export type Part = { name: string; styles: Record<string, string[]>; items: Item[]; own: Settings };
 
-const WINGS = 'ice cream, lollipop, flower, present, flag, pride flag, german flag, sign post, snowball, basket, fish, magnifier, microphone, ' +
+const WINGS = 'fire, water, earth, air, lightning, trail, fan, ring staff, ice cream, lollipop, flower, present, flag, pride flag, german flag, sign post, snowball, basket, fish, magnifier, microphone, ' +
   'guitar, drum stick, laptop, vr-controller, broom, hammer, plank, cane, staff, hand cast, devil fork, sword, lightsaber, light-staff, horse';
 const wing = (side: string) => WINGS.replace(/[^,]+/g, (key) => `${key.trim()} ${side}`);
 // which styles, settings and items belong to a part
 const PARTS: [name: string, styles: string, settings: string, items: string][] = [
-  ['presets', '', '', ':ghost, :ghost glow, :ghost parts, :devil, :mix, :fill, :line, :toast, :back'],
+  ['presets', '', '', ':ghost, :ghost glow, :ghost parts, :devil, :mix, :fill, :line, :toast, :back, earth moss, water clan, fire clan, earth clan, air clan'],
   ['head', 'hairstyle', 'body head, hairs color', 'hat, strawhat, cap, detective cap, conical hat, construction helmet, graduate, wool hat, ' +
     'deer hat, santa hat, witch hat, pumpkin-hat, jack o lantern, cake-hat, crown, princess crown, mitra, space helmet, bunny ears, ' +
-    'devil horns, halo, head band, headphone'],
+    'devil horns, halo, head band, headphone, topknot, marks'],
   ['eyes', 'eyes, left eye, right eye', 'eyes color, eyes second color', 'blush, glasses, sun glasses, glasses round, sun glasses round, vr-headset, ' +
     'eye patch left, eye patch right, monocle left, monocle right, eye frame'],
   ['bill', 'bill', 'bill color, bill above', 'santa beard, mask, vampire teeth'],
-  ['neck', '', '', 'scarf, tie, bow tie, medal, gold medal, silver medal, bronze medal, rectmedal'],
+  ['neck', '', '', 'scarf, tie, bow tie, medal, gold medal, silver medal, bronze medal, rectmedal, beads'],
   ['left wing', 'left wing', 'left wing color, left wing item flip, left wing item angle', wing('left')],
   ['right wing', 'right wing', 'right wing color, right wing item flip, right wing item angle', wing('right')],
-  ['body', 'body type, size', 'body, body front, belly text', 'heart, shirt, second shirt, pants, belt, cloak, cape, sheriff star, devil wings, ' +
+  ['body', 'body type, size', 'body, body front, belly text', 'heart, shirt, second shirt, pants, belt, cloak, cape, robe, mantle front, water arch, water curl, wind swirl, fire aura, water aura, fire floor, water floor, air floor, earth floor, earth aura, lightning aura, sheriff star, devil wings, ' +
     'glow, cup, drums, banner, bee, rook, on horse, horse behind'],
   ['feet', 'feet', 'feet color, feet front', 'shoes, sneaker, flip-flops'],
 ];
@@ -32,7 +32,11 @@ export const isText = (key: string) => /( text| star content)$|^(banner|says)$|^
 const NO_COLOR = /^:(ghost|line|toast|back)|^(pride|german) flag/;
 
 export function readKeys(sty: string) {
-  const text = sty.replace(/\\@lr\\space\s?/g, '§ ').replace(/\\@lr/g, '§');
+  // the effects (fire aura, ...) have the same keys, a command of the package creates them
+  const effect = sty.match(/\\def\\pingu@create@effect[^{]*\{([\s\S]*?)\n% #1 layer/)?.[1] ?? '';
+  const effects = Array.from(sty.matchAll(/^\\pingu@create@effect\{(\w+)\}\{([\w ]+)\}\{([^}]*)\}/gm), ([, id, name, color]) =>
+    effect.replaceAll('##1', '\0').replaceAll('#1', id).replaceAll('#2', name).replaceAll('#3', color).replaceAll('\0', '#1'));
+  const text = [sty, ...effects].join('\n').replace(/\\@lr\\space\s?/g, '§ ').replace(/\\@lr/g, '§');
   const both = (key: string) => key.includes('§') ? [key.replaceAll('§', 'left'), key.replaceAll('§', 'right')] : [key];
   const pairs = (pattern: RegExp) => Array.from(text.matchAll(pattern)).flatMap(([, key, value]) => both(key.trim()).map((k, i) => [k, both(value.trim())[i] ?? value.trim()]));
   const find = (pattern: RegExp) => [...new Set(Array.from(text.matchAll(pattern), (m) => m[1].trim()).flatMap(both))];
@@ -53,7 +57,8 @@ export function readKeys(sty: string) {
     // where a hat sits: <angle>:(<x>,<y>){<scale>}, the last one is the default
     positions: Object.fromEntries(Array.from(text.matchAll(/([a-z][\w -]* position)\s*=\s*\{(-?[\d.]+:\(-?[\d.]+(?:mm|cm)?,-?[\d.]+(?:mm|cm)?\)\{?[\d.]+\}?)\}/g), (m) => [m[1].trim(), m[2]])),
     texts: find(/(?:^|,)[ \t]*([\w§ -]+ (?:text|star content))\/\.code/gm),
-    styles: (name: string) => [...new Set(Array.from(sty.matchAll(RegExp(String.raw`^\\@?pingu@${name}\{([\w -]+)\}`, 'gm')), (m) => m[1]))],
+    // wings with a bend have their own command
+    styles: (name: string) => [...new Set(Array.from(sty.matchAll(RegExp(String.raw`^\\@?pingu@${name.replace('wings@s', 'wings@(?:s|curved)')}\{([\w -]+)\}`, 'gm')), (m) => m[1]))],
   };
 }
 
@@ -256,6 +261,10 @@ export const OUTFITS: Record<string, Record<string, string>> = {
   winter: { ...L, eyes: 'shiny', blush: '', 'wool hat': '', scarf: '', 'snowball left': '' },
   beach: { ...L, strawhat: '', 'sun glasses': '', 'flip-flops': '', 'ice cream left': '' },
   devil: { ...L, eyes: 'devil', ':devil': '', 'devil wings': '', 'devil fork left': '' },
+  'water clan': { eyes: 'shiny', 'water clan': '', topknot: '', 'left wing': 'bend', 'right wing': 'bend', 'water curl': '' },
+  'fire clan': { eyes: 'angry', 'fire clan': '', topknot: '', 'topknot emblem': '', 'left wing': 'bend', 'right wing': 'guard', 'fire left': '', 'fire floor': '' },
+  'earth clan': { 'earth clan': '', 'conical hat': '', 'left wing': 'wave', 'earth left': '' },
+  'air clan': { eyes: 'wink', 'air clan': '', beads: '', marks: '', 'left wing': 'raise', 'air left': '' },
   ghost: { ...L, eyes: 'shiny', ':ghost': '', halo: '', 'left wing': 'raise', 'right wing': 'raise' },
 };
 
