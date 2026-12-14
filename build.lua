@@ -27,13 +27,21 @@ packageversion = newmajortag .. math.floor(newsubtag)
 packagedate = os.date("!%Y-%m-%d")
 -- packagedate = "2020-01-02"
 
+-- stops if a command fails, otherwise the release gets tagged without it
+local function run_or_stop(cmd)
+    local ok = os.execute(cmd)
+    if ok ~= true and ok ~= 0 then
+        error("Failed: " .. string.match(cmd, "^%S+ ?%S*"))
+    end
+end
+
 -- interacting with git ==============================================
 function git(...)
     local args = {...}
     table.insert(args, 1, 'git')
     local cmd = table.concat(args, ' ')
     print('Executing:', cmd)
-    os.execute(cmd)
+    run_or_stop(cmd)
 end
 
 -- replace version tags in .sty and -doc.tex files ===================
@@ -45,7 +53,7 @@ function update_tag(file, content, tagname, tagdate)
             "\\ProvidesPackage{%1}[" .. tagdate .. " version " .. packageversion)
         return content
     elseif string.match(file, "doc/*.tex$") then
-        content = string.gsub(content, "\\date{Version v%d%.%d+ \\textendash\\ %d%d%d%d%/%d%d%/%d%d",
+        content = string.gsub(content, "\\date{Version v%d%.%d+ \\textendash[{}\\]+ %d%d%d%d%/%d%d%/%d%d",
             "\\date{Version " .. packageversion .. " \\textendash{} " .. tagdate)
         return content
     end
@@ -65,11 +73,11 @@ end
 function tag_hook(tagname)
     git("add", "*.sty")
     git("add", "doc/*.tex")
-    os.execute("github_changelog_generator --user EagleoutIce --project \"" .. module .. "\" --token \"" .. token ..
+    run_or_stop("github_changelog_generator --user EagleoutIce --project \"" .. module .. "\" --token \"" .. token ..
                    "\" --future-release \"" .. packageversion .. "\"")
     git("add", "CHANGELOG.md")
-    git("commit -m 'step version " .. packageversion .. "'")
-    git("tag", packageversion)
+    git("commit -S -m 'step version " .. packageversion .. "'")
+    git("tag -s -m '" .. packageversion .. "'", packageversion)
 end
 
 -- collecting files for ctan =========================================
@@ -80,7 +88,7 @@ docfiles = {module .. "-doc.tex", "indexstyle.ist", "build/" .. module .. "-doc.
 indexstyle = {"doc/indexstyle.ist"}
 
 textfiles = {"doc/README-ctan.md"}
-ctanreadme = "doc/README-ctan.md"
+ctanreadme = "README-ctan.md" -- l3build renames it to README.md in the archive
 
 installfiles = {"*.sty", "*.tex"}
 sourcefiles = installfiles
@@ -122,8 +130,10 @@ cleanfiles = {module .. "-ctan.curlopt", module .. "-ctan.zip"}
 -- 2. Run l3build tag to create a new tag, changelog, and verify that the version in the docs updated too
 -- 3. Rebuild the docs to be sure
 -- 4. l3build ctan to build the archive
--- 5. rename the README-ctan to README within the archive
--- 6. Check that links are reachable.  
+-- 5. echo n | l3build upload --dry-run to let CTAN validate the archive without submitting it
+--    (l3build asks whether to upload even with --dry-run, so answer with n),
+--    it needs the text of the announcement in announcement.txt
+-- 6. Push the commit and the tag, then l3build upload
 -- 'l3build doc' builds the documentation with doc/build-doc.sh. The examples of the
 -- documentation are compiled in parallel there, and it needs xlistings (git submodule).
 target_list.doc.func = function()
