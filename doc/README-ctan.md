@@ -1,13 +1,14 @@
 # Ti*k*Zpingus
 
-[![made-with-latex](https://img.shields.io/badge/Made%20with-LaTeX-1f425f.svg)](https://www.latex-project.org/) [![PR's Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat)](http://makeapullrequest.com)  [![CTAN](https://badgen.net/badge/On/CTAN/cyan)](https://www.ctan.org/pkg/tikzpingus) [![build](https://github.com/EagleoutIce/tikzpingus/actions/workflows/compile.yaml/badge.svg)](https://github.com/EagleoutIce/tikzpingus/actions/workflows/compile.yaml)
-
 This package allows you to typeset (cute) little penguins in LaTeX with PGF/Ti*k*Z.
-The [documentation](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/doc/build/tikzpingus-doc.pdf) contains a reference for all currently available options. See the examples below for a quick overview.
+The [documentation](https://mirrors.ctan.org/graphics/pgf/contrib/tikzpingus/tikzpingus-doc.pdf) contains a reference for all currently available options. See the examples below for a quick overview.
+You can also [dress and place penguins in your browser](https://eagleoutice.github.io/tikzpingus/), and copy the TeX code of the result.
+
+[![Four penguins, one for each element: water, fire, earth, and air](https://github.com/EagleoutIce/tikzpingus/blob/gh-pages/elements-1.png?raw=true)](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/examples/build/elements.pdf)
 
 ----
 
-Ti*k*Zpingus is actively developed by *Florian Sihler* (contact me at: <florian.sihler@uni-ulm.de>) under the [LPPL Version 1.3c](LICENSE) (please note that this changed on 2026-02-27 from GPL&nbsp;v3, versions **after** v1.3 are licensed with LPPL 1.3c). I am very happy about every contribution (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+Ti*k*Zpingus is actively developed by *Florian Sihler* (contact me at: <florian.sihler@uni-ulm.de>) under the [LPPL Version 1.3c](https://www.latex-project.org/lppl/lppl-1-3c/) (please note that this changed on 2026-02-27 from GPL&nbsp;v3, versions **after** v1.3 are licensed with LPPL 1.3c). I am very happy about every contribution (see [CONTRIBUTING.md](https://github.com/EagleoutIce/tikzpingus/blob/main/.github/CONTRIBUTING.md)).
 
 ----
 
@@ -17,12 +18,12 @@ The purpose of this library is to produce one thing: cute penguins. Using the `\
 
 [![Penguin Hat](https://github.com/EagleoutIce/tikzpingus/blob/gh-pages/hey-pingu-2.png?raw=true)](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/examples/build/hey-pingu.pdf#page=2)
 
-While the [documentation](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/doc/build/tikzpingus-doc.pdf) contains a reference of all options that are available (or at least, that is the plan), most extras should be named relatively intuitive. For example, if you want a small penguin, you add the option `small`.
+While the [documentation](https://mirrors.ctan.org/graphics/pgf/contrib/tikzpingus/tikzpingus-doc.pdf) contains a reference of all options that are available (or at least, that is the plan), most extras should be named relatively intuitive. For example, if you want a small penguin, you add the option `small`.
 If the penguin should be large, you write `large`. If you want the penguin to hold a cup, you write `cup`. If the cup should have a specific color, like blue, you add this via `cup=blue`, ...
 
 [![Penguin Santa](https://github.com/EagleoutIce/tikzpingus/blob/gh-pages/hey-pingu-3.png?raw=true)](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/examples/build/hey-pingu.pdf#page=3)
 
-Currently, most options I have added arose from concrete situations and are not part of "sets". However, some sets do exist, like the `santa` or `devil` collection. If there are more sets in the future, I might add them as first-class components. For now, the [documentation](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/doc/build/tikzpingus-doc.pdf#appendix.A) contains an [overview](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/doc/build/tikzpingus-doc.pdf#appendix.A) of the larger gadgets.
+Currently, most options I have added arose from concrete situations and are not part of "sets". However, some sets do exist, like the `santa` or `devil` collection. If there are more sets in the future, I might add them as first-class components. For now, the [documentation](https://mirrors.ctan.org/graphics/pgf/contrib/tikzpingus/tikzpingus-doc.pdf#appendix.A) contains an [overview](https://mirrors.ctan.org/graphics/pgf/contrib/tikzpingus/tikzpingus-doc.pdf#appendix.A) of the larger gadgets.
 
 [![Penguin Tech](https://github.com/EagleoutIce/tikzpingus/blob/gh-pages/hey-pingu-4.png?raw=true)](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/examples/build/hey-pingu.pdf#page=4)
 
@@ -32,7 +33,7 @@ If you just load the library by `\usepackage{tikzpingus}` all options will work.
 
 Not all gadgets and wing positions work together. While I try to get as many of them working as possible, selecting two different styles of glasses or hats probably looks weird, no matter what code I add.
 Nonetheless, there is code implemented to deal with a lot of interactions (e.g., items in different wings, multiple items on the hat, ...), and there are several options to cope with them yourself if the need arises.
-Oh, and by the way, when options are named with `left` and `right` they are always from the penguin-perspective.
+Oh, and by the way, when options are named with `left` and `right` they are always from the penguin perspective.
 
 [![Penguin Crown](https://github.com/EagleoutIce/tikzpingus/blob/gh-pages/hey-pingu-6.png?raw=true)](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/examples/build/hey-pingu.pdf#page=6)
 

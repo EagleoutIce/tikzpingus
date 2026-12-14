@@ -9,13 +9,11 @@ You can also [dress and place penguins in your browser](https://eagleoutice.gith
 <div style="text-align:center">
 
 [<img src="https://github.com/EagleoutIce/tikzpingus/blob/gh-pages/elements-1.png?raw=true" width="600" alt="Four penguins, one for each element: water, fire, earth, and air." />](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/examples/build/elements.pdf)
-
-[<img src="https://github.com/EagleoutIce/tikzpingus/blob/gh-pages/minimal-1.png?raw=true" width="600" alt="The current minimal penguin test."/>](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/examples/build/minimal.pdf)
 </div>
 
 ----
 
-Ti*k*Zpingus is actively developed by *Florian Sihler* (contact me at: <florian.sihler@uni-ulm.de>) under the [LPPL Version 1.3c](LICENSE) (please note that this changed on 2026-02-27 from GPL&nbsp;v3, versions **after** v1.3 are licensed with LPPL 1.3c). I am very happy about every contribution (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+Ti*k*Zpingus is actively developed by *Florian Sihler* (contact me at: <florian.sihler@uni-ulm.de>) under the [LPPL Version 1.3c](LICENSE) (please note that this changed on 2026-02-27 from GPL&nbsp;v3, versions **after** v1.3 are licensed with LPPL 1.3c). I am very happy about every contribution (see [CONTRIBUTING.md](.github/CONTRIBUTING.md)).
 
 > [Bonfert](https://www.michael-bonfert.de): "Leslie Lamport did you see that [TikZpingus] coming when working on LaTeX?"\
 > Lamport: "Can't say that I did" ([source](https://www.youtube.com/watch?v=r28AwZQEDsQ&t=2599s))
