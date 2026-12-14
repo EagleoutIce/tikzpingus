@@ -1,0 +1,250 @@
+% Backgrounds of the web page. Each starts with its name, its width in cm, and the origin, which is the spot to stand on, as a
+% part of the frame. The frame has a ratio of 4:3 and goes from (0,0) to (1,1). Each line with a % names the element below it.
+%% meadow 8 .5 .16
+% sky
+\shade[top color=pingu@blue!50!white,bottom color=pingu@blue!12!white] (0,0) rectangle (1,1);
+% sun
+\fill[yellow!80!orange,draw=yellow!40!white,line width=2mm] (.14,.82) circle[radius=6mm];
+% clouds
+\foreach \x/\y/\s in {.8/.83/1,.4/.88/.6}
+  \fill[shift={(\x,\y)},x=1cm,y=1cm,scale=\s,white,opacity=.85] (-.8,0) circle[radius=.3] (-.35,.2) circle[radius=.42]
+    (.2,.25) circle[radius=.48] (.7,.02) circle[radius=.32] (.7,-.3) rectangle (-.8,.1);
+% hills
+\fill[pingu@green!45!white] (0,.33) to[out=30,in=165] (.62,.36) to[out=22,in=160] (1,.37) |- (0,0);
+% meadow
+\fill[pingu@green!75!pingu@yellow!85!white] (0,.25) to[out=12,in=172] (1,.29) |- (0,0);
+% tree
+\begin{scope}[shift={(.85,.28)},x=1cm,y=1cm]
+  \fill[brown!70!black] (-.12,0) rectangle (.12,1.2);
+  \fill[pingu@green!75!black] (-.36,1.35) circle[radius=.5] (.36,1.35) circle[radius=.5] (0,1.85) circle[radius=.55];
+\end{scope}
+% flowers
+\foreach \x/\y/\c in {.06/.17/pingu@red,.12/.08/white,.19/.2/pingu@blue,.25/.1/pingu@yellow,.31/.04/pingu@purple,
+    .71/.04/white,.78/.14/pingu@purple,.84/.06/orange,.9/.16/pingu@yellow,.95/.06/white}
+  \draw[shift={(\x,\y)},pingu@green!60!black,thick] (0,0) -- (0,4mm)
+    foreach \a in {0,72,...,288} {node[shift={(\a:.8mm)},circle,fill=\c,inner sep=.7mm] {}} node[circle,fill=orange,inner sep=.4mm] {};
+
+%% beach 9 .5 .16
+% sky
+\shade[top color=pingu@blue!55!white,bottom color=pingu@yellow!18!white] (0,0) rectangle (1,1);
+% sun
+\fill[yellow!80!orange,draw=yellow!40!white,line width=2mm] (.88,.84) circle[radius=6mm];
+% cloud
+\fill[shift={(.62,.9)},x=.7cm,y=.7cm,white,opacity=.85] (-.8,0) circle[radius=.3] (-.35,.2) circle[radius=.42]
+  (.2,.25) circle[radius=.48] (.7,.02) circle[radius=.32] (.7,-.3) rectangle (-.8,.1);
+% sea
+\fill[pingu@blue!80!pingu@green!85!white] (0,0) rectangle (1,.44);
+% waves
+\foreach \y in {.29,.34,.39}
+  \draw[white,opacity=.6,thick,decorate,decoration={snake,amplitude=.5mm,segment length=8mm}] (0,\y) -- (1,\y);
+% boat
+\begin{scope}[shift={(.85,.44)},x=1cm,y=1cm]
+  \fill[white] (-.05,.1) -- +(0,.9) -- +(.55,.12);
+  \fill[pingu@red] (-.45,.04) -- (.5,.04) -- (.32,-.16) -- (-.27,-.16);
+\end{scope}
+% sand
+\filldraw[fill=pingu@yellow!75!brown!50!white,draw=white,line width=1mm] (-.1,.23) to[out=8,in=187] (1.1,.3) |- (-.1,-.1);
+% parasol
+\begin{scope}[shift={(.13,.16)},x=1cm,y=1cm,rotate=-6]
+  \draw[brown!50!black,line width=2pt] (0,0) -- (0,2.7);
+  \fill[pingu@red] (-1.15,2.2) to[out=70,in=180] (0,2.95) to[out=0,in=110] (1.15,2.2);
+  \foreach \s in {-1,1} \fill[white,xscale=\s] (.75,2.2) to[out=105,in=-30] (0,2.95) to[out=-60,in=95] (.28,2.2);
+\end{scope}
+% ball
+\begin{scope}[shift={(.82,.19)},x=1cm,y=1cm]
+  \clip (0,0) circle[radius=.38];
+  \fill[white] (-1,-1) rectangle (1,1);
+  \foreach \a/\c in {10/pingu@red,130/pingu@blue,250/pingu@yellow} \fill[\c] (.05,.08) -- +(\a:.9) -- +(\a+60:.9);
+\end{scope}
+
+%% snow 8 .5 .16
+% sky
+\shade[top color=pingu@blue!45!white,bottom color=pingu@red!12!white] (0,0) rectangle (1,1);
+% snowflakes
+\pgfmathsetseed{42}
+\foreach \i in {1,...,110} \fill[white,opacity=.9] (rnd,.5+.5*rnd) circle[radius=.6pt+.8pt*rnd];
+% mountains
+\foreach \x/\s in {.22/1,.6/1.2,.88/.8} {
+  \fill[shift={(\x,.5)},x=1cm,y=1cm,scale=\s,pingu@blue!30!white] (-2,0) -- (-.25,1.75) to[bend right=15] (.25,1.75) -- (2,0);
+  \fill[shift={(\x,.5)},x=1cm,y=1cm,scale=\s,white] (-.75,1.25) -- (-.25,1.75) to[bend right=15] (.25,1.75) -- (.75,1.25)
+    -- (.4,1.4) -- (.1,1.18) -- (-.2,1.4) -- (-.45,1.22);}
+% hill
+\fill[white!90!pingu@blue] (0,.5) to[out=12,in=172] (1,.53) |- (0,0);
+% igloo
+\begin{scope}[shift={(.24,.52)},x=6mm,y=6mm]
+  \begin{scope}
+    \clip (-1,0) arc[start angle=180,end angle=0,radius=1];
+    \fill[pingu@blue!22!white] (-1,0) rectangle (1,1);
+    \draw[white,thick,xstep=.4,ystep=.25] (-1,0) grid (1,1);
+  \end{scope}
+  \filldraw[pingu@blue!30!pingu@black,draw=pingu@blue!45!white,line width=.7mm] (-.35,0) -- (-.35,.3)
+    arc[start angle=180,end angle=0,radius=.35] -- (.35,0);
+\end{scope}
+% firs
+\foreach \x/\s in {.06/.9,.82/.6,.94/.9} {
+  \fill[shift={(\x,.5)},x=1cm,y=1cm,scale=\s,brown!60!black] (-.12,-.1) rectangle (.12,.4);
+  \fill[shift={(\x,.5)},x=1cm,y=1cm,scale=\s,pingu@green!50!pingu@blue!65!black]
+    (-.9,.3) -- (.9,.3) -- (0,1.4) (-.72,.9) -- (.72,.9) -- (0,2) (-.52,1.45) -- (.52,1.45) -- (0,2.55);
+}
+% ground
+\fill[white] (0,.25) to[out=12,in=172] (1,.28) |- (0,0);
+
+%% christmas 9.5 .5 .16
+% sky
+\shade[top color=pingu@blue!35!black,bottom color=pingu@purple!40!pingu@blue!60!white] (0,0) rectangle (1,1);
+% snowflakes
+\pgfmathsetseed{42}
+\foreach \i in {1,...,130} \fill[white,opacity=.9] (rnd,.3+.7*rnd) circle[radius=.6pt+.8pt*rnd];
+% moon
+\fill[yellow!30!white] (.12,.85) circle[radius=5mm];
+% hills
+\fill[white!88!pingu@blue] (0,.32) to[out=30,in=165] (.62,.35) to[out=22,in=160] (1,.36) |- (0,0);
+% fir
+\fill[shift={(.19,.37)},x=7mm,y=7mm,brown!45!black] (-.12,-.1) rectangle (.12,.4);
+\fill[shift={(.19,.37)},x=7mm,y=7mm,pingu@green!45!black] (-.9,.3) -- (.9,.3) -- (0,1.4) (-.72,.9) -- (.72,.9) -- (0,2) (-.52,1.45) -- (.52,1.45) -- (0,2.55);
+% ground
+\fill[white] (0,.22) to[out=12,in=172] (1,.26) |- (0,0);
+% christmas tree
+\begin{scope}[shift={(.85,.23)},x=1.1cm,y=1.1cm]
+  \fill[brown!60!black] (-.12,-.1) rectangle (.12,.4);
+  \foreach \y/\w in {.3/.9,.9/.72,1.45/.52} \fill[pingu@green!60!black,rounded corners=1.5pt] (-\w,\y) -- (\w,\y) -- (0,\y+1.1) -- cycle;
+  \foreach \x/\y/\c in {-.55/.5/pingu@red,0/.6/pingu@yellow,.55/.5/pingu@blue,-.33/1.1/pingu@blue,.3/1.15/pingu@red,0/1.7/pingu@yellow}
+    \fill[\c] (\x,\y) circle[radius=.08];
+  \fill[yellow!85!orange] (0,2.5) +(90:.25) foreach \a in {126,162,...,414} {-- +(\a:{mod(\a,72)==18 ? .25 : .11})};
+\end{scope}
+
+%% tea hills 8 .5 .16
+% sky
+\shade[top color=pingu@red!42!white,bottom color=pingu@yellow!38!white] (0,0) rectangle (1,1);
+% sun
+\fill[pingu@red!80!orange!85!white] (.18,.75) circle[radius=6mm];
+% mountains
+\foreach \x/\y/\s in {.12/.4/.8,.68/.36/1.6} {
+  \fill[shift={(\x,\y)},x=1cm,y=1cm,scale=\s,pingu@purple!38!white] (-2,0) -- (-.25,1.75) to[bend right=15] (.25,1.75) -- (2,0);
+  \fill[shift={(\x,\y)},x=1cm,y=1cm,scale=\s,white] (-.75,1.25) -- (-.25,1.75) to[bend right=15] (.25,1.75) -- (.75,1.25)
+    -- (.4,1.4) -- (.1,1.18) -- (-.2,1.4) -- (-.45,1.22);}
+% hills
+\foreach \y/\c in {.42/pingu@green!25!pingu@yellow!88!white,.34/pingu@green!45!pingu@yellow!88!white,
+    .26/pingu@green!65!pingu@yellow!88!white,.17/pingu@green!85!pingu@yellow!88!white}
+  \filldraw[fill=\c,draw=white] (0,\y) to[out=15,in=170] (.5,\y+.01) to[out=-10,in=195] (1,\y) |- (0,0);
+% cherry blossoms
+\draw[brown!50!black,line width=2pt] (1,.93) to[out=195,in=20] (.8,.9) to[out=200,in=40] (.7,.92) (.93,.9) to[out=230,in=60] (.88,.83);
+\foreach \p in {(.7,.92),(.8,.9),(.93,.905),(.88,.83),(.1,.28),(.2,.1),(.82,.14),(.92,.3)} {
+  \foreach \a in {18,90,...,306} \fill[white!94!pingu@purple,shift={\p}] (\a:1mm) circle[radius=.9mm];
+  \fill[orange] \p circle[radius=.6mm];}
+
+%% party 8 .5 .16
+% wall
+\shade[top color=pingu@yellow!35!white,bottom color=pingu@red!22!white] (0,0) rectangle (1,1);
+% floor
+\fill[brown!40!white] (0,0) rectangle (1,.25);
+% bunting
+\foreach \o in {0,.5} {
+  \draw[gray,thick] (\o,.95) to[bend right=20] (\o+.5,.95);
+  \foreach \x/\y/\c in {.06/.92/pingu@red,.155/.894/pingu@blue,.25/.886/pingu@green,.345/.894/pingu@yellow,.44/.92/pingu@purple}
+    \fill[\c] (\o+\x,\y) +(-2mm,0) -- +(2mm,0) -- +(0,-4mm);}
+% confetti
+\pgfmathsetseed{42}
+\foreach \c in {pingu@red,pingu@blue,pingu@green,pingu@purple} \foreach \i in {1,...,14}
+  \fill[\c,shift={(rnd,.01+.18*rnd)},rotate=360*rnd] (-.5mm,-.3mm) rectangle (.5mm,.3mm);
+% balloons
+\foreach \s/\x/\y/\c in {.125/-.06/.5/pingu@red,.125/0/.64/pingu@blue,.125/.06/.5/pingu@yellow,
+    .875/-.06/.5/pingu@purple,.875/0/.64/pingu@green,.875/.06/.5/orange} {
+  \draw[gray] (\s+\x,\y-.07) -- (\s,.2);
+  \fill[\c] (\s+\x,\y) ellipse[x radius=3.6mm,y radius=4.4mm];
+  \fill[white,opacity=.5] (\s+\x-.015,\y+.025) ellipse[x radius=.6mm,y radius=1.1mm];}
+
+%% stage 13 .5 .16
+% wall
+\shade[top color=pingu@purple!35!black,bottom color=pingu@purple!75!pingu@blue!75!black] (0,0) rectangle (1,1);
+% spotlights
+\foreach \c/\x/\s in {pingu@yellow!50!white/.12/.27,pingu@blue!50!white/.37/.72,
+    pingu@red!50!white/.62/.28,pingu@green!50!white/.88/.74}
+  \fill[\c,opacity=.22] (\x-.025,1) -- (\s-.12,.2) -- (\s+.12,.2) -- (\x+.025,1);
+% floor
+\fill[brown!70!black] (0,0) rectangle (1,.3);
+\foreach \y in {.08,.17,.24,.3} \draw[brown!45!black,thick] (0,\y) -- (1,\y);
+% speakers
+\foreach \x in {.07,.93} {
+  \fill[shift={(\x,.16)},black!85,rounded corners=2pt] (-6mm,0) rectangle (6mm,25mm);
+  \filldraw[shift={(\x,.16)},black!80,draw=black!55,line width=2mm] (0,8mm) circle[radius=3mm] (0,18mm) circle[radius=2mm];}
+
+%% ship 9.5 .5 .16
+% sky
+\shade[top color=pingu@blue!60!black,bottom color=orange!55!white] (0,0) rectangle (1,1);
+% moon
+\fill[yellow!30!white] (.85,.52) circle[radius=7.5mm];
+% sea
+\fill[pingu@blue!60!black] (0,0) rectangle (1,.4);
+% moonlight
+\foreach \y/\w in {.38/.07,.35/.05,.32/.06} \draw[yellow!50!white,opacity=.7,line width=1.5pt] (.85-\w,\y) -- (.85+\w,\y);
+% railing
+\draw[brown!40!black,line width=3pt] (0,.37) -- (1,.37) foreach \x in {.05,.15,...,.96} {(\x,.25) -- (\x,.37)};
+% deck
+\fill[brown!70!black] (0,0) rectangle (1,.25);
+\foreach \y in {.06,.14,.2,.25} \draw[brown!45!black,thick] (0,\y) -- (1,\y);
+% sail
+\begin{scope}[shift={(.16,.19)},x=1cm,y=1cm]
+  \draw[brown!50!black,line width=2.4mm] (0,0) -- (0,6);
+  \draw[brown!50!black,line width=1mm] (-1.2,4.3) -- (1.2,4.3);
+  \fill[white!88!brown] (-1.1,4.25) -- (1.1,4.25) to[out=-75,in=75] (1.2,2.3) to[out=165,in=15] (-1.2,2.3) to[out=75,in=-75] (-1.1,4.25);
+  \fill[pingu@black] (0,3.4) circle[radius=.27] (-.14,3) rectangle (.14,3.28);
+  \fill[white!88!brown] (-.1,3.42) circle[radius=.07] (.1,3.42) circle[radius=.07];
+  \draw[pingu@black,line width=2pt] (-.36,2.72) -- (.36,2.98) (.36,2.72) -- (-.36,2.98);
+\end{scope}
+
+%% throne 8 .5 .16
+% wall
+\fill[pingu@red!55!black] (0,0) rectangle (1,1);
+% wallpaper
+\foreach \x in {.05,.15,...,.96} \foreach \y in {.3,.45,...,1} \fill[pingu@yellow,opacity=.2] (\x,\y) -- +(.03,.05) -- +(0,.1) -- +(-.03,.05);
+% floor
+\fill[white!80!brown] (0,0) rectangle (1,.27);
+% pillars
+\foreach \x in {.15,.85}
+  \fill[shift={(\x,.22)},x=1cm,y=1cm,white!88!brown] (-.45,0) rectangle (.45,.3) (-.3,.3) rectangle (.3,3.9) (-.45,3.9) rectangle (.45,5);
+% carpet
+\filldraw[fill=pingu@red!90!black,draw=pingu@yellow,line width=1.8pt] (.39,.27) -- (.61,.27) -- (.76,-.06) -- (.24,-.06) -- cycle;
+% throne
+\filldraw[shift={(.5,.22)},x=1cm,y=1cm,fill=pingu@purple!75!black,draw=pingu@yellow!80!brown,line width=2.2mm,rounded corners=4pt]
+  (-1.4,0) -- (-1.4,2.9) to[out=60,in=180] (0,3.6) to[out=0,in=120] (1.4,2.9) -- (1.4,0) -- cycle;
+
+%% tech 8 .5 .16
+% wall
+\shade[top color=black!90!blue,bottom color=pingu@purple!55!black] (0,0) rectangle (1,1);
+% digits
+\pgfmathsetseed{42}
+\foreach \y in {.41,.46,...,.96} \foreach \x in {.04,.08,...,.97}
+  \node[cyan,opacity=\y*(.1+.4*rnd),font=\ttfamily\tiny] at (\x,\y) {\pgfmathprint{random(0,1)}};
+% grid
+\shade[top color=pingu@purple!60!black,bottom color=black!90!blue] (0,0) rectangle (1,.35);
+\draw[magenta!70!white] foreach \x in {-1.5,-1.3,...,2.6} {(.4+.2*\x,.35) -- (\x,0)} foreach \y in {.07,.17,.24,.29,.33,.35} {(0,\y) -- (1,\y)};
+
+%% chess 9 .5 .16
+% wall
+\shade[top color=pingu@green!30!black,bottom color=pingu@green!45!white] (0,0) rectangle (1,1);
+% board
+\fill[brown!22!white] (0,0) rectangle (1,.4);
+\foreach \t/\b/\o in {.4/.336/1,.336/.248/0,.248/.132/1,.132/0/0} \foreach \i in {-4,-2,...,4}
+  \fill[brown!75!black] ({.5+(\i+\o)*(.2-.2*\t)},\t) -- ({.5+(\i+\o+1)*(.2-.2*\t)},\t)
+    -- ({.5+(\i+\o+1)*(.2-.2*\b)},\b) -- ({.5+(\i+\o)*(.2-.2*\b)},\b);
+\draw[brown!45!black,line width=3pt] (0,.4) -- (1,.4);
+
+%% heidelberg 12 .64 .27
+% sky
+\shade[top color=pingu@blue!66!white,bottom color=pingu@blue!16!white] (0,0) rectangle (1,1);
+% clouds
+\foreach \x/\y/\s in {.06/.93/1.6,.36/.8/1.2,.72/.92/1.8}
+  \fill[shift={(\x,\y)},x=1cm,y=1cm,scale=\s,white] (-.8,0) circle[radius=.3] (-.35,.2) circle[radius=.42]
+    (.2,.25) circle[radius=.48] (.7,.02) circle[radius=.32] (.7,-.3) rectangle (-.8,.1);
+% meadow
+\fill[pingu@green!66!white] (0,0) rectangle (1,.46);
+% river
+\fill[pingu@blue!66!white] (.17,.46) -- (.75,.46) to[out=-70,in=100] (.87,-.1) -- (-.1,-.1) to[out=72,in=-85] (.17,.46);
+% hills
+\foreach \y/\c in {.36/pingu@green!73!pingu@black,.27/pingu@green!70!pingu@black,.23/pingu@green!64!pingu@black,0/pingu@green!75!pingu@black}
+  \fill[\c] (.84,\y) to[out=55,in=245] (1.3,\y+1.3) |- (.88,\y-.14);
+% bridge
+\foreach \o/\c in {.12/brown!82!white,0/brown!60!white}
+  \fill[shift={(.64,.27)},x=1cm,y=1cm,xshift=\o cm,\c] (-8,.05) -- (8,.05) |- (4.8,-1.75)
+    foreach \i in {1,...,5} {arc[start angle=0,end angle=180,radius=1.33] -- ++(-.33,0)} -| cycle;
