@@ -1,5 +1,33 @@
 # Changelog
 
+## [v1.5](https://github.com/EagleoutIce/tikzpingus/tree/v1.5) (2026-12-14)
+
+[Full Changelog](https://github.com/EagleoutIce/tikzpingus/compare/v1.4...v1.5)
+
+Version 1.5 of tikzpingus adds:
+
+- robes, clans, marks, and effects for water, fire, earth, and air
+- new gadgets: a scarf, ice cream, a reindeer, and a rectangular medal
+- new wing positions, and wings of the same thickness
+- an anchor to position penguins, a halo position, and tie stripes
+- gadgets that scale and rotate with the penguin
+
+Glows are now enabled by default, use the package option "noglows" to disable them.
+The manual has more overviews, which are now at the front.
+
+**Closed issues:**
+
+- enable glows option by default [\#294](https://github.com/EagleoutIce/tikzpingus/issues/294)
+- Move gadget overview to front [\#287](https://github.com/EagleoutIce/tikzpingus/issues/287)
+- Structure Gadget Overview [\#275](https://github.com/EagleoutIce/tikzpingus/issues/275)
+
+**Merged pull requests:**
+
+- Elements [\#299](https://github.com/EagleoutIce/tikzpingus/pull/299) ([EagleoutIce](https://github.com/EagleoutIce))
+- feat: anchor positioning support [\#298](https://github.com/EagleoutIce/tikzpingus/pull/298) ([EagleoutIce](https://github.com/EagleoutIce))
+- A rectangular medal [\#296](https://github.com/EagleoutIce/tikzpingus/pull/296) ([EagleoutIce](https://github.com/EagleoutIce))
+- feat: add more overviews [\#295](https://github.com/EagleoutIce/tikzpingus/pull/295) ([EagleoutIce](https://github.com/EagleoutIce))
+
 ## [v1.4](https://github.com/EagleoutIce/tikzpingus/tree/v1.4) (2026-02-27)
 
 [Full Changelog](https://github.com/EagleoutIce/tikzpingus/compare/v1.2...v1.4)
