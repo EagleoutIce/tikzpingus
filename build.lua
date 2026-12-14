@@ -70,14 +70,41 @@ if not has_private and (options["target"] == "tag" or options["target"] == "uplo
     error("build-private.lua is missing: it has to define 'token' and 'uploadconfig' (author, uploader, email)")
 end
 
+-- adds the new version on top of CHANGELOG.md, starting with the text of announcement.txt.
+-- The generator also lists pull requests of versions that were not tagged on main, so
+-- everything that the changelog has already is left out.
+local function update_changelog()
+    local function content(name)
+        local file = assert(io.open(name, "r"))
+        local text = file:read("*a")
+        file:close()
+        return text
+    end
+    local announcement, old = content("announcement.txt"), content("CHANGELOG.md")
+    run_or_stop("github_changelog_generator --user EagleoutIce --project \"" .. module .. "\" --token \"" .. token ..
+                    "\" --since-tag \"" .. string.match(oldtag, "%S+") .. "\" --base CHANGELOG.md --future-release \"" ..
+                    packageversion .. "\"")
+    local new = content("CHANGELOG.md")
+    local start = string.find(new, "\n## [", string.find(new, "\n## [", 1, true) + 1, true) -- the previous version
+    local entry = string.gsub(string.sub(new, 1, start), "%- [^\n]*\n", function(line)
+        return string.find(old, line, 1, true) and "" or nil
+    end)
+    entry = string.gsub(entry, "%[Full Changelog%][^\n]*\n", function(link)
+        return link .. "\n" .. string.gsub(announcement, "%s*$", "\n")
+    end)
+    local file = assert(io.open("CHANGELOG.md", "w"))
+    file:write(entry, string.sub(new, start + 1))
+    file:close()
+end
+
 function tag_hook(tagname)
     git("add", "*.sty")
     git("add", "doc/*.tex")
-    run_or_stop("github_changelog_generator --user EagleoutIce --project \"" .. module .. "\" --token \"" .. token ..
-                   "\" --future-release \"" .. packageversion .. "\"")
+    update_changelog()
     git("add", "CHANGELOG.md")
     git("commit -S -m 'step version " .. packageversion .. "'")
     git("tag -s -m '" .. packageversion .. "'", packageversion)
+    return 0
 end
 
 -- collecting files for ctan =========================================
@@ -127,7 +154,7 @@ cleanfiles = {module .. "-ctan.curlopt", module .. "-ctan.zip"}
 
 -- 0. Verify the documentation builds
 -- 1. Run l3build check to verify
--- 2. Run l3build tag to create a new tag, changelog, and verify that the version in the docs updated too
+-- 2. Describe the changes in announcement.txt (for the changelog and CTAN), run l3build tag to create a new tag, changelog, and verify that the version in the docs updated too
 -- 3. Rebuild the docs to be sure
 -- 4. l3build ctan to build the archive
 -- 5. echo n | l3build upload --dry-run to let CTAN validate the archive without submitting it
