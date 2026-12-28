@@ -232,6 +232,30 @@
 \endpgfonlayer
 \end{tikzpicture}
 \endpreview
+
+\nopagecolor
+\colorlet{@}{DeepPurple}
+\preview
+\begin{tikzpicture}[remember picture]
+\pingu[sword right,right eye wink,blush,right wing wave,cloak=violet,name=pingu]
+\node[left,text width=4.5cm] at(current bounding box.west) {\begin{lstlisting}
+\tikz{\pingu[
+   $\K{sword right}$,
+   $\K{right eye wink}$,
+   $\K{blush}$,
+   $\K{right wing wave}$,
+   $\K{cloak}$=violet
+]}
+\end{lstlisting}};
+\scope[W]
+\path ([xshift=1mm]right eye wink.east) to[out=30,in=150] ([xshift=-1mm,yshift=.5mm]pingu-eye-right);
+\path ([xshift=1mm]blush.east) to[bend left=4] ([xshift=-1mm,yshift=-2.5mm]pingu-eye-right);
+\path ([xshift=1mm]sword right.east) to[bend left=12] ([xshift=-2mm,yshift=10mm]pingu-sword-right-top);
+\path ([xshift=1mm]right wing wave.east) to[bend right=10] ([xshift=3mm,yshift=-6mm]pingu-wing-right-tip);
+\path ([xshift=1.5cm]cloak.east) to[bend right=8] ([xshift=-1mm,yshift=-2mm]pingu-waist-right);
+\endscope
+\end{tikzpicture}
+\endpreview
 \end{document}
 
 % tech penguin (blau, laptop, lightsaber, headset) und devil penguin (red)

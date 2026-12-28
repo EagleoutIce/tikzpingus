@@ -72,6 +72,13 @@ Oh, and by the way, when options are named with `left` and `right` they are alwa
 
 Clothes are a work in progress for a long time now. While there are pants, shirts, a cape, and a cloak, they interfere with body types and other interaction codes. They work quite well for "not-too-fancy" and exotic combinations, but for more complex scenarios, I just had no time (for now). So feel free to wrap your head around that and open a PR! I would be happy to assist you!
 
+Try combining `cloak=violet` with `sword right`. The `right wing wave` pose raises the sword above the penguin's shoulder.
+
+<div style="text-align:center">
+
+[<img src="https://github.com/EagleoutIce/tikzpingus/blob/gh-pages/hey-pingu-8.png?raw=true" width="600" alt="A winking penguin in a violet cloak, raising a sword in its right wing." />](https://raw.githubusercontent.com/EagleoutIce/tikzpingus/gh-pages/examples/build/hey-pingu.pdf#page=8)
+</div>
+
 ## Testing Files
 
 These are some test files that showcase additional capabilities of the library:\
